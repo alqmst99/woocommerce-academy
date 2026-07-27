@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catálogo de Productos — WooCommerce TechAcademy Pro</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+
+:root[data-theme="dark"] {
+  --bg:#0a0d10;--bg2:#0d1216;--bg3:#111820;--bg4:#161f28;
+  --border:#1a2530;--border2:#28394a;
+  --t1:#e8f0f4;--t2:#7a94a8;--t3:#3a5568;
+  --acc:#43c98a;--acc2:#ffd43b;
+  --green:#47a248;--orange:#ff8a3d;--red:#e35d5d;
+  --yellow:#ffd43b;--purple:#b39ddb;--cyan:#4dd0e1;--blue:#4b8bbe;
+  --code-bg:#080b0d;--code-border:#1a2530;
+}
+:root[data-theme="light"] {
+  --bg:#f0f5f8;--bg2:#ffffff;--bg3:#ffffff;--bg4:#e6eef4;
+  --border:#c8d8e4;--border2:#a8c0d4;
+  --t1:#0a1520;--t2:#2a4a5a;--t3:#5a7a8a;
+  --acc:#1e8a5f;--acc2:#a8791f;
+  --green:#2e7d32;--orange:#c05a1d;--red:#c62828;
+  --yellow:#a8791f;--purple:#6a4a9e;--cyan:#0e7c8a;--blue:#2f6690;
+  --code-bg:#0a1520;--code-border:#1a2530;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t1);line-height:1.7;display:flex}
+
+#toc{width:260px;min-height:100vh;background:var(--bg2);border-right:1px solid var(--border);position:fixed;top:0;left:0;bottom:0;overflow-y:auto;z-index:100;transition:transform .3s;display:flex;flex-direction:column}
+.toc-header{padding:18px 16px 12px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--bg2);z-index:2}
+.toc-back{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--t2);text-decoration:none;margin-bottom:10px;transition:color .15s}
+.toc-back:hover{color:var(--acc)}
+.toc-module-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:var(--t1)}
+.toc-progress-wrap{margin-top:10px}
+.toc-progress-label{display:flex;justify-content:space-between;font-size:10px;color:var(--t3);margin-bottom:4px;font-family:'JetBrains Mono',monospace}
+.toc-progress-bar{height:3px;background:var(--border);border-radius:2px;overflow:hidden}
+.toc-progress-fill{height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:2px;transition:width .4s ease}
+.toc-list{padding:8px;flex:1}
+.toc-section{font-size:10px;font-weight:600;color:var(--t3);letter-spacing:1.2px;text-transform:uppercase;padding:10px 8px 4px}
+.toc-item{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:7px;font-size:12.5px;color:var(--t2);cursor:pointer;text-decoration:none;transition:all .15s;margin-bottom:1px;position:relative}
+.toc-item:hover{background:var(--bg4);color:var(--t1)}
+.toc-item.active{background:rgba(67,201,138,.1);color:var(--acc)}
+.toc-item.active::before{content:'';position:absolute;left:0;top:20%;height:60%;width:3px;background:var(--acc);border-radius:0 3px 3px 0}
+.toc-check{width:14px;height:14px;flex-shrink:0;border:1.5px solid var(--border2);border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:8px;color:transparent;transition:all .2s}
+.toc-item.done .toc-check{background:var(--green);border-color:var(--green);color:#fff}
+.toc-footer{padding:12px 16px;border-top:1px solid var(--border);display:flex;gap:8px}
+.toc-btn{flex:1;padding:6px;border-radius:6px;border:1px solid var(--border);background:var(--bg4);color:var(--t2);font-size:11px;cursor:pointer;font-family:inherit;transition:all .15s;text-align:center}
+.toc-btn:hover{border-color:var(--acc);color:var(--acc)}
+
+#main{margin-left:260px;flex:1;min-height:100vh}
+#topbar{position:sticky;top:0;z-index:50;background:var(--bg2);border-bottom:1px solid var(--border);padding:0 32px;height:52px;display:flex;align-items:center;justify-content:space-between}
+.topbar-left{display:flex;align-items:center;gap:10px}
+.breadcrumb{font-size:12px;color:var(--t2);font-family:'JetBrains Mono',monospace}
+.breadcrumb a{color:var(--acc);text-decoration:none}
+.topbar-right{display:flex;gap:8px}
+.tb-btn{background:var(--bg4);border:1px solid var(--border);border-radius:7px;padding:5px 12px;font-size:12px;color:var(--t2);cursor:pointer;font-family:inherit;transition:all .15s;display:flex;align-items:center;gap:5px;text-decoration:none}
+.tb-btn:hover{border-color:var(--acc);color:var(--t1)}
+.hamburger{display:none;background:none;border:none;cursor:pointer;color:var(--t2);font-size:20px}
+
+#content{max-width:900px;margin:0 auto;padding:40px 32px 80px}
+.module-hero{margin-bottom:48px;padding-bottom:32px;border-bottom:1px solid var(--border)}
+.module-hero-label{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--acc);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+.module-hero h1{font-family:'Syne',sans-serif;font-size:40px;font-weight:800;line-height:1.1;margin-bottom:16px;background:linear-gradient(135deg,var(--t1) 0%,var(--t2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.module-hero p{font-size:16px;color:var(--t2);max-width:680px;line-height:1.7}
+.module-meta-row{display:flex;gap:16px;flex-wrap:wrap;margin-top:20px}
+.meta-chip{background:var(--bg4);border:1px solid var(--border);border-radius:20px;padding:4px 14px;font-size:12px;color:var(--t2)}
+
+.topic-section{margin-bottom:64px;scroll-margin-top:70px}
+.topic-section h2{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:var(--t1);margin-bottom:8px;display:flex;align-items:center;gap:12px}
+.section-num{font-size:12px;color:var(--acc);font-family:'JetBrains Mono',monospace;background:rgba(67,201,138,.08);border:1px solid rgba(67,201,138,.2);border-radius:4px;padding:2px 8px}
+.topic-divider{height:1px;background:var(--border);margin-bottom:24px}
+h3{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:var(--t1);margin:28px 0 12px}
+h4{font-size:14px;font-weight:600;color:var(--acc2);text-transform:uppercase;letter-spacing:.8px;margin:20px 0 8px;font-family:'JetBrains Mono',monospace}
+p{color:var(--t2);margin-bottom:14px;font-size:14.5px;line-height:1.8}
+strong{color:var(--t1);font-weight:600}
+em{color:var(--acc2);font-style:italic}
+ul,ol{color:var(--t2);padding-left:22px;margin-bottom:14px}
+li{margin-bottom:6px;font-size:14.5px;line-height:1.7}
+li::marker{color:var(--acc)}
+
+pre{background:var(--code-bg);border:1px solid var(--code-border);border-radius:10px;padding:20px 22px;overflow-x:auto;margin:16px 0 20px;position:relative;font-size:13px;line-height:1.7}
+pre::before{content:attr(data-lang);position:absolute;top:10px;right:14px;font-size:10px;color:var(--t3);font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:1px}
+code{font-family:'JetBrains Mono',monospace;font-size:13px}
+p code,li code{background:var(--bg4);border:1px solid var(--border);border-radius:4px;padding:1px 6px;font-size:12.5px;color:var(--cyan)}
+
+.box{border-radius:10px;padding:16px 20px;margin:16px 0 20px;border-left:3px solid;font-size:14px}
+.box-info{background:rgba(100,181,246,.07);border-color:var(--blue)}
+.box-warn{background:rgba(255,138,61,.07);border-color:var(--orange)}
+.box-danger{background:rgba(227,93,93,.07);border-color:var(--red)}
+.box-success{background:rgba(71,162,72,.07);border-color:var(--green)}
+.box-note{background:rgba(77,208,225,.07);border-color:var(--cyan)}
+.box-title{font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px;font-family:'JetBrains Mono',monospace}
+.box-info .box-title{color:var(--blue)}
+.box-warn .box-title{color:var(--orange)}
+.box-danger .box-title{color:var(--red)}
+.box-success .box-title{color:var(--green)}
+.box-note .box-title{color:var(--cyan)}
+
+table{width:100%;border-collapse:collapse;margin:16px 0 20px;font-size:13.5px}
+th{background:var(--bg4);border:1px solid var(--border);padding:10px 14px;text-align:left;font-weight:600;color:var(--t1);font-family:'Syne',sans-serif;font-size:13px}
+td{border:1px solid var(--border);padding:9px 14px;color:var(--t2);vertical-align:top}
+tr:hover td{background:var(--bg4)}
+td code{font-size:12px}
+
+.interview-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.iq-card{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:14px;cursor:pointer;transition:border-color .2s}
+.iq-card:hover{border-color:var(--border2)}
+.iq-q{font-size:13px;color:var(--t1);font-weight:500;margin-bottom:0}
+.iq-a{font-size:12.5px;color:var(--t2);margin-top:8px;display:none;line-height:1.6}
+.iq-card.open .iq-a{display:block}
+.iq-card.open{border-color:var(--acc)}
+.iq-toggle{font-size:10px;color:var(--acc);margin-top:6px;display:block}
+
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+@media(max-width:960px){
+  #toc{transform:translateX(-100%)}
+  #toc.open{transform:translateX(0)}
+  #main{margin-left:0}
+  .hamburger{display:block}
+  #content{padding:24px 20px 60px}
+  .interview-grid{grid-template-columns:1fr}
+  .module-hero h1{font-size:28px}
+}
+#toc-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99}
+@media(max-width:960px){#toc-overlay.show{display:block}}
+:target{scroll-margin-top:70px}
+</style>
+</head>
+<body>
+
+<aside id="toc">
+  <div class="toc-header">
+    <a href="../index.html" class="toc-back">← Volver al Dashboard</a>
+    <div class="toc-module-title">📦 Catálogo de Productos</div>
+    <div class="toc-progress-wrap">
+      <div class="toc-progress-label"><span>Progreso</span><span id="toc-pct">0%</span></div>
+      <div class="toc-progress-bar"><div class="toc-progress-fill" id="toc-fill"></div></div>
+    </div>
+  </div>
+  <nav class="toc-list">
+    <div class="toc-section">Producto Simple</div>
+    <a class="toc-item" href="#crear-simple" data-id="t1"><div class="toc-check">✓</div>Crear un Producto Simple</a>
+    <a class="toc-item" href="#descripciones" data-id="t2"><div class="toc-check">✓</div>Descripción Corta vs Completa</a>
+    <a class="toc-item" href="#imagenes-producto" data-id="t3"><div class="toc-check">✓</div>Imágenes de Producto</a>
+    <a class="toc-item" href="#precios" data-id="t4"><div class="toc-check">✓</div>Precio Regular vs Oferta</a>
+    <a class="toc-item" href="#inventario" data-id="t5"><div class="toc-check">✓</div>Gestión de Inventario</a>
+    <a class="toc-item" href="#sku" data-id="t6"><div class="toc-check">✓</div>SKU y Códigos de Barra</a>
+
+    <div class="toc-section">Organización</div>
+    <a class="toc-item" href="#categorias" data-id="t7"><div class="toc-check">✓</div>Categorías de Producto</a>
+    <a class="toc-item" href="#etiquetas" data-id="t8"><div class="toc-check">✓</div>Etiquetas de Producto</a>
+    <a class="toc-item" href="#atributos" data-id="t9"><div class="toc-check">✓</div>Atributos Globales vs Personalizados</a>
+
+    <div class="toc-section">Tipos Avanzados</div>
+    <a class="toc-item" href="#variables" data-id="t10"><div class="toc-check">✓</div>Productos Variables</a>
+    <a class="toc-item" href="#agrupados" data-id="t11"><div class="toc-check">✓</div>Productos Agrupados</a>
+    <a class="toc-item" href="#virtuales" data-id="t12"><div class="toc-check">✓</div>Productos Virtuales</a>
+    <a class="toc-item" href="#descargables" data-id="t13"><div class="toc-check">✓</div>Productos Descargables</a>
+    <a class="toc-item" href="#externos" data-id="t14"><div class="toc-check">✓</div>Productos Externos/Afiliados</a>
+
+    <div class="toc-section">Extras y Escala</div>
+    <a class="toc-item" href="#resenas" data-id="t15"><div class="toc-check">✓</div>Reseñas de Producto</a>
+    <a class="toc-item" href="#relacionados" data-id="t16"><div class="toc-check">✓</div>Productos Relacionados</a>
+    <a class="toc-item" href="#importacion" data-id="t17"><div class="toc-check">✓</div>Importación/Exportación CSV</a>
+    <a class="toc-item" href="#interviews" data-id="t18"><div class="toc-check">✓</div>Preguntas de Entrevista</a>
+  </nav>
+  <div class="toc-footer">
+    <button class="toc-btn" onclick="toggleTheme()">🌙 Tema</button>
+    <button class="toc-btn" onclick="markAllDone()">✅ Todo</button>
+    <button class="toc-btn" onclick="resetProgress()">↺ Reset</button>
+  </div>
+</aside>
+
+<div id="toc-overlay" onclick="closeToc()"></div>
+
+<main id="main">
+  <header id="topbar">
+    <div class="topbar-left">
+      <button class="hamburger" onclick="openToc()">☰</button>
+      <div class="breadcrumb"><a href="../index.html">WooCommerce TechAcademy</a> › Catálogo de Productos</div>
+    </div>
+    <div class="topbar-right">
+      <button class="tb-btn" onclick="toggleTheme()">🌙</button>
+      <a href="../index.html" class="tb-btn">← Dashboard</a>
+    </div>
+  </header>
+
+  <div id="content">
+
+    <div class="module-hero">
+      <div class="module-hero-label">Módulo 02 — El Corazón de la Tienda</div>
+      <h1>Catálogo de Productos</h1>
+      <p>Desde un producto simple hasta variaciones complejas de talle/color, productos digitales descargables, y la importación masiva de miles de ítems — este módulo cubre todo lo necesario para poblar y organizar el catálogo de cualquier tienda, sin importar el tipo de negocio.</p>
+      <div class="module-meta-row">
+        <span class="meta-chip">📖 18 temas</span>
+        <span class="meta-chip">⏱️ ~15 horas</span>
+        <span class="meta-chip">🎯 Principiante-Intermedio</span>
+        <span class="meta-chip">📦 WooCommerce 8.x</span>
+      </div>
+    </div>
+
+    <!-- 1 -->
+    <section class="topic-section" id="crear-simple">
+      <h2><span class="section-num">01</span>Crear un Producto Simple</h2>
+      <div class="topic-divider"></div>
+
+      <p>El producto <strong>Simple</strong> es el tipo por defecto — sin variaciones, un único precio y stock.</p>
+
+      <ol>
+        <li>Productos → Añadir nuevo</li>
+        <li>Título y descripción del producto</li>
+        <li>Pestaña "Datos del producto" → General (precio), Inventario (stock), Envío (peso/dimensiones)</li>
+        <li>Imagen destacada y galería (tema 3)</li>
+        <li>Categorías y etiquetas (temas 7-8)</li>
+        <li>Publicar</li>
+      </ol>
+
+      <div class="box box-info">
+        <div class="box-title">💡 La Mayoría del Catálogo de Cualquier Tienda Es Producto Simple</div>
+        <p style="margin:0">Aunque WooCommerce ofrece 6 tipos de producto distintos, la ENORME mayoría de ítems de cualquier catálogo real son productos Simples — dominar este flujo básico a fondo (todos los campos, su propósito, y las decisiones correctas en cada uno) es la base sobre la que se construyen los tipos más complejos vistos más adelante en este módulo.</p>
+      </div>
+    </section>
+
+    <!-- 2 -->
+    <section class="topic-section" id="descripciones">
+      <h2><span class="section-num">02</span>Descripción Corta vs Completa</h2>
+      <div class="topic-divider"></div>
+
+      <table>
+        <tr><th></th><th>Descripción Corta</th><th>Descripción Completa</th></tr>
+        <tr><td>Ubicación típica</td><td>Junto al precio/botón de compra, arriba en la página de producto</td><td>Sección dedicada más abajo en la página</td></tr>
+        <tr><td>Longitud</td><td>Breve — 2-3 líneas destacando lo esencial</td><td>Extensa — detalles completos, especificaciones, uso</td></tr>
+        <tr><td>Propósito</td><td>Convencer RÁPIDO al visitante que ya está decidido a comprar</td><td>Responder dudas de quien todavía está evaluando, y aportar contenido para SEO</td></tr>
+      </table>
+
+      <div class="box box-warn">
+        <div class="box-title">⚠️ Copiar/Pegar la Misma Descripción del Fabricante en Cientos de Productos Perjudica el SEO</div>
+        <p style="margin:0">Un error extremadamente común en tiendas con catálogo de terceros (dropshipping, reventa): usar la descripción EXACTA que provee el fabricante, idéntica a la de cientos de otras tiendas vendiendo el mismo producto — Google penaliza contenido duplicado, dificultando el posicionamiento. Reescribir descripciones con voz propia, aunque sea tiempo adicional, tiene impacto real en SEO (profundizado en el Módulo 10).</p>
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section class="topic-section" id="imagenes-producto">
+      <h2><span class="section-num">03</span>Imágenes de Producto</h2>
+      <div class="topic-divider"></div>
+
+      <ul>
+        <li><strong>Imagen destacada</strong> — la principal, mostrada en listados de catálogo y como primera imagen en la ficha</li>
+        <li><strong>Galería de producto</strong> — imágenes adicionales (ángulos distintos, detalles, en uso) mostradas como carrusel/miniaturas en la ficha</li>
+        <li>Dimensiones CONSISTENTES entre todos los productos — imágenes de proporciones distintas generan un catálogo visualmente desprolijo</li>
+        <li>Fondo consistente (blanco/transparente es el estándar más común) para coherencia visual del catálogo completo</li>
+      </ul>
+
+      <div class="box box-danger">
+        <div class="box-title">🚫 Imágenes de Producto Sin Optimizar Son la Causa #1 de Tiendas Lentas</div>
+        <p style="margin:0">Un catálogo con cientos de productos, cada uno con 3-5 imágenes de alta resolución sin comprimir, puede fácilmente sumar CIENTOS de MB de peso total — la optimización de imágenes (formatos WebP, compresión, lazy loading, todo cubierto en la academia de WordPress y profundizado en el Módulo 10 de esta academia) no es opcional en e-commerce, es un requisito de negocio directo: cada segundo adicional de carga reduce medible mente la tasa de conversión.</p>
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section class="topic-section" id="precios">
+      <h2><span class="section-num">04</span>Precio Regular vs Oferta</h2>
+      <div class="topic-divider"></div>
+
+      <ul>
+        <li><strong>Precio regular</strong> — el precio "normal" del producto</li>
+        <li><strong>Precio de oferta</strong> — precio con descuento; cuando está configurado, WooCommerce muestra AMBOS (el regular tachado + el de oferta destacado)</li>
+        <li><strong>Programar fechas de oferta</strong> — inicio/fin automático, sin necesitar quitar manualmente el precio de oferta cuando termina la promoción</li>
+      </ul>
+
+      <div class="box box-note">
+        <div class="box-title">💡 Mostrar el Precio Tachado Genera un Efecto Psicológico de Urgencia/Valor Real</div>
+        <p style="margin:0">El contraste visual entre precio regular tachado y precio de oferta destacado es una técnica de conversión probada — comunica valor percibido ("estoy ahorrando") de forma mucho más efectiva que simplemente mostrar el precio final con descuento ya aplicado sin ninguna referencia de comparación.</p>
+      </div>
+    </section>
+
+    <!-- 5 -->
+    <section class="topic-section" id="inventario">
+      <h2><span class="section-num">05</span>Gestión de Inventario</h2>
+      <div class="topic-divider"></div>
+
+      <ul>
+        <li><strong>Gestionar stock</strong> — activar el control de cantidad exacta disponible; al desactivarlo, el producto siempre aparece "en stock" sin límite numérico</li>
+        <li><strong>Cantidad en stock</strong> — número exacto disponible, se descuenta automáticamente con cada venta</li>
+        <li><strong>Umbral de stock bajo</strong> — notifica al administrador cuando queda poco inventario</li>
+        <li><strong>Permitir pedidos pendientes (backorders)</strong> — permite seguir vendiendo aunque el stock llegue a 0, marcando el pedido para reposición futura</li>
+      </ul>
+
+      <div class="box box-warn">
+        <div class="box-title">⚠️ Vender sin Gestión de Stock Activa en un Negocio con Inventario Físico Limitado Es Riesgoso</div>
+        <p style="margin:0">Desactivar la gestión de stock (dejando el producto "siempre disponible") es apropiado SOLO para productos verdaderamente ilimitados (digitales, servicios) — para productos físicos con cantidad finita, no gestionar el stock activamente puede resultar en vender más unidades de las que realmente existen, generando el problema de tener que cancelar/reembolsar pedidos ya confirmados, dañando la confianza del cliente.</p>
+      </div>
+    </section>
+
+    <!-- 6 -->
+    <section class="topic-section" id="sku">
+      <h2><span class="section-num">06</span>SKU y Códigos de Barra</h2>
+      <div class="topic-divider"></div>
+
+      <p>El <strong>SKU</strong> (Stock Keeping Unit) es un código ÚNICO e interno que identifica cada producto (o variación específica) — usado para llevar control de inventario, especialmente crítico si el negocio también gestiona inventario físico offline.</p>
+
+      <ul>
+        <li>Convención recomendada: código legible con estructura lógica (ej. <code>REM-AZUL-M</code> para "Remera Azul talle M")</li>
+        <li>Debe ser ÚNICO en toda la tienda — WooCommerce advierte si se repite</li>
+        <li>Útil para sincronización con sistemas externos de inventario/contabilidad (relacionado con la REST API vista en Módulo 1)</li>
+      </ul>
+    </section>
+
+    <!-- 7 -->
+    <section class="topic-section" id="categorias">
+      <h2><span class="section-num">07</span>Categorías de Producto</h2>
+      <div class="topic-divider"></div>
+
+      <p>Las <strong>Categorías de Producto</strong> son jerárquicas (pueden tener subcategorías) — la estructura de navegación PRINCIPAL del catálogo.</p>
+
+<pre data-lang="text"><code>Ropa
+├── Hombre
+│   ├── Remeras
+│   └── Pantalones
+└── Mujer
+    ├── Vestidos
+    └── Pantalones</code></pre>
+
+      <div class="box box-info">
+        <div class="box-title">💡 Planificar la Estructura de Categorías ANTES de Cargar Productos</div>
+        <p style="margin:0">Reestructurar categorías después de tener cientos de productos ya clasificados es considerablemente más trabajo que planificar una jerarquía lógica desde el inicio — pensar la estructura de categorías como el "índice" de un catálogo físico: debe reflejar cómo el cliente REALMENTE busca y navega, no cómo internamente el negocio organiza su inventario.</p>
+      </div>
+    </section>
+
+    <!-- 8 -->
+    <section class="topic-section" id="etiquetas">
+      <h2><span class="section-num">08</span>Etiquetas de Producto</h2>
+      <div class="topic-divider"></div>
+
+      <p>Las <strong>Etiquetas</strong> (Tags), a diferencia de las categorías, NO son jerárquicas — útiles para atributos transversales que cruzan múltiples categorías.</p>
+
+      <ul>
+        <li>Ejemplos: "nuevo", "más vendido", "oferta", "edición limitada"</li>
+        <li>Permiten filtrar/mostrar productos que comparten una característica sin importar su categoría específica</li>
+        <li>Usadas frecuentemente para crear secciones especiales en la página de Inicio ("Productos Destacados" mostrando todo lo etiquetado como "destacado")</li>
+      </ul>
+    </section>
+
+    <!-- 9 -->
+    <section class="topic-section" id="atributos">
+      <h2><span class="section-num">09</span>Atributos Globales vs Personalizados</h2>
+      <div class="topic-divider"></div>
+
+      <table>
+        <tr><th></th><th>Atributos Globales</th><th>Atributos Personalizados (locales)</th></tr>
+        <tr><td>Reutilización</td><td>Definidos UNA vez, reutilizables en TODOS los productos</td><td>Específicos de un único producto</td></tr>
+        <tr><td>Uso con variaciones</td><td>Necesario si se usarán para crear Variaciones (tema 10)</td><td>NO puede usarse para variaciones</td></tr>
+        <tr><td>Gestión</td><td>Productos → Atributos, panel dedicado</td><td>Directamente en la pestaña de Atributos del producto</td></tr>
+        <tr><td>Ejemplo</td><td>"Color" (Rojo, Azul, Verde) usado en 200 productos distintos</td><td>"Material de fabricación especial" solo relevante para un producto puntual</td></tr>
+      </table>
+
+      <div class="box box-danger">
+        <div class="box-title">🚫 Usar Atributos Personalizados para Crear Variaciones Es un Error Común de Principiante</div>
+        <p style="margin:0">WooCommerce EXIGE que los atributos usados para generar Variaciones sean GLOBALES — si se define "Talle" como atributo personalizado solo en ese producto, no aparecerá disponible para crear variaciones. Planificar de antemano CUÁLES atributos se usarán para variaciones (Talle, Color) y crearlos como Globales desde Productos → Atributos evita este bloqueo frustrante al llegar al paso de crear variaciones.</p>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="topic-section" id="variables">
+      <h2><span class="section-num">10</span>Productos Variables</h2>
+      <div class="topic-divider"></div>
+
+      <p>Un producto <strong>Variable</strong> tiene múltiples combinaciones (variaciones) de sus atributos, cada una con SU PROPIO precio, stock, e imagen opcional.</p>
+
+      <ol>
+        <li>Cambiar el tipo de producto a "Variable" en el desplegable de Datos del producto</li>
+        <li>Pestaña Atributos → agregar los atributos globales relevantes (Talle, Color) y marcar "Usado para variaciones"</li>
+        <li>Pestaña Variaciones → "Generar variaciones" — crea automáticamente TODAS las combinaciones posibles</li>
+        <li>Configurar precio/stock/imagen INDIVIDUAL para cada variación generada (o dejar que hereden del producto padre si no varían)</li>
+      </ol>
+
+      <div class="box box-warn">
+        <div class="box-title">⚠️ Generar Variaciones Crea el Producto CARTESIANO Completo — Revisar y Eliminar las Inválidas</div>
+        <p style="margin:0">Si un producto tiene 5 colores y 4 talles, "Generar variaciones" crea AUTOMÁTICAMENTE las 20 combinaciones posibles — incluso si alguna combinación específica no existe realmente en stock (ej. no se fabrica "Rojo Talle XXL"). Revisar y eliminar manualmente las variaciones que no aplican, o marcarlas simplemente sin stock, es un paso necesario tras la generación automática.</p>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="topic-section" id="agrupados">
+      <h2><span class="section-num">11</span>Productos Agrupados</h2>
+      <div class="topic-divider"></div>
+
+      <p>Un producto <strong>Agrupado</strong> (Grouped) muestra VARIOS productos simples relacionados en una única página, comprables individual o conjuntamente — útil para "sets" o colecciones.</p>
+
+      <ul>
+        <li>Ejemplo: "Set de Cubiertos" que agrupa "Tenedor", "Cuchillo", "Cuchara" (cada uno vendible por separado también)</li>
+        <li>El cliente elige CUÁLES de los productos agrupados quiere comprar, con checkboxes/cantidades individuales</li>
+        <li>No tiene precio propio — el precio se calcula sumando los productos individuales seleccionados</li>
+      </ul>
+    </section>
+
+    <!-- 12 -->
+    <section class="topic-section" id="virtuales">
+      <h2><span class="section-num">12</span>Productos Virtuales</h2>
+      <div class="topic-divider"></div>
+
+      <p>Un producto <strong>Virtual</strong> (checkbox simple en Datos del producto) indica que NO requiere envío físico — WooCommerce oculta automáticamente los campos de peso/dimensiones y omite el cálculo de costos de envío para ese producto.</p>
+
+      <ul>
+        <li>Ejemplos: servicios de consultoría, membresías, cursos en vivo, citas</li>
+        <li>Si TODOS los productos del carrito son virtuales, WooCommerce omite completamente el paso de dirección de envío en el checkout (Módulo 5)</li>
+      </ul>
+    </section>
+
+    <!-- 13 -->
+    <section class="topic-section" id="descargables">
+      <h2><span class="section-num">13</span>Productos Descargables</h2>
+      <div class="topic-divider"></div>
+
+      <p>Un producto <strong>Descargable</strong> entrega automáticamente un archivo digital al cliente tras completar la compra — ebooks, software, plantillas, música.</p>
+
+      <ul>
+        <li>Subir el archivo directamente o vincular una URL externa</li>
+        <li><strong>Límite de descargas</strong> — cuántas veces puede el cliente descargar el archivo (útil para prevenir compartir el link indefinidamente)</li>
+        <li><strong>Caducidad de descarga</strong> — días después de la compra en que el enlace deja de funcionar</li>
+        <li>El cliente accede a sus descargas desde "Mi Cuenta" → Descargas</li>
+      </ul>
+
+      <div class="box box-info">
+        <div class="box-title">💡 Combinar Virtual + Descargable Es el Patrón Estándar para Productos Digitales</div>
+        <p style="margin:0">Un ebook o plantilla digital típicamente se marca como AMBOS — Virtual (no requiere envío) Y Descargable (entrega el archivo automáticamente) — la combinación estándar para cualquier producto 100% digital sin componente físico.</p>
+      </div>
+    </section>
+
+    <!-- 14 -->
+    <section class="topic-section" id="externos">
+      <h2><span class="section-num">14</span>Productos Externos/Afiliados</h2>
+      <div class="topic-divider"></div>
+
+      <p>Un producto <strong>Externo/Afiliado</strong> muestra un botón que redirige al cliente a comprarlo en OTRO sitio web — usado en modelos de negocio de afiliados o catálogos curados que enlazan a terceros.</p>
+
+      <ul>
+        <li>El botón "Comprar producto" reemplaza el "Añadir al carrito" estándar</li>
+        <li>La transacción real ocurre en el sitio externo, WooCommerce no procesa el pago para este tipo</li>
+        <li>Útil para sitios de "curaduría" o comparación de precios que ganan comisión por referir tráfico</li>
+      </ul>
+    </section>
+
+    <!-- 15 -->
+    <section class="topic-section" id="resenas">
+      <h2><span class="section-num">15</span>Reseñas de Producto</h2>
+      <div class="topic-divider"></div>
+
+      <p>WooCommerce incluye <strong>reseñas con calificación de estrellas</strong> nativamente para cada producto, aprovechando el sistema de comentarios de WordPress.</p>
+
+      <ul>
+        <li>Habilitar/deshabilitar globalmente en Ajustes de WooCommerce → Productos</li>
+        <li>Requerir que solo clientes que COMPRARON el producto puedan dejar reseña (mayor credibilidad, previene reseñas falsas)</li>
+        <li>Schema Markup de reseñas (relacionado con lo visto en el módulo de SEO de la academia de WordPress) puede generar estrellas visibles directamente en resultados de Google</li>
+      </ul>
+
+      <div class="box box-success">
+        <div class="box-title">✅ Las Reseñas Son un Factor de Conversión Comprobado en E-commerce</div>
+        <p style="margin:0">Productos con reseñas genuinas (especialmente con fotos de clientes reales) convierten consistentemente mejor que productos sin ninguna reseña — activar y fomentar activamente esta funcionalidad (con emails de seguimiento pidiendo reseña tras la entrega, visto en el Módulo 9) es una de las optimizaciones de conversión de mayor impacto y menor costo de implementar.</p>
+      </div>
+    </section>
+
+    <!-- 16 -->
+    <section class="topic-section" id="relacionados">
+      <h2><span class="section-num">16</span>Productos Relacionados</h2>
+      <div class="topic-divider"></div>
+
+      <p>WooCommerce muestra automáticamente <strong>Productos Relacionados</strong> al final de la ficha de producto, basándose por defecto en categorías/etiquetas compartidas.</p>
+
+      <ul>
+        <li><strong>Automático</strong> — WooCommerce calcula relacionados basándose en categoría/etiquetas compartidas, sin configuración manual</li>
+        <li><strong>Manual (Upsells/Cross-sells)</strong> — el administrador especifica EXACTAMENTE qué productos mostrar como sugerencia (profundizado en el Módulo 9 de Marketing)</li>
+      </ul>
+    </section>
+
+    <!-- 17 -->
+    <section class="topic-section" id="importacion">
+      <h2><span class="section-num">17</span>Importación/Exportación CSV</h2>
+      <div class="topic-divider"></div>
+
+      <p>Para catálogos GRANDES, cargar productos uno por uno manualmente es inviable — WooCommerce incluye un importador/exportador CSV nativo.</p>
+
+<pre data-lang="csv"><code>Name,SKU,Regular price,Categories,Stock,Description
+Remera Azul,REM-AZUL-M,1500,Ropa > Hombre > Remeras,50,Remera de algodón 100%
+Remera Roja,REM-ROJA-M,1500,Ropa > Hombre > Remeras,30,Remera de algodón 100%</code></pre>
+
+      <ol>
+        <li>Productos → Todos los productos → Importar</li>
+        <li>Subir el archivo CSV, mapear columnas a los campos correspondientes de WooCommerce</li>
+        <li>Ejecutar la importación — WooCommerce crea/actualiza productos en lote</li>
+      </ol>
+
+      <div class="box box-warn">
+        <div class="box-title">⚠️ Probar con un CSV Pequeño Antes de Importar el Catálogo Completo</div>
+        <p style="margin:0">Un error de mapeo de columnas (por ejemplo, confundir la columna de precio con la de stock) puede corromper CIENTOS de productos de golpe si se ejecuta directamente sobre el archivo completo — importar primero un CSV de prueba con 5-10 filas, verificar que el resultado es exactamente el esperado, y RECIÉN entonces proceder con el catálogo completo es la práctica profesional correcta.</p>
+      </div>
+    </section>
+
+    <!-- 18 -->
+    <section class="topic-section" id="interviews">
+      <h2><span class="section-num">18</span>Preguntas de Entrevista</h2>
+      <div class="topic-divider"></div>
+
+      <div class="interview-grid">
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Por qué un atributo debe crearse como "global" para poder usarse en la generación de variaciones de un producto?</div>
+          <div class="iq-a">WooCommerce distingue arquitectónicamente entre dos tipos de atributos de producto: los atributos globales, que se definen y almacenan de forma centralizada en un panel dedicado específico (Productos → Atributos) precisamente para que puedan reutilizarse consistentemente a través de múltiples productos distintos del catálogo completo de la tienda, y los atributos personalizados o locales, que se definen de forma aislada y específica dentro de un único producto individual sin ninguna posibilidad de reutilización estructurada hacia otros productos del catálogo. El sistema de generación automática de variaciones de WooCommerce requiere específicamente atributos globales porque necesita poder referenciar de forma consistente y estructurada los mismos valores posibles de un atributo determinado (por ejemplo, los valores específicos "Rojo", "Azul", "Verde" para el atributo "Color") de manera unificada a través de potencialmente muchos productos variables distintos del catálogo, permitiendo que el sistema calcule y genere automáticamente todas las combinaciones cartesianas posibles entre múltiples atributos globales seleccionados (como Color y Talle combinados) de forma predecible y estructurada. Un atributo personalizado o local, al estar definido de forma aislada exclusivamente dentro del contexto específico de un único producto sin ninguna estructura de datos centralizada y reutilizable subyacente, simplemente no encaja arquitectónicamente dentro de este sistema de generación automática de variaciones que WooCommerce provee, y por lo tanto no aparece disponible como opción seleccionable al intentar marcar atributos específicamente para su uso en variaciones del producto.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Por qué es recomendable reescribir las descripciones de productos en lugar de copiar directamente la descripción provista por el fabricante o proveedor?</div>
+          <div class="iq-a">Cuando múltiples tiendas online distintas venden el mismo producto específico proveniente del mismo fabricante o distribuidor mayorista, es una práctica extremadamente común y casi universal entre esas tiendas competidoras utilizar exactamente la misma descripción de texto que el fabricante provee originalmente como material de marketing estándar del producto, resultando en que ese mismo bloque de texto descriptivo termine apareciendo de forma prácticamente idéntica en docenas o incluso cientos de sitios web completamente distintos e independientes entre sí que casualmente venden ese mismo producto específico. Los motores de búsqueda como Google penalizan activamente en sus algoritmos de posicionamiento el contenido que identifican como duplicado o sustancialmente similar a contenido que ya existe públicamente en otros muchos sitios web distintos, ya que este tipo de contenido duplicado no aporta ningún valor informativo genuinamente nuevo o diferenciado para el usuario que realiza una búsqueda, dificultando consecuentemente que cualquier página específica con ese contenido duplicado logre posicionarse favorablemente en los resultados de búsqueda orgánicos frente a la competencia directa que vende exactamente el mismo producto. Reescribir estas descripciones con una voz y redacción genuinamente propia y diferenciada, aunque efectivamente representa tiempo y esfuerzo editorial adicional considerable multiplicado por cada producto individual del catálogo completo, tiene un impacto real, medible, y directo en la capacidad de esas páginas de producto específicas de posicionarse mejor orgánicamente en los resultados de búsqueda de Google en comparación con competidores que simplemente copiaron sin modificar el mismo texto genérico del fabricante, representando efectivamente una inversión de tiempo con retorno tangible en visibilidad orgánica a mediano y largo plazo.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Cuándo usarías un producto tipo "Agrupado" en lugar de simplemente crear un nuevo producto simple que represente el conjunto completo?</div>
+          <div class="iq-a">Un producto de tipo Agrupado resulta la elección apropiada específicamente cuando el negocio necesita presentar visualmente varios productos individuales ya existentes y vendibles de forma completamente independiente y separada entre sí en el catálogo (cada uno con su propio precio, gestión de stock, y disponibilidad para compra individual), pero al mismo tiempo desea ofrecer también la conveniencia adicional de mostrarlos agrupados juntos en una única página de presentación conjunta, permitiendo que el cliente final elija de forma flexible y granular exactamente cuáles de esos productos individuales específicos del grupo completo desea incluir finalmente en su compra, en lugar de verse forzado a comprar obligatoriamente el conjunto completo predefinido como una única unidad indivisible. Crear en cambio un producto completamente nuevo e independiente que represente rígidamente el "combo" o conjunto completo predefinido tendría sentido en una situación de negocio diferente: cuando el objetivo específico es ofrecer ese conjunto particular de ítems exclusivamente como una única unidad de venta fija e indivisible, típicamente a un precio combinado con descuento respecto a la suma de los precios individuales de cada componente por separado, sin ofrecerle al cliente ninguna flexibilidad real de elegir selectivamente solo algunos componentes específicos del conjunto completo predefinido. La diferencia fundamental entre ambos enfoques radica precisamente en el nivel de flexibilidad de selección que se le ofrece al cliente final: el tipo Agrupado mantiene la independencia total y la flexibilidad completa de elección entre los productos individuales que lo componen aunque se presenten visualmente juntos en una única página, mientras que crear un producto combo completamente nuevo y separado representa más bien una oferta empaquetada fija, predefinida, y generalmente con un precio especial de descuento por conjunto que no ofrece esa misma flexibilidad de selección granular al cliente.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Por qué es importante probar primero con un archivo CSV pequeño antes de ejecutar una importación masiva del catálogo completo?</div>
+          <div class="iq-a">El proceso de importación masiva de productos mediante un archivo CSV en WooCommerce requiere que el usuario mapee correctamente y de forma manual cada columna específica presente en el archivo CSV original hacia el campo correspondiente y correcto dentro de la estructura de datos de productos de WooCommerce (por ejemplo, asegurándose explícitamente de que la columna que efectivamente contiene los valores de precio del archivo se mapee correcta y específicamente hacia el campo de precio regular de WooCommerce, y no accidentalmente hacia algún otro campo completamente distinto como el campo de cantidad de stock disponible). Este proceso de mapeo manual de columnas es inherentemente propenso a errores humanos simples, especialmente en archivos CSV que contienen un número considerable de columnas distintas o cuando los nombres específicos de esas columnas en el archivo original no coinciden de forma obvia, exacta, o completamente intuitiva con los nombres de los campos correspondientes esperados internamente por WooCommerce. Si se comete un error de mapeo de columnas específico y ese error no se detecta oportuna y tempranamente antes de ejecutar la importación completa, y en cambio se ejecuta directamente la importación completa del archivo con potencialmente cientos o incluso miles de productos distintos de una sola vez sin ninguna verificación previa, ese mismo error específico de mapeo se replicará de forma idéntica y consistente en absolutamente TODOS esos productos importados simultáneamente, resultando por ejemplo en que todos los productos importados terminen con sus valores de precio y de stock completamente intercambiados entre sí de forma incorrecta y sistemática. Corregir manualmente después del hecho un error masivo y sistemático de esta naturaleza, ya distribuido y propagado a través de potencialmente miles de productos individuales distintos ya creados en el sistema, resulta considerablemente más costoso, tedioso, y propenso a nuevos errores adicionales que simplemente haber detectado y corregido oportunamente ese mismo error de mapeo específico revisando cuidadosamente el resultado de una importación de prueba mucho más pequeña y manejable, realizada deliberadamente primero con un archivo CSV reducido de solo cinco a diez filas de prueba antes de proceder con confianza verificada hacia la importación del catálogo completo real y definitivo.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+</main>
+
+<script>
+const TODOS = document.querySelectorAll('.toc-item[data-id]').length;
+let done_count = 0;
+
+function loadProgress() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('catalogo_progress') || '{}');
+    document.querySelectorAll('.toc-item[data-id]').forEach(item => {
+      if (saved[item.dataset.id]) { item.classList.add('done'); done_count++; }
+    });
+    updateProgress();
+  } catch(e) {}
+}
+function saveProgress() {
+  const state = {};
+  document.querySelectorAll('.toc-item[data-id]').forEach(item => {
+    if (item.classList.contains('done')) state[item.dataset.id] = true;
+  });
+  try { localStorage.setItem('catalogo_progress', JSON.stringify(state)); } catch(e) {}
+}
+function updateProgress() {
+  const pct = TODOS > 0 ? Math.round((done_count / TODOS) * 100) : 0;
+  document.getElementById('toc-pct').textContent = pct + '%';
+  document.getElementById('toc-fill').style.width = pct + '%';
+}
+document.querySelectorAll('.toc-item[data-id]').forEach(item => {
+  item.addEventListener('click', () => {
+    if (!item.classList.contains('done')) { item.classList.add('done'); done_count++; saveProgress(); updateProgress(); }
+    closeToc();
+    document.querySelectorAll('.toc-item').forEach(i => i.classList.remove('active'));
+    item.classList.add('active');
+  });
+});
+function markAllDone() {
+  document.querySelectorAll('.toc-item[data-id]').forEach(i => i.classList.add('done'));
+  done_count = TODOS; saveProgress(); updateProgress();
+}
+function resetProgress() {
+  document.querySelectorAll('.toc-item[data-id]').forEach(i => i.classList.remove('done'));
+  done_count = 0; try { localStorage.removeItem('catalogo_progress'); } catch(e) {} updateProgress();
+}
+function toggleTheme() {
+  const h = document.documentElement;
+  h.setAttribute('data-theme', h.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  try { localStorage.setItem('woo_academy_theme', h.getAttribute('data-theme')); } catch(e) {}
+}
+function openToc() { document.getElementById('toc').classList.add('open'); document.getElementById('toc-overlay').classList.add('show'); }
+function closeToc() { document.getElementById('toc').classList.remove('open'); document.getElementById('toc-overlay').classList.remove('show'); }
+function toggleIQ(card) {
+  card.classList.toggle('open');
+  card.querySelector('.iq-toggle').textContent = card.classList.contains('open') ? '▼ Ocultar' : '▶ Ver respuesta';
+}
+const sections = document.querySelectorAll('.topic-section[id]');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      document.querySelectorAll('.toc-item').forEach(item => {
+        item.classList.toggle('active', item.getAttribute('href') === '#' + id);
+      });
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+sections.forEach(s => observer.observe(s));
+try { const t = localStorage.getItem('woo_academy_theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch(e) {}
+loadProgress();
+</script>
+</body>
+</html>

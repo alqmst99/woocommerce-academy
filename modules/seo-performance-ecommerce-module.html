@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEO & Performance para E-commerce — WooCommerce TechAcademy Pro</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+
+:root[data-theme="dark"] {
+  --bg:#0a0d10;--bg2:#0d1216;--bg3:#111820;--bg4:#161f28;
+  --border:#1a2530;--border2:#28394a;
+  --t1:#e8f0f4;--t2:#7a94a8;--t3:#3a5568;
+  --acc:#43c98a;--acc2:#5b8def;
+  --green:#47a248;--orange:#ff8a3d;--red:#e35d5d;
+  --yellow:#ffd43b;--purple:#b39ddb;--cyan:#4dd0e1;--blue:#4b8bbe;
+  --code-bg:#080b0d;--code-border:#1a2530;
+}
+:root[data-theme="light"] {
+  --bg:#f0f5f8;--bg2:#ffffff;--bg3:#ffffff;--bg4:#e6eef4;
+  --border:#c8d8e4;--border2:#a8c0d4;
+  --t1:#0a1520;--t2:#2a4a5a;--t3:#5a7a8a;
+  --acc:#1e8a5f;--acc2:#2a56b8;
+  --green:#2e7d32;--orange:#c05a1d;--red:#c62828;
+  --yellow:#a8791f;--purple:#6a4a9e;--cyan:#0e7c8a;--blue:#2f6690;
+  --code-bg:#0a1520;--code-border:#1a2530;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t1);line-height:1.7;display:flex}
+
+#toc{width:260px;min-height:100vh;background:var(--bg2);border-right:1px solid var(--border);position:fixed;top:0;left:0;bottom:0;overflow-y:auto;z-index:100;transition:transform .3s;display:flex;flex-direction:column}
+.toc-header{padding:18px 16px 12px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--bg2);z-index:2}
+.toc-back{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--t2);text-decoration:none;margin-bottom:10px;transition:color .15s}
+.toc-back:hover{color:var(--acc)}
+.toc-module-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:var(--t1)}
+.toc-progress-wrap{margin-top:10px}
+.toc-progress-label{display:flex;justify-content:space-between;font-size:10px;color:var(--t3);margin-bottom:4px;font-family:'JetBrains Mono',monospace}
+.toc-progress-bar{height:3px;background:var(--border);border-radius:2px;overflow:hidden}
+.toc-progress-fill{height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:2px;transition:width .4s ease}
+.toc-list{padding:8px;flex:1}
+.toc-section{font-size:10px;font-weight:600;color:var(--t3);letter-spacing:1.2px;text-transform:uppercase;padding:10px 8px 4px}
+.toc-item{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:7px;font-size:12.5px;color:var(--t2);cursor:pointer;text-decoration:none;transition:all .15s;margin-bottom:1px;position:relative}
+.toc-item:hover{background:var(--bg4);color:var(--t1)}
+.toc-item.active{background:rgba(67,201,138,.1);color:var(--acc)}
+.toc-item.active::before{content:'';position:absolute;left:0;top:20%;height:60%;width:3px;background:var(--acc);border-radius:0 3px 3px 0}
+.toc-check{width:14px;height:14px;flex-shrink:0;border:1.5px solid var(--border2);border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:8px;color:transparent;transition:all .2s}
+.toc-item.done .toc-check{background:var(--green);border-color:var(--green);color:#fff}
+.toc-footer{padding:12px 16px;border-top:1px solid var(--border);display:flex;gap:8px}
+.toc-btn{flex:1;padding:6px;border-radius:6px;border:1px solid var(--border);background:var(--bg4);color:var(--t2);font-size:11px;cursor:pointer;font-family:inherit;transition:all .15s;text-align:center}
+.toc-btn:hover{border-color:var(--acc);color:var(--acc)}
+
+#main{margin-left:260px;flex:1;min-height:100vh}
+#topbar{position:sticky;top:0;z-index:50;background:var(--bg2);border-bottom:1px solid var(--border);padding:0 32px;height:52px;display:flex;align-items:center;justify-content:space-between}
+.topbar-left{display:flex;align-items:center;gap:10px}
+.breadcrumb{font-size:12px;color:var(--t2);font-family:'JetBrains Mono',monospace}
+.breadcrumb a{color:var(--acc);text-decoration:none}
+.topbar-right{display:flex;gap:8px}
+.tb-btn{background:var(--bg4);border:1px solid var(--border);border-radius:7px;padding:5px 12px;font-size:12px;color:var(--t2);cursor:pointer;font-family:inherit;transition:all .15s;display:flex;align-items:center;gap:5px;text-decoration:none}
+.tb-btn:hover{border-color:var(--acc);color:var(--t1)}
+.hamburger{display:none;background:none;border:none;cursor:pointer;color:var(--t2);font-size:20px}
+
+#content{max-width:900px;margin:0 auto;padding:40px 32px 80px}
+.module-hero{margin-bottom:48px;padding-bottom:32px;border-bottom:1px solid var(--border)}
+.module-hero-label{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--acc);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+.module-hero h1{font-family:'Syne',sans-serif;font-size:40px;font-weight:800;line-height:1.1;margin-bottom:16px;background:linear-gradient(135deg,var(--t1) 0%,var(--t2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.module-hero p{font-size:16px;color:var(--t2);max-width:680px;line-height:1.7}
+.module-meta-row{display:flex;gap:16px;flex-wrap:wrap;margin-top:20px}
+.meta-chip{background:var(--bg4);border:1px solid var(--border);border-radius:20px;padding:4px 14px;font-size:12px;color:var(--t2)}
+
+.topic-section{margin-bottom:64px;scroll-margin-top:70px}
+.topic-section h2{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:var(--t1);margin-bottom:8px;display:flex;align-items:center;gap:12px}
+.section-num{font-size:12px;color:var(--acc);font-family:'JetBrains Mono',monospace;background:rgba(67,201,138,.08);border:1px solid rgba(67,201,138,.2);border-radius:4px;padding:2px 8px}
+.topic-divider{height:1px;background:var(--border);margin-bottom:24px}
+p{color:var(--t2);margin-bottom:14px;font-size:14.5px;line-height:1.8}
+strong{color:var(--t1);font-weight:600}
+ul,ol{color:var(--t2);padding-left:22px;margin-bottom:14px}
+li{margin-bottom:6px;font-size:14.5px;line-height:1.7}
+li::marker{color:var(--acc)}
+
+pre{background:var(--code-bg);border:1px solid var(--code-border);border-radius:10px;padding:20px 22px;overflow-x:auto;margin:16px 0 20px;position:relative;font-size:13px;line-height:1.7}
+pre::before{content:attr(data-lang);position:absolute;top:10px;right:14px;font-size:10px;color:var(--t3);font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:1px}
+code{font-family:'JetBrains Mono',monospace;font-size:13px}
+p code,li code{background:var(--bg4);border:1px solid var(--border);border-radius:4px;padding:1px 6px;font-size:12.5px;color:var(--cyan)}
+.st{color:#c3e88d}.nm{color:#f78c6c}.cm{color:#546e7a;font-style:italic}
+
+.box{border-radius:10px;padding:16px 20px;margin:16px 0 20px;border-left:3px solid;font-size:14px}
+.box-info{background:rgba(100,181,246,.07);border-color:var(--blue)}
+.box-warn{background:rgba(255,138,61,.07);border-color:var(--orange)}
+.box-danger{background:rgba(227,93,93,.07);border-color:var(--red)}
+.box-success{background:rgba(71,162,72,.07);border-color:var(--green)}
+.box-note{background:rgba(77,208,225,.07);border-color:var(--cyan)}
+.box-title{font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px;font-family:'JetBrains Mono',monospace}
+.box-info .box-title{color:var(--blue)}
+.box-warn .box-title{color:var(--orange)}
+.box-danger .box-title{color:var(--red)}
+.box-success .box-title{color:var(--green)}
+.box-note .box-title{color:var(--cyan)}
+
+table{width:100%;border-collapse:collapse;margin:16px 0 20px;font-size:13.5px}
+th{background:var(--bg4);border:1px solid var(--border);padding:10px 14px;text-align:left;font-weight:600;color:var(--t1);font-family:'Syne',sans-serif;font-size:13px}
+td{border:1px solid var(--border);padding:9px 14px;color:var(--t2);vertical-align:top}
+tr:hover td{background:var(--bg4)}
+
+.interview-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.iq-card{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:14px;cursor:pointer;transition:border-color .2s}
+.iq-card:hover{border-color:var(--border2)}
+.iq-q{font-size:13px;color:var(--t1);font-weight:500;margin-bottom:0}
+.iq-a{font-size:12.5px;color:var(--t2);margin-top:8px;display:none;line-height:1.6}
+.iq-card.open .iq-a{display:block}
+.iq-card.open{border-color:var(--acc)}
+.iq-toggle{font-size:10px;color:var(--acc);margin-top:6px;display:block}
+
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+@media(max-width:960px){
+  #toc{transform:translateX(-100%)}
+  #toc.open{transform:translateX(0)}
+  #main{margin-left:0}
+  .hamburger{display:block}
+  #content{padding:24px 20px 60px}
+  .interview-grid{grid-template-columns:1fr}
+  .module-hero h1{font-size:28px}
+}
+#toc-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99}
+@media(max-width:960px){#toc-overlay.show{display:block}}
+:target{scroll-margin-top:70px}
+</style>
+</head>
+<body>
+
+<aside id="toc">
+  <div class="toc-header">
+    <a href="../index.html" class="toc-back">← Volver al Dashboard</a>
+    <div class="toc-module-title">🚀 SEO & Performance</div>
+    <div class="toc-progress-wrap">
+      <div class="toc-progress-label"><span>Progreso</span><span id="toc-pct">0%</span></div>
+      <div class="toc-progress-bar"><div class="toc-progress-fill" id="toc-fill"></div></div>
+    </div>
+  </div>
+  <nav class="toc-list">
+    <div class="toc-section">SEO de Producto</div>
+    <a class="toc-item" href="#seo-fichas" data-id="t1"><div class="toc-check">✓</div>SEO de Fichas de Producto</a>
+    <a class="toc-item" href="#contenido-duplicado-variaciones" data-id="t2"><div class="toc-check">✓</div>Contenido Duplicado en Variaciones</a>
+    <a class="toc-item" href="#urls-producto" data-id="t3"><div class="toc-check">✓</div>URLs de Producto</a>
+    <a class="toc-item" href="#schema-producto" data-id="t4"><div class="toc-check">✓</div>Schema Markup de Producto</a>
+    <a class="toc-item" href="#schema-oferta" data-id="t5"><div class="toc-check">✓</div>Schema de Precio y Disponibilidad</a>
+
+    <div class="toc-section">SEO de Catálogo</div>
+    <a class="toc-item" href="#categorias-landing" data-id="t6"><div class="toc-check">✓</div>Categorías como Landing Pages</a>
+    <a class="toc-item" href="#productos-sin-stock" data-id="t7"><div class="toc-check">✓</div>Productos Sin Stock</a>
+    <a class="toc-item" href="#paginacion-seo" data-id="t8"><div class="toc-check">✓</div>Paginación y SEO</a>
+    <a class="toc-item" href="#filtros-indexacion" data-id="t9"><div class="toc-check">✓</div>Filtros y Contenido Duplicado</a>
+
+    <div class="toc-section">Performance a Escala</div>
+    <a class="toc-item" href="#cwv-catalogos" data-id="t10"><div class="toc-check">✓</div>Core Web Vitals en Catálogos Grandes</a>
+    <a class="toc-item" href="#imagenes-escala" data-id="t11"><div class="toc-check">✓</div>Optimización de Imágenes a Escala</a>
+    <a class="toc-item" href="#performance-bd" data-id="t12"><div class="toc-check">✓</div>Performance de Base de Datos</a>
+    <a class="toc-item" href="#cdn-ecommerce" data-id="t13"><div class="toc-check">✓</div>CDN para E-commerce</a>
+    <a class="toc-item" href="#gsc-tiendas" data-id="t14"><div class="toc-check">✓</div>Search Console para Tiendas</a>
+    <a class="toc-item" href="#interviews" data-id="t15"><div class="toc-check">✓</div>Preguntas de Entrevista</a>
+  </nav>
+  <div class="toc-footer">
+    <button class="toc-btn" onclick="toggleTheme()">🌙 Tema</button>
+    <button class="toc-btn" onclick="markAllDone()">✅ Todo</button>
+    <button class="toc-btn" onclick="resetProgress()">↺ Reset</button>
+  </div>
+</aside>
+
+<div id="toc-overlay" onclick="closeToc()"></div>
+
+<main id="main">
+  <header id="topbar">
+    <div class="topbar-left">
+      <button class="hamburger" onclick="openToc()">☰</button>
+      <div class="breadcrumb"><a href="../index.html">WooCommerce TechAcademy</a> › SEO & Performance</div>
+    </div>
+    <div class="topbar-right">
+      <button class="tb-btn" onclick="toggleTheme()">🌙</button>
+      <a href="../index.html" class="tb-btn">← Dashboard</a>
+    </div>
+  </header>
+
+  <div id="content">
+
+    <div class="module-hero">
+      <div class="module-hero-label">Módulo 10 — Ser Encontrado y Ser Rápido, a Escala</div>
+      <h1>SEO & Performance para E-commerce</h1>
+      <p>Un catálogo de miles de productos presenta desafíos de SEO y performance completamente distintos a un sitio de contenido simple — contenido duplicado en variaciones, Schema de producto, paginación, y Core Web Vitals cuando cada categoría carga docenas de imágenes. Este módulo aplica el SEO técnico visto en la academia de WordPress específicamente al contexto de catálogos grandes.</p>
+      <div class="module-meta-row">
+        <span class="meta-chip">📖 15 temas</span>
+        <span class="meta-chip">⏱️ ~13 horas</span>
+        <span class="meta-chip">🎯 Avanzado</span>
+        <span class="meta-chip">🚀 Schema / Core Web Vitals</span>
+      </div>
+    </div>
+
+    <!-- 1 -->
+    <section class="topic-section" id="seo-fichas">
+      <h2><span class="section-num">01</span>SEO de Fichas de Producto</h2>
+      <div class="topic-divider"></div>
+
+      <p>Retomando los fundamentos de SEO on-page de la academia de WordPress, aplicados específicamente a fichas de producto individuales:</p>
+
+      <ul>
+        <li><strong>Title tag único por producto</strong> — incluir marca, modelo, y atributo diferenciador clave (ej. "Zapatillas Runner Pro - Azul - Talle 42")</li>
+        <li><strong>Meta descripción persuasiva</strong> — más orientada a CONVERSIÓN que en contenido informativo, ya que el usuario que busca un producto específico está más cerca de la decisión de compra</li>
+        <li><strong>Descripción del producto ORIGINAL</strong> (Módulo 2) — reescrita, no copiada del fabricante, sigue siendo el factor de mayor impacto para posicionar cada ficha individualmente</li>
+      </ul>
+    </section>
+
+    <!-- 2 -->
+    <section class="topic-section" id="contenido-duplicado-variaciones">
+      <h2><span class="section-num">02</span>Contenido Duplicado en Variaciones</h2>
+      <div class="topic-divider"></div>
+
+      <p>Un desafío específico de e-commerce — productos VARIABLES (Módulo 2) con múltiples variaciones (talle, color) pueden generar URLs distintas con contenido CASI idéntico entre sí, confundiendo a los motores de búsqueda sobre cuál versión indexar.</p>
+
+      <div class="box box-warn">
+        <div class="box-title">⚠️ WooCommerce Maneja Esto Razonablemente Bien por Defecto, pero Vale la Pena Verificar</div>
+        <p style="margin:0">Por defecto, WooCommerce mantiene las variaciones dentro de la MISMA URL del producto padre (seleccionables vía JavaScript), evitando el problema de contenido duplicado en la mayoría de configuraciones estándar — pero algunas configuraciones o plugins específicos pueden generar URLs separadas por variación, requiriendo entonces usar etiquetas <code>canonical</code> apuntando a la URL del producto padre para evitar competencia de contenido duplicado entre las propias páginas del mismo negocio.</p>
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section class="topic-section" id="urls-producto">
+      <h2><span class="section-num">03</span>URLs de Producto</h2>
+      <div class="topic-divider"></div>
+
+      <p>WooCommerce → Ajustes → Productos → Avanzado permite personalizar la estructura de "slug base" (prefijo) de las URLs de producto.</p>
+
+<pre data-lang="text"><code>midominio.com/producto/remera-azul          <span class="cm"># slug base por defecto "producto"</span>
+midominio.com/tienda/remera-azul             <span class="cm"># slug base personalizado</span></code></pre>
+
+      <div class="box box-note">
+        <div class="box-title">💡 Definir la Estructura de URL ANTES del Lanzamiento — Cambiarla Después Requiere Redirecciones Masivas</div>
+        <p style="margin:0">Igual que se vio en la academia de WordPress sobre redirecciones 301, cambiar la estructura de slug base de productos DESPUÉS de que el catálogo ya esté indexado en Google requiere configurar redirecciones para CADA producto afectado — decidir esta estructura desde el inicio del proyecto evita ese trabajo masivo posterior.</p>
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section class="topic-section" id="schema-producto">
+      <h2><span class="section-num">04</span>Schema Markup de Producto</h2>
+      <div class="topic-divider"></div>
+
+      <p>El <strong>Product Schema</strong> le comunica a Google explícitamente que una página específica es un producto vendible, habilitando resultados enriquecidos (rich snippets) con precio, disponibilidad, y calificación directamente en los resultados de búsqueda.</p>
+
+<pre data-lang="json"><code>{
+  <span class="st">"@context"</span>: <span class="st">"https://schema.org"</span>,
+  <span class="st">"@type"</span>: <span class="st">"Product"</span>,
+  <span class="st">"name"</span>: <span class="st">"Zapatillas Runner Pro"</span>,
+  <span class="st">"image"</span>: <span class="st">"https://midominio.com/img/zapatillas.jpg"</span>,
+  <span class="st">"description"</span>: <span class="st">"Zapatillas de running con amortiguación avanzada"</span>,
+  <span class="st">"sku"</span>: <span class="st">"ZAP-RUN-001"</span>,
+  <span class="st">"aggregateRating"</span>: {
+    <span class="st">"@type"</span>: <span class="st">"AggregateRating"</span>,
+    <span class="st">"ratingValue"</span>: <span class="nm">4.7</span>,
+    <span class="st">"reviewCount"</span>: <span class="nm">89</span>
+  }
+}</code></pre>
+
+      <div class="box box-success">
+        <div class="box-title">✅ RankMath y Yoast Generan Product Schema Automáticamente para WooCommerce</div>
+        <p style="margin:0">No es necesario escribir este código manualmente — los plugins de SEO vistos en la academia de WordPress (RankMath especialmente) detectan automáticamente que WooCommerce está activo y generan el Schema de Producto correcto para cada ficha, extrayendo los datos directamente de los campos ya completados (precio, stock, reseñas). Verificar con la herramienta de "Rich Results Test" de Google que el Schema se genera correctamente es el único paso manual necesario.</p>
+      </div>
+    </section>
+
+    <!-- 5 -->
+    <section class="topic-section" id="schema-oferta">
+      <h2><span class="section-num">05</span>Schema de Precio y Disponibilidad</h2>
+      <div class="topic-divider"></div>
+
+      <p>Dentro del Product Schema, el sub-elemento <code>Offer</code> comunica específicamente precio actual, moneda, y disponibilidad de stock — datos que Google puede mostrar DIRECTAMENTE en el resultado de búsqueda.</p>
+
+<pre data-lang="json"><code>  <span class="st">"offers"</span>: {
+    <span class="st">"@type"</span>: <span class="st">"Offer"</span>,
+    <span class="st">"priceCurrency"</span>: <span class="st">"USD"</span>,
+    <span class="st">"price"</span>: <span class="nm">89.99</span>,
+    <span class="st">"availability"</span>: <span class="st">"https://schema.org/InStock"</span>
+  }</code></pre>
+
+      <div class="box box-danger">
+        <div class="box-title">🚫 Schema Desactualizado (Precio/Stock Incorrecto) Puede Perjudicar la Confianza y el Posicionamiento</div>
+        <p style="margin:0">Como este dato se genera dinámicamente desde WooCommerce (no es texto estático), se mantiene sincronizado automáticamente con cambios reales de precio/stock — pero vale la pena verificar periódicamente con Google Search Console (tema 14) que no haya errores de Schema reportados, ya que un Schema roto o inconsistente puede afectar negativamente la elegibilidad para resultados enriquecidos.</p>
+      </div>
+    </section>
+
+    <!-- 6 -->
+    <section class="topic-section" id="categorias-landing">
+      <h2><span class="section-num">06</span>Categorías como Landing Pages</h2>
+      <div class="topic-divider"></div>
+
+      <p>Las páginas de CATEGORÍA de producto (Módulo 2) son frecuentemente subestimadas como oportunidad de SEO — pueden posicionar para términos de búsqueda más AMPLIOS que fichas de producto individuales.</p>
+
+      <ul>
+        <li>Agregar una descripción de categoría ÚNICA y sustancial (no solo dejar el campo vacío) — WooCommerce/temas frecuentemente muestran esta descripción en la parte superior de la página de categoría</li>
+        <li>Un término de búsqueda amplio como "zapatillas running" tiene más probabilidad de posicionar vía una página de CATEGORÍA optimizada que vía una ficha de producto individual específica</li>
+      </ul>
+
+      <div class="box box-info">
+        <div class="box-title">💡 Tratar las Categorías Principales como Páginas de Contenido SEO por Derecho Propio</div>
+        <p style="margin:0">En lugar de dejar las páginas de categoría como simples listados de productos sin contexto adicional, agregar un párrafo introductorio optimizado con las palabras clave relevantes (aplicando keyword research visto en la academia de WordPress) convierte estas páginas en oportunidades de posicionamiento genuinas para términos de búsqueda de mayor volumen que fichas individuales de producto específico.</p>
+      </div>
+    </section>
+
+    <!-- 7 -->
+    <section class="topic-section" id="productos-sin-stock">
+      <h2><span class="section-num">07</span>Productos Sin Stock</h2>
+      <div class="topic-divider"></div>
+
+      <table>
+        <tr><th>Estrategia</th><th>Cuándo usarla</th></tr>
+        <tr><td>Mantener la página activa, mostrar "Sin stock"</td><td>Producto que se repondrá pronto — preserva el SEO acumulado de esa URL</td></tr>
+        <tr><td>Redireccionar (301) a un producto similar</td><td>Producto DISCONTINUADO permanentemente — transfiere el valor SEO hacia una alternativa relevante</td></tr>
+        <tr><td>Eliminar sin redirección</td><td>Generalmente EVITAR — genera 404 y pierde todo el SEO acumulado de esa página específica</td></tr>
+      </table>
+
+      <div class="box box-warn">
+        <div class="box-title">⚠️ Eliminar Productos sin Stock Sistemáticamente Destruye SEO Acumulado Innecesariamente</div>
+        <p style="margin:0">Una práctica común pero perjudicial: eliminar automáticamente productos agotados del catálogo. Si el producto simplemente está temporalmente sin stock, mantener la página VIVA con un mensaje claro ("Sin stock, disponible próximamente") preserva todo el SEO ya acumulado por esa URL específica — eliminarla y luego volver a crearla cuando reponga stock significa empezar de cero el posicionamiento de esa página.</p>
+      </div>
+    </section>
+
+    <!-- 8 -->
+    <section class="topic-section" id="paginacion-seo">
+      <h2><span class="section-num">08</span>Paginación y SEO</h2>
+      <div class="topic-divider"></div>
+
+      <p>Catálogos con MUCHOS productos generan páginas de catálogo paginadas (página 1, 2, 3... de resultados) — estas páginas adicionales deben manejarse correctamente para SEO.</p>
+
+      <ul>
+        <li>WordPress/WooCommerce maneja automáticamente etiquetas <code>rel="next"</code> y <code>rel="prev"</code> en la mayoría de configuraciones modernas, ayudando a los motores de búsqueda a entender la relación secuencial entre páginas</li>
+        <li>Asegurar que el TÍTULO de cada página paginada sea único (ej. "Zapatillas - Página 2") para evitar duplicación exacta de metadatos entre páginas de la misma categoría</li>
+      </ul>
+    </section>
+
+    <!-- 9 -->
+    <section class="topic-section" id="filtros-indexacion">
+      <h2><span class="section-num">09</span>Filtros y Contenido Duplicado</h2>
+      <div class="topic-divider"></div>
+
+      <p>Los filtros de catálogo (por precio, color, marca — Módulo 6) frecuentemente generan URLs con parámetros (<code>?color=azul&talle=m</code>) que muestran contenido muy similar al catálogo sin filtrar, generando potencial contenido duplicado a gran escala.</p>
+
+<pre data-lang="text"><code>midominio.com/categoria/zapatillas                          <span class="cm"># página principal</span>
+midominio.com/categoria/zapatillas?color=azul                <span class="cm"># variación filtrada</span>
+midominio.com/categoria/zapatillas?color=azul&talle=42       <span class="cm"># variación filtrada más específica</span></code></pre>
+
+      <div class="box box-danger">
+        <div class="box-title">🚫 Miles de URLs de Filtros Combinados Pueden Diluir el "Presupuesto de Rastreo" de Google</div>
+        <p style="margin:0">Con múltiples atributos filtrables combinables, la cantidad de URLs posibles crece exponencialmente (color × talle × marca × precio) — Google tiene un "presupuesto de rastreo" limitado por sitio, y desperdiciarlo rastreando miles de combinaciones de filtros de bajo valor SEO individual puede reducir la frecuencia con que rastrea las páginas REALMENTE importantes. Configurar <code>robots.txt</code> o etiquetas <code>noindex</code> para URLs con parámetros de filtro es una práctica técnica recomendada en catálogos grandes con muchos atributos combinables.</p>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="topic-section" id="cwv-catalogos">
+      <h2><span class="section-num">10</span>Core Web Vitals en Catálogos Grandes</h2>
+      <div class="topic-divider"></div>
+
+      <p>Retomando los Core Web Vitals de la academia de WordPress (LCP, INP, CLS), con desafíos AMPLIFICADOS en páginas de catálogo mostrando docenas de productos simultáneamente.</p>
+
+      <ul>
+        <li><strong>LCP en páginas de catálogo</strong> — la primera imagen de producto visible determina frecuentemente el LCP; priorizar su carga (igual que se vio con el hero de un sitio estándar)</li>
+        <li><strong>CLS por imágenes de producto sin dimensiones</strong> — con DECENAS de imágenes cargando en una sola página de catálogo, el riesgo de layout shift acumulado es proporcionalmente mayor que en una página con una sola imagen</li>
+      </ul>
+    </section>
+
+    <!-- 11 -->
+    <section class="topic-section" id="imagenes-escala">
+      <h2><span class="section-num">11</span>Optimización de Imágenes a Escala</h2>
+      <div class="topic-divider"></div>
+
+      <p>Retomando la optimización de imágenes (Módulo 2 de esta academia y el Módulo 10 de la academia de WordPress) específicamente para el VOLUMEN de un catálogo grande.</p>
+
+      <ul>
+        <li>Un plugin de optimización de imágenes (Smush, ShortPixel) DEBE procesar automáticamente CADA imagen subida — con cientos/miles de productos, la compresión manual imagen por imagen es inviable</li>
+        <li>Lazy loading (nativo desde WordPress 5.5) es AÚN más crítico en páginas de catálogo con docenas de imágenes — solo las visibles inicialmente deben cargar de inmediato</li>
+      </ul>
+    </section>
+
+    <!-- 12 -->
+    <section class="topic-section" id="performance-bd">
+      <h2><span class="section-num">12</span>Performance de Base de Datos</h2>
+      <div class="topic-divider"></div>
+
+      <p>Retomando la arquitectura de datos vista en el Módulo 1 — catálogos con MILES de productos y miles de pedidos históricos pueden generar tablas de base de datos considerablemente grandes, afectando la velocidad de consultas.</p>
+
+      <ul>
+        <li>HPOS (Módulo 1) mejora significativamente esto para pedidos específicamente</li>
+        <li>Optimización periódica de base de datos (WP-Optimize, visto en la academia de WordPress) limpia datos innecesarios acumulados</li>
+        <li>Para catálogos MUY grandes (decenas de miles de productos), considerar hosting específicamente dimensionado para las necesidades de recursos de ese volumen (Módulo 1)</li>
+      </ul>
+    </section>
+
+    <!-- 13 -->
+    <section class="topic-section" id="cdn-ecommerce">
+      <h2><span class="section-num">13</span>CDN para E-commerce</h2>
+      <div class="topic-divider"></div>
+
+      <p>Retomando Cloudflare (visto en la academia de WordPress) — para tiendas con volumen alto de tráfico e imágenes, un CDN tiene impacto proporcionalmente MAYOR que en un sitio de contenido simple, dado el peso significativo de las imágenes de catálogo.</p>
+
+      <div class="box box-warn">
+        <div class="box-title">⚠️ Verificar Compatibilidad del CDN con Contenido Dinámico Específico de WooCommerce</div>
+        <p style="margin:0">Similar a la consideración de caché vista en el Módulo 6 — configurar el CDN para cachear agresivamente assets ESTÁTICOS (imágenes, CSS, JS) mientras excluye apropiadamente páginas dinámicas específicas de usuario (carrito, checkout, mi cuenta) es igual de importante con un CDN que con un plugin de caché tradicional.</p>
+      </div>
+    </section>
+
+    <!-- 14 -->
+    <section class="topic-section" id="gsc-tiendas">
+      <h2><span class="section-num">14</span>Search Console para Tiendas</h2>
+      <div class="topic-divider"></div>
+
+      <p>Retomando Google Search Console (academia de WordPress) con reportes ESPECÍFICOS relevantes para e-commerce:</p>
+
+      <ul>
+        <li><strong>Reporte de Productos con Rich Results</strong> — muestra específicamente cuántas fichas de producto están generando resultados enriquecidos correctamente vía Schema (temas 4-5)</li>
+        <li><strong>Errores de Merchant Center</strong> (si se usa Google Shopping, visto en el Módulo 9) — vinculado a Search Console, muestra problemas específicos del feed de productos</li>
+        <li><strong>Cobertura de indexación</strong> — especialmente relevante en catálogos grandes, verificar que las páginas de producto IMPORTANTES estén efectivamente indexadas, no excluidas accidentalmente</li>
+      </ul>
+    </section>
+
+    <!-- 15 -->
+    <section class="topic-section" id="interviews">
+      <h2><span class="section-num">15</span>Preguntas de Entrevista</h2>
+      <div class="topic-divider"></div>
+
+      <div class="interview-grid">
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Por qué eliminar sistemáticamente productos sin stock del catálogo es una práctica de SEO perjudicial, y qué alternativas existen?</div>
+          <div class="iq-a">Cuando un producto específico determinado ha estado activo y disponible en el catálogo de una tienda durante un período de tiempo considerable, esa página específica correspondiente a ese producto individual muy probablemente ya acumuló con el paso del tiempo cierto valor real de posicionamiento SEO genuino, potencialmente incluyendo enlaces entrantes desde otros sitios externos (backlinks), un historial de indexación ya establecido y reconocido por los motores de búsqueda, y posiblemente cierto posicionamiento orgánico ya logrado efectivamente para términos de búsqueda relevantes relacionados directamente con ese producto específico particular. Si ese producto específico simplemente se agota temporalmente de stock disponible por cualquier razón operativa normal del negocio (a la espera de una reposición próxima de inventario, por ejemplo) y la respuesta automática del negocio consiste en eliminar completamente esa página específica del sitio en lugar de simplemente mantenerla activa mostrando un mensaje claro de disponibilidad temporal ("Actualmente sin stock, disponible próximamente"), esa acción específica destruye efectivamente e innecesariamente todo ese valor de posicionamiento SEO previamente acumulado de forma completamente evitable, ya que cuando el producto eventualmente se reponga nuevamente en stock disponible, sería necesario entonces crear una página completamente NUEVA desde cero para ese mismo producto, la cual comenzaría efectivamente su proceso completo de indexación, descubrimiento, y posicionamiento orgánico completamente desde el principio sin ningún beneficio ni continuidad del historial y valor previamente acumulado por la página original ya eliminada. La alternativa considerablemente más apropiada y recomendada específicamente para productos que se espera razonablemente reponer nuevamente en un plazo de tiempo relativamente próximo consiste en mantener esa página específica completamente activa y accesible normalmente, simplemente actualizando de forma clara y visible el estado de disponibilidad mostrado para comunicar honestamente la situación temporal actual, preservando así completamente todo el valor SEO ya acumulado por esa URL específica particular. Para productos que en cambio han sido discontinuados de forma genuinamente permanente y definitiva y que no se planea reponer nuevamente en ningún momento futuro, la alternativa técnica más apropiada consiste en implementar una redirección permanente de tipo 301 desde esa URL específica ya discontinuada hacia un producto alternativo genuinamente similar y relevante todavía disponible en el catálogo actual, transfiriendo de esa manera al menos una parte significativa del valor SEO previamente acumulado hacia ese nuevo destino relevante, en lugar de simplemente eliminar la página sin ninguna redirección configurada, lo cual generaría inevitablemente un error 404 sin ningún destino alternativo, perdiendo así completamente y sin ninguna compensación todo ese valor previamente acumulado de forma innecesaria.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">Explica qué es el "presupuesto de rastreo" (crawl budget) y por qué las URLs generadas por combinaciones de filtros de catálogo pueden representar un problema específico para este concepto en tiendas grandes</div>
+          <div class="iq-a">El presupuesto de rastreo, comúnmente denominado en inglés crawl budget, se refiere específicamente a la cantidad limitada, finita, y no ilimitada de recursos computacionales y de tiempo que Google efectivamente asigna y destina para rastrear activamente, explorar, y descubrir sistemáticamente el contenido específico disponible dentro de un sitio web determinado durante un período de tiempo dado, un recurso que no resulta infinito ni completamente ilimitado incluso para sitios web de gran tamaño y considerable autoridad establecida, sino que se encuentra sujeto a límites prácticos reales determinados por factores diversos como la capacidad de respuesta específica del servidor de hosting del sitio en cuestión y la autoridad general ya establecida previamente por ese dominio específico particular. En una tienda de comercio electrónico considerablemente grande que ofrece múltiples atributos filtrables simultáneamente combinables entre sí para refinar los resultados del catálogo mostrado (como filtrar simultáneamente por color específico, talle particular, marca determinada, y rango específico de precio, todos ellos combinables libremente entre sí de múltiples formas distintas), la cantidad matemática total de combinaciones posibles y distintas de URLs generadas automáticamente por esas combinaciones de filtros específicas puede crecer de forma genuinamente exponencial y considerablemente masiva, generando potencialmente muchos miles o incluso decenas de miles de URLs técnicamente distintas entre sí (cada combinación específica de parámetros de filtro aplicados genera técnicamente una URL única y diferenciada), la gran mayoría de las cuales ofrece en la práctica real un valor de contenido genuinamente único y diferenciado extremadamente limitado o directamente insignificante desde una perspectiva de SEO, ya que esencialmente muestran el mismo conjunto de productos base ya existentes simplemente reorganizados, filtrados, o presentados de una forma ligeramente distinta entre sí. Si Google efectivamente invierte una proporción significativa y desproporcionada de su presupuesto de rastreo limitado disponible específicamente para ese sitio particular explorando exhaustivamente estas miles de combinaciones de URLs de filtros de valor SEO individual extremadamente bajo o directamente nulo, dispone consecuentemente de proporcionalmente menos recursos de rastreo disponibles restantes para descubrir, indexar apropiadamente, y actualizar con la frecuencia deseable las páginas genuinamente más importantes, valiosas, y estratégicamente relevantes del mismo sitio (como fichas de producto individuales genuinamente nuevas recién agregadas al catálogo, o páginas de categoría principal con contenido sustancial), potencialmente retrasando o incluso perjudicando negativamente la velocidad y eficacia con la que ese contenido genuinamente valioso e importante logra ser descubierto, indexado apropiadamente, y posicionado efectivamente en los resultados de búsqueda. Por esta razón técnica específica, resulta una práctica recomendada configurar apropiadamente directivas técnicas como reglas específicas en el archivo robots.txt del sitio o etiquetas meta noindex aplicadas específicamente hacia URLs que contienen parámetros de filtro de bajo valor SEO diferenciado, orientando así de forma más eficiente el presupuesto de rastreo limitado disponible de Google específicamente hacia el contenido genuinamente más valioso e importante del sitio completo.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Por qué las páginas de categoría de producto representan una oportunidad de SEO frecuentemente subestimada en comparación con las fichas de producto individuales?</div>
+          <div class="iq-a">Las fichas individuales de producto específico, por su naturaleza inherentemente específica y particular, tienden naturalmente a posicionarse orgánicamente mejor y de forma más efectiva para términos de búsqueda igualmente específicos y particulares relacionados directamente con ese producto individual concreto (como una consulta de búsqueda muy específica del tipo "zapatillas running modelo X talle 42 color azul"), términos de búsqueda que, si bien pueden representar una intención de compra muy avanzada, definida, y cercana a la conversión final, típicamente presentan un volumen total de búsqueda mensual considerablemente menor y más limitado en comparación con términos de búsqueda más amplios, generales, y menos específicos. Las páginas de categoría de producto, en cambio, agrupan y organizan naturalmente MÚLTIPLES productos individuales relacionados entre sí bajo un tema o clasificación común compartida, posicionándose potencialmente de forma mucho más efectiva para términos de búsqueda considerablemente más amplios, generales, y con volúmenes de búsqueda mensual significativamente más altos (como la consulta más general y amplia "zapatillas running" sin ninguna especificación adicional de modelo, talle, o color particular), términos que capturan efectivamente a usuarios que se encuentran todavía en una etapa más temprana y exploratoria de su proceso completo de decisión de compra, sin haber definido aún completamente qué producto específico particular desean adquirir exactamente. Sin embargo, estas páginas de categoría específicas frecuentemente terminan siendo tratadas de forma inapropiadamente descuidada y subestimada desde una perspectiva estratégica de SEO, limitándose habitualmente a mostrar simplemente un listado visual directo de productos disponibles sin ningún contenido textual adicional sustancial, contextual, o genuinamente optimizado que acompañe y enriquezca esa presentación puramente visual del catálogo. Agregar deliberadamente contenido textual introductorio sustancial, único, y genuinamente optimizado específicamente para esas páginas de categoría (aplicando activamente investigación apropiada de palabras clave relevantes según lo cubierto en profundidad en el módulo correspondiente de la academia general de WordPress) convierte efectivamente a estas páginas de categoría, previamente subestimadas y descuidadas, en oportunidades genuinas y considerablemente valiosas de posicionamiento orgánico para esos términos de búsqueda más amplios, generales, y de mayor volumen total mensual de búsquedas, complementando así estratégicamente el trabajo de optimización SEO ya realizado a nivel individual en cada ficha específica de producto particular dentro del catálogo completo.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Por qué el impacto de la optimización de imágenes es proporcionalmente mayor en una página de catálogo de e-commerce que en una página de contenido estándar con una sola imagen?</div>
+          <div class="iq-a">Una página web de contenido informativo estándar y relativamente simple, como por ejemplo un artículo específico de blog, típicamente incorpora y muestra una cantidad relativamente reducida y limitada de imágenes individuales distintas dentro de una única página determinada (frecuentemente apenas una imagen destacada principal, complementada ocasionalmente por algunas pocas imágenes adicionales dispersas a lo largo del contenido completo del artículo), significando en consecuencia que cualquier ineficiencia específica de optimización presente en esas pocas imágenes individuales (como archivos de imagen sin comprimir apropiadamente, o en formatos de archivo considerablemente más pesados y menos eficientes que alternativas modernas disponibles) tiene un impacto acumulativo total relativamente limitado y acotado sobre el peso completo total de esa página específica particular y su tiempo de carga percibido resultante. Una página típica de catálogo de comercio electrónico, en marcado contraste directo, muestra simultáneamente y de forma característica DECENAS de productos individuales distintos dentro de una única página de listado determinada, cada uno de ellos requiriendo mostrar correctamente al menos una imagen representativa individual propia y distintiva (y frecuentemente considerablemente más de una sola imagen por producto individual, considerando variaciones adicionales de color u otros ángulos visuales distintos del mismo producto). Esta diferencia fundamental y sustancial en la cantidad absoluta total de imágenes individuales simultáneamente presentes y cargadas en una única página específica determinada significa que cualquier ineficiencia específica de optimización presente de forma sistemática y consistente en esas imágenes (como no comprimir apropiadamente cada imagen individual antes de subirla al sistema, o no utilizar consistentemente formatos de archivo más modernos, eficientes, y livianos como WebP en lugar de formatos más tradicionales y pesados) se multiplica proporcionalmente de forma directa por esa cantidad considerablemente mayor de imágenes individuales simultáneamente presentes en esa única página específica de catálogo, generando en consecuencia un impacto acumulativo total considerablemente mayor y más significativo sobre el peso completo total de esa página de catálogo específica y su tiempo de carga percibido resultante, en comparación proporcional directa con el impacto acumulativo mucho menor que la misma ineficiencia específica de optimización tendría efectivamente en una página de contenido estándar mostrando apenas una única imagen principal aislada. Por esta razón proporcional directa y matemáticamente demostrable, implementar consistentemente y sin excepción alguna prácticas rigurosas de optimización automática de imágenes (mediante plugins especializados dedicados que procesen automáticamente cada imagen nueva subida al sistema) resulta considerablemente más crítico, urgente, y de mayor impacto relativo específico en el contexto particular de comercio electrónico con catálogos extensos, en comparación con sitios de contenido más simple y con considerablemente menor cantidad total de imágenes individuales presentes simultáneamente por página específica.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+</main>
+
+<script>
+const TODOS = document.querySelectorAll('.toc-item[data-id]').length;
+let done_count = 0;
+
+function loadProgress() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('seo_ecommerce_progress') || '{}');
+    document.querySelectorAll('.toc-item[data-id]').forEach(item => {
+      if (saved[item.dataset.id]) { item.classList.add('done'); done_count++; }
+    });
+    updateProgress();
+  } catch(e) {}
+}
+function saveProgress() {
+  const state = {};
+  document.querySelectorAll('.toc-item[data-id]').forEach(item => {
+    if (item.classList.contains('done')) state[item.dataset.id] = true;
+  });
+  try { localStorage.setItem('seo_ecommerce_progress', JSON.stringify(state)); } catch(e) {}
+}
+function updateProgress() {
+  const pct = TODOS > 0 ? Math.round((done_count / TODOS) * 100) : 0;
+  document.getElementById('toc-pct').textContent = pct + '%';
+  document.getElementById('toc-fill').style.width = pct + '%';
+}
+document.querySelectorAll('.toc-item[data-id]').forEach(item => {
+  item.addEventListener('click', () => {
+    if (!item.classList.contains('done')) { item.classList.add('done'); done_count++; saveProgress(); updateProgress(); }
+    closeToc();
+    document.querySelectorAll('.toc-item').forEach(i => i.classList.remove('active'));
+    item.classList.add('active');
+  });
+});
+function markAllDone() {
+  document.querySelectorAll('.toc-item[data-id]').forEach(i => i.classList.add('done'));
+  done_count = TODOS; saveProgress(); updateProgress();
+}
+function resetProgress() {
+  document.querySelectorAll('.toc-item[data-id]').forEach(i => i.classList.remove('done'));
+  done_count = 0; try { localStorage.removeItem('seo_ecommerce_progress'); } catch(e) {} updateProgress();
+}
+function toggleTheme() {
+  const h = document.documentElement;
+  h.setAttribute('data-theme', h.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  try { localStorage.setItem('woo_academy_theme', h.getAttribute('data-theme')); } catch(e) {}
+}
+function openToc() { document.getElementById('toc').classList.add('open'); document.getElementById('toc-overlay').classList.add('show'); }
+function closeToc() { document.getElementById('toc').classList.remove('open'); document.getElementById('toc-overlay').classList.remove('show'); }
+function toggleIQ(card) {
+  card.classList.toggle('open');
+  card.querySelector('.iq-toggle').textContent = card.classList.contains('open') ? '▼ Ocultar' : '▶ Ver respuesta';
+}
+const sections = document.querySelectorAll('.topic-section[id]');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      document.querySelectorAll('.toc-item').forEach(item => {
+        item.classList.toggle('active', item.getAttribute('href') === '#' + id);
+      });
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+sections.forEach(s => observer.observe(s));
+try { const t = localStorage.getItem('woo_academy_theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch(e) {}
+loadProgress();
+</script>
+</body>
+</html>

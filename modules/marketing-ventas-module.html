@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marketing & Ventas — WooCommerce TechAcademy Pro</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+
+:root[data-theme="dark"] {
+  --bg:#0a0d10;--bg2:#0d1216;--bg3:#111820;--bg4:#161f28;
+  --border:#1a2530;--border2:#28394a;
+  --t1:#e8f0f4;--t2:#7a94a8;--t3:#3a5568;
+  --acc:#f5a623;--acc2:#e0447c;
+  --green:#47a248;--orange:#ff8a3d;--red:#e35d5d;
+  --yellow:#ffd43b;--purple:#b39ddb;--cyan:#4dd0e1;--blue:#4b8bbe;
+  --code-bg:#080b0d;--code-border:#1a2530;
+}
+:root[data-theme="light"] {
+  --bg:#f0f5f8;--bg2:#ffffff;--bg3:#ffffff;--bg4:#e6eef4;
+  --border:#c8d8e4;--border2:#a8c0d4;
+  --t1:#0a1520;--t2:#2a4a5a;--t3:#5a7a8a;
+  --acc:#b2740f;--acc2:#a02563;
+  --green:#2e7d32;--orange:#c05a1d;--red:#c62828;
+  --yellow:#a8791f;--purple:#6a4a9e;--cyan:#0e7c8a;--blue:#2f6690;
+  --code-bg:#0a1520;--code-border:#1a2530;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t1);line-height:1.7;display:flex}
+
+#toc{width:260px;min-height:100vh;background:var(--bg2);border-right:1px solid var(--border);position:fixed;top:0;left:0;bottom:0;overflow-y:auto;z-index:100;transition:transform .3s;display:flex;flex-direction:column}
+.toc-header{padding:18px 16px 12px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--bg2);z-index:2}
+.toc-back{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--t2);text-decoration:none;margin-bottom:10px;transition:color .15s}
+.toc-back:hover{color:var(--acc)}
+.toc-module-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:var(--t1)}
+.toc-progress-wrap{margin-top:10px}
+.toc-progress-label{display:flex;justify-content:space-between;font-size:10px;color:var(--t3);margin-bottom:4px;font-family:'JetBrains Mono',monospace}
+.toc-progress-bar{height:3px;background:var(--border);border-radius:2px;overflow:hidden}
+.toc-progress-fill{height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:2px;transition:width .4s ease}
+.toc-list{padding:8px;flex:1}
+.toc-section{font-size:10px;font-weight:600;color:var(--t3);letter-spacing:1.2px;text-transform:uppercase;padding:10px 8px 4px}
+.toc-item{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:7px;font-size:12.5px;color:var(--t2);cursor:pointer;text-decoration:none;transition:all .15s;margin-bottom:1px;position:relative}
+.toc-item:hover{background:var(--bg4);color:var(--t1)}
+.toc-item.active{background:rgba(245,166,35,.1);color:var(--acc)}
+.toc-item.active::before{content:'';position:absolute;left:0;top:20%;height:60%;width:3px;background:var(--acc);border-radius:0 3px 3px 0}
+.toc-check{width:14px;height:14px;flex-shrink:0;border:1.5px solid var(--border2);border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:8px;color:transparent;transition:all .2s}
+.toc-item.done .toc-check{background:var(--green);border-color:var(--green);color:#fff}
+.toc-footer{padding:12px 16px;border-top:1px solid var(--border);display:flex;gap:8px}
+.toc-btn{flex:1;padding:6px;border-radius:6px;border:1px solid var(--border);background:var(--bg4);color:var(--t2);font-size:11px;cursor:pointer;font-family:inherit;transition:all .15s;text-align:center}
+.toc-btn:hover{border-color:var(--acc);color:var(--acc)}
+
+#main{margin-left:260px;flex:1;min-height:100vh}
+#topbar{position:sticky;top:0;z-index:50;background:var(--bg2);border-bottom:1px solid var(--border);padding:0 32px;height:52px;display:flex;align-items:center;justify-content:space-between}
+.topbar-left{display:flex;align-items:center;gap:10px}
+.breadcrumb{font-size:12px;color:var(--t2);font-family:'JetBrains Mono',monospace}
+.breadcrumb a{color:var(--acc);text-decoration:none}
+.topbar-right{display:flex;gap:8px}
+.tb-btn{background:var(--bg4);border:1px solid var(--border);border-radius:7px;padding:5px 12px;font-size:12px;color:var(--t2);cursor:pointer;font-family:inherit;transition:all .15s;display:flex;align-items:center;gap:5px;text-decoration:none}
+.tb-btn:hover{border-color:var(--acc);color:var(--t1)}
+.hamburger{display:none;background:none;border:none;cursor:pointer;color:var(--t2);font-size:20px}
+
+#content{max-width:900px;margin:0 auto;padding:40px 32px 80px}
+.module-hero{margin-bottom:48px;padding-bottom:32px;border-bottom:1px solid var(--border)}
+.module-hero-label{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--acc);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+.module-hero h1{font-family:'Syne',sans-serif;font-size:40px;font-weight:800;line-height:1.1;margin-bottom:16px;background:linear-gradient(135deg,var(--t1) 0%,var(--t2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.module-hero p{font-size:16px;color:var(--t2);max-width:680px;line-height:1.7}
+.module-meta-row{display:flex;gap:16px;flex-wrap:wrap;margin-top:20px}
+.meta-chip{background:var(--bg4);border:1px solid var(--border);border-radius:20px;padding:4px 14px;font-size:12px;color:var(--t2)}
+
+.topic-section{margin-bottom:64px;scroll-margin-top:70px}
+.topic-section h2{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:var(--t1);margin-bottom:8px;display:flex;align-items:center;gap:12px}
+.section-num{font-size:12px;color:var(--acc);font-family:'JetBrains Mono',monospace;background:rgba(245,166,35,.08);border:1px solid rgba(245,166,35,.2);border-radius:4px;padding:2px 8px}
+.topic-divider{height:1px;background:var(--border);margin-bottom:24px}
+p{color:var(--t2);margin-bottom:14px;font-size:14.5px;line-height:1.8}
+strong{color:var(--t1);font-weight:600}
+ul,ol{color:var(--t2);padding-left:22px;margin-bottom:14px}
+li{margin-bottom:6px;font-size:14.5px;line-height:1.7}
+li::marker{color:var(--acc)}
+code{font-family:'JetBrains Mono',monospace;font-size:12.5px;background:var(--bg4);border:1px solid var(--border);border-radius:4px;padding:1px 6px;color:var(--cyan)}
+
+.box{border-radius:10px;padding:16px 20px;margin:16px 0 20px;border-left:3px solid;font-size:14px}
+.box-info{background:rgba(100,181,246,.07);border-color:var(--blue)}
+.box-warn{background:rgba(255,138,61,.07);border-color:var(--orange)}
+.box-danger{background:rgba(227,93,93,.07);border-color:var(--red)}
+.box-success{background:rgba(71,162,72,.07);border-color:var(--green)}
+.box-note{background:rgba(77,208,225,.07);border-color:var(--cyan)}
+.box-title{font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px;font-family:'JetBrains Mono',monospace}
+.box-info .box-title{color:var(--blue)}
+.box-warn .box-title{color:var(--orange)}
+.box-danger .box-title{color:var(--red)}
+.box-success .box-title{color:var(--green)}
+.box-note .box-title{color:var(--cyan)}
+
+table{width:100%;border-collapse:collapse;margin:16px 0 20px;font-size:13.5px}
+th{background:var(--bg4);border:1px solid var(--border);padding:10px 14px;text-align:left;font-weight:600;color:var(--t1);font-family:'Syne',sans-serif;font-size:13px}
+td{border:1px solid var(--border);padding:9px 14px;color:var(--t2);vertical-align:top}
+tr:hover td{background:var(--bg4)}
+
+.interview-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.iq-card{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:14px;cursor:pointer;transition:border-color .2s}
+.iq-card:hover{border-color:var(--border2)}
+.iq-q{font-size:13px;color:var(--t1);font-weight:500;margin-bottom:0}
+.iq-a{font-size:12.5px;color:var(--t2);margin-top:8px;display:none;line-height:1.6}
+.iq-card.open .iq-a{display:block}
+.iq-card.open{border-color:var(--acc)}
+.iq-toggle{font-size:10px;color:var(--acc);margin-top:6px;display:block}
+
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+@media(max-width:960px){
+  #toc{transform:translateX(-100%)}
+  #toc.open{transform:translateX(0)}
+  #main{margin-left:0}
+  .hamburger{display:block}
+  #content{padding:24px 20px 60px}
+  .interview-grid{grid-template-columns:1fr}
+  .module-hero h1{font-size:28px}
+}
+#toc-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99}
+@media(max-width:960px){#toc-overlay.show{display:block}}
+:target{scroll-margin-top:70px}
+</style>
+</head>
+<body>
+
+<aside id="toc">
+  <div class="toc-header">
+    <a href="../index.html" class="toc-back">← Volver al Dashboard</a>
+    <div class="toc-module-title">📈 Marketing & Ventas</div>
+    <div class="toc-progress-wrap">
+      <div class="toc-progress-label"><span>Progreso</span><span id="toc-pct">0%</span></div>
+      <div class="toc-progress-bar"><div class="toc-progress-fill" id="toc-fill"></div></div>
+    </div>
+  </div>
+  <nav class="toc-list">
+    <div class="toc-section">Cupones</div>
+    <a class="toc-item" href="#cupones-tipos" data-id="t1"><div class="toc-check">✓</div>Cupones — Tipos y Configuración</a>
+    <a class="toc-item" href="#restricciones-cupones" data-id="t2"><div class="toc-check">✓</div>Restricciones de Cupones</a>
+
+    <div class="toc-section">Venta Cruzada</div>
+    <a class="toc-item" href="#upsells" data-id="t3"><div class="toc-check">✓</div>Upsells</a>
+    <a class="toc-item" href="#crosssells" data-id="t4"><div class="toc-check">✓</div>Cross-sells</a>
+    <a class="toc-item" href="#bundles" data-id="t13"><div class="toc-check">✓</div>Bundles y Ofertas Combinadas</a>
+
+    <div class="toc-section">Recuperación y Email</div>
+    <a class="toc-item" href="#carrito-abandonado-recuperacion" data-id="t5"><div class="toc-check">✓</div>Recuperación de Carrito Abandonado</a>
+    <a class="toc-item" href="#email-transaccional-promocional" data-id="t6"><div class="toc-check">✓</div>Email Transaccional vs Promocional</a>
+    <a class="toc-item" href="#mailchimp-klaviyo" data-id="t7"><div class="toc-check">✓</div>Mailchimp / Klaviyo</a>
+
+    <div class="toc-section">Fidelización y Confianza</div>
+    <a class="toc-item" href="#fidelizacion" data-id="t8"><div class="toc-check">✓</div>Programas de Fidelización</a>
+    <a class="toc-item" href="#resenas-prueba-social" data-id="t9"><div class="toc-check">✓</div>Reseñas y Prueba Social</a>
+    <a class="toc-item" href="#contenido-blog" data-id="t10"><div class="toc-check">✓</div>Marketing de Contenido</a>
+
+    <div class="toc-section">Adquisición y Escala</div>
+    <a class="toc-item" href="#retargeting" data-id="t11"><div class="toc-check">✓</div>Remarketing/Retargeting</a>
+    <a class="toc-item" href="#afiliados" data-id="t12"><div class="toc-check">✓</div>Programas de Afiliados</a>
+    <a class="toc-item" href="#ventas-flash" data-id="t14"><div class="toc-check">✓</div>Ventas Flash</a>
+    <a class="toc-item" href="#google-shopping" data-id="t15"><div class="toc-check">✓</div>Google Shopping</a>
+    <a class="toc-item" href="#interviews" data-id="t16"><div class="toc-check">✓</div>Preguntas de Entrevista</a>
+  </nav>
+  <div class="toc-footer">
+    <button class="toc-btn" onclick="toggleTheme()">🌙 Tema</button>
+    <button class="toc-btn" onclick="markAllDone()">✅ Todo</button>
+    <button class="toc-btn" onclick="resetProgress()">↺ Reset</button>
+  </div>
+</aside>
+
+<div id="toc-overlay" onclick="closeToc()"></div>
+
+<main id="main">
+  <header id="topbar">
+    <div class="topbar-left">
+      <button class="hamburger" onclick="openToc()">☰</button>
+      <div class="breadcrumb"><a href="../index.html">WooCommerce TechAcademy</a> › Marketing & Ventas</div>
+    </div>
+    <div class="topbar-right">
+      <button class="tb-btn" onclick="toggleTheme()">🌙</button>
+      <a href="../index.html" class="tb-btn">← Dashboard</a>
+    </div>
+  </header>
+
+  <div id="content">
+
+    <div class="module-hero">
+      <div class="module-hero-label">Módulo 09 — De Tienda a Máquina de Ventas</div>
+      <h1>Marketing & Ventas</h1>
+      <p>Cupones, upsells, recuperación de carritos abandonados, retargeting, y Google Shopping — las herramientas y técnicas que convierten una tienda funcional en un negocio que genera ventas de forma activa y creciente, no solo espera pasivamente que lleguen visitantes.</p>
+      <div class="module-meta-row">
+        <span class="meta-chip">📖 16 temas</span>
+        <span class="meta-chip">⏱️ ~13 horas</span>
+        <span class="meta-chip">🎯 Intermedio</span>
+        <span class="meta-chip">📈 Conversión y Retención</span>
+      </div>
+    </div>
+
+    <!-- 1 -->
+    <section class="topic-section" id="cupones-tipos">
+      <h2><span class="section-num">01</span>Cupones — Tipos y Configuración</h2>
+      <div class="topic-divider"></div>
+
+      <table>
+        <tr><th>Tipo</th><th>Ejemplo</th></tr>
+        <tr><td>Descuento porcentual</td><td>15% de descuento sobre el total del carrito</td></tr>
+        <tr><td>Descuento de monto fijo (carrito)</td><td>$500 de descuento sobre el total</td></tr>
+        <tr><td>Descuento de monto fijo (producto)</td><td>$200 de descuento en un producto específico</td></tr>
+        <tr><td>Envío gratis</td><td>Habilita el método de envío gratis (Módulo 3) independientemente del monto mínimo configurado</td></tr>
+      </table>
+
+      <p>Marketing → Cupones → Añadir cupón nuevo, definir el código y el tipo/valor del descuento.</p>
+    </section>
+
+    <!-- 2 -->
+    <section class="topic-section" id="restricciones-cupones">
+      <h2><span class="section-num">02</span>Restricciones de Cupones</h2>
+      <div class="topic-divider"></div>
+
+      <ul>
+        <li><strong>Monto mínimo/máximo de compra</strong> — el cupón solo aplica dentro de un rango de gasto</li>
+        <li><strong>Productos/categorías específicas</strong> — limitar el descuento a ciertos ítems, excluir otros (ej. no aplica a productos ya en oferta)</li>
+        <li><strong>Límite de uso</strong> — por cupón en total, o por cliente individual (ej. "solo primera compra")</li>
+        <li><strong>Fecha de caducidad</strong> — genera urgencia real y evita que un cupón promocional siga activo indefinidamente</li>
+      </ul>
+
+      <div class="box box-warn">
+        <div class="box-title">⚠️ Cupones sin Restricciones Pueden Erosionar el Margen de Ganancia sin Control</div>
+        <p style="margin:0">Un cupón de "10% de descuento" sin ninguna restricción puede ser compartido públicamente y usado indefinidamente por cualquier persona, incluyendo clientes que hubieran comprado de todas formas al precio completo — configurar límites de uso, fechas de caducidad, y restricciones apropiadas protege la rentabilidad real de la promoción.</p>
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section class="topic-section" id="upsells">
+      <h2><span class="section-num">03</span>Upsells</h2>
+      <div class="topic-divider"></div>
+
+      <p>Un <strong>Upsell</strong> sugiere una versión SUPERIOR o más cara del producto que el cliente está viendo — mostrado en la ficha del producto, ANTES de agregarlo al carrito.</p>
+
+      <ul>
+        <li>Configurado directamente en la pestaña "Datos del producto" → Vinculados → Ventas dirigidas (Upsells)</li>
+        <li>Ejemplo: cliente viendo una cámara básica ve sugerido "También considerá el modelo Pro con mejor resolución"</li>
+      </ul>
+
+      <div class="box box-info">
+        <div class="box-title">💡 Upsell Bien Ejecutado Aumenta el Ticket Promedio Genuinamente Agregando Valor</div>
+        <p style="margin:0">Un upsell efectivo no es simplemente "empujar" un producto más caro — es genuinamente ofrecer una opción SUPERIOR que resuelve mejor la necesidad del cliente, comunicando claramente el valor adicional (no solo el precio adicional). Esto beneficia tanto la conversión del negocio como la satisfacción real del cliente si efectivamente el producto superior le sirve mejor.</p>
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section class="topic-section" id="crosssells">
+      <h2><span class="section-num">04</span>Cross-sells</h2>
+      <div class="topic-divider"></div>
+
+      <p>Un <strong>Cross-sell</strong> sugiere productos COMPLEMENTARIOS al que ya está en el carrito — mostrado típicamente en la página de Carrito, no en la ficha de producto.</p>
+
+      <ul>
+        <li>Configurado en Vinculados → Ventas cruzadas (Cross-sells)</li>
+        <li>Ejemplo: cliente con una cámara en el carrito ve sugerida una tarjeta de memoria o funda protectora</li>
+      </ul>
+
+      <table>
+        <tr><th></th><th>Upsell</th><th>Cross-sell</th></tr>
+        <tr><td>Ubicación</td><td>Ficha de producto</td><td>Página de carrito</td></tr>
+        <tr><td>Relación con el producto</td><td>Alternativa SUPERIOR del mismo producto</td><td>Producto COMPLEMENTARIO distinto</td></tr>
+        <tr><td>Momento</td><td>Antes de decidir qué comprar</td><td>Después de decidir, antes de pagar</td></tr>
+      </table>
+    </section>
+
+    <!-- 5 -->
+    <section class="topic-section" id="carrito-abandonado-recuperacion">
+      <h2><span class="section-num">05</span>Recuperación de Carrito Abandonado</h2>
+      <div class="topic-divider"></div>
+
+      <p>Retomando el concepto introducido en el Módulo 5 — plugins como "Retainful" o "CartFlows" (y funcionalidad nativa de plataformas de email marketing avanzadas) detectan carritos abandonados y envían una SECUENCIA de emails automáticos de recuperación.</p>
+
+<pre style="background:var(--code-bg);border:1px solid var(--code-border);border-radius:10px;padding:20px;font-size:13px;color:var(--t2);line-height:2">Cliente abandona el carrito (agregó productos, no completó checkout)
+  → Email 1 (1 hora después): "¿Olvidaste algo? Tu carrito te espera"
+  → Email 2 (24 horas después): recordatorio + posible incentivo (envío gratis)
+  → Email 3 (72 horas después): último recordatorio + descuento como incentivo final</pre>
+
+      <div class="box box-success">
+        <div class="box-title">✅ La Recuperación de Carrito Es Frecuentemente la Optimización de Mayor ROI en E-commerce</div>
+        <p style="margin:0">Dado que el cliente YA demostró intención de compra real (llegó hasta agregar productos al carrito), recuperarlo es considerablemente más eficiente en costo que adquirir un cliente completamente nuevo desde cero vía publicidad — esta secuencia de emails automática recupera consistentemente un porcentaje significativo de ventas que de otra forma se perderían completamente.</p>
+      </div>
+    </section>
+
+    <!-- 6 -->
+    <section class="topic-section" id="email-transaccional-promocional">
+      <h2><span class="section-num">06</span>Email Transaccional vs Promocional</h2>
+      <div class="topic-divider"></div>
+
+      <table>
+        <tr><th></th><th>Email Transaccional</th><th>Email Promocional</th></tr>
+        <tr><td>Ejemplo</td><td>Confirmación de pedido, notificación de envío (Módulo 8)</td><td>Newsletter con nuevos productos, oferta especial</td></tr>
+        <tr><td>Disparado por</td><td>Una acción específica del cliente (compra, cambio de estado)</td><td>Decisión de marketing del negocio (campaña programada)</td></tr>
+        <tr><td>Expectativa del cliente</td><td>Espera y necesita recibirlo</td><td>Opcional, requiere consentimiento explícito de suscripción</td></tr>
+        <tr><td>Regulación</td><td>Generalmente exento de requisitos de opt-in de marketing</td><td>Sujeto a leyes anti-spam (requiere consentimiento y opción de baja)</td></tr>
+      </table>
+
+      <div class="box box-warn">
+        <div class="box-title">⚠️ No Confundir Ambos Tipos Puede Generar Problemas de Cumplimiento Legal</div>
+        <p style="margin:0">Enviar contenido claramente PROMOCIONAL (ofertas, nuevos productos) disfrazado como si fuera un email transaccional, hacia clientes que NUNCA dieron consentimiento explícito para recibir marketing, puede violar leyes anti-spam (como CAN-SPAM en EE.UU. o regulaciones equivalentes en otras jurisdicciones) — mantener claramente separados ambos tipos de comunicación es tanto buena práctica como requisito legal en muchas regiones.</p>
+      </div>
+    </section>
+
+    <!-- 7 -->
+    <section class="topic-section" id="mailchimp-klaviyo">
+      <h2><span class="section-num">07</span>Mailchimp / Klaviyo</h2>
+      <div class="topic-divider"></div>
+
+      <p>Retomando la integración de Mailchimp vista en la academia de WordPress, aplicada específicamente a e-commerce — plataformas como Mailchimp o <strong>Klaviyo</strong> (más especializada en e-commerce) sincronizan automáticamente datos de compra con la plataforma de email marketing.</p>
+
+      <ul>
+        <li><strong>Segmentación automática por comportamiento de compra</strong> — listas dinámicas basadas en qué compró, cuándo, y cuánto gastó cada cliente</li>
+        <li><strong>Flujos automatizados específicos de e-commerce</strong> — bienvenida a nuevos suscriptores, recuperación de carrito (tema 5), post-compra (pedir reseña)</li>
+        <li>Klaviyo, específicamente diseñado para e-commerce, ofrece integraciones más profundas con WooCommerce que plataformas de email marketing más generalistas</li>
+      </ul>
+    </section>
+
+    <!-- 8 -->
+    <section class="topic-section" id="fidelizacion">
+      <h2><span class="section-num">08</span>Programas de Fidelización</h2>
+      <div class="topic-divider"></div>
+
+      <p>Plugins como "Points and Rewards" (WooCommerce oficial) o alternativas de terceros permiten implementar un sistema de <strong>puntos</strong> — el cliente acumula puntos por cada compra, canjeables por descuentos futuros.</p>
+
+<pre style="background:var(--code-bg);border:1px solid var(--code-border);border-radius:10px;padding:20px;font-size:13px;color:var(--t2);line-height:2">Cada $100 gastados → 10 puntos
+100 puntos acumulados → $50 de descuento en la próxima compra</pre>
+
+      <div class="box box-note">
+        <div class="box-title">💡 La Fidelización Es una Estrategia de RETENCIÓN, No de Adquisición</div>
+        <p style="margin:0">Retener un cliente existente (incentivándolo a comprar de nuevo mediante recompensas) es consistentemente más económico que adquirir un cliente nuevo vía publicidad — para negocios con productos de recompra frecuente (consumibles, moda), un programa de fidelización bien diseñado tiene impacto directo y medible en el valor de vida del cliente (LTV, mencionado en el Módulo 1).</p>
+      </div>
+    </section>
+
+    <!-- 9 -->
+    <section class="topic-section" id="resenas-prueba-social">
+      <h2><span class="section-num">09</span>Reseñas y Prueba Social</h2>
+      <div class="topic-divider"></div>
+
+      <p>Retomando las reseñas nativas de WooCommerce (Módulo 2) desde una perspectiva de MARKETING activo, no solo funcionalidad pasiva.</p>
+
+      <ul>
+        <li><strong>Email post-compra pidiendo reseña</strong> — automatizado unos días después de la entrega confirmada</li>
+        <li><strong>Incentivar reseñas con fotos</strong> — considerablemente más persuasivas que texto solo</li>
+        <li><strong>Mostrar prueba social en toda la tienda</strong> — no solo en la ficha de producto, también en la página de Inicio ("Más de 500 reseñas de 5 estrellas")</li>
+      </ul>
+    </section>
+
+    <!-- 10 -->
+    <section class="topic-section" id="contenido-blog">
+      <h2><span class="section-num">10</span>Marketing de Contenido</h2>
+      <div class="topic-divider"></div>
+
+      <p>Un blog integrado a la tienda (usando el sistema estándar de posts de WordPress) atrae tráfico orgánico mediante contenido relevante que conecta naturalmente con el catálogo.</p>
+
+      <ul>
+        <li>Contenido educativo relacionado con los productos ("Cómo elegir la cámara correcta para principiantes") atrae tráfico de búsqueda en etapa de investigación, ANTES de la decisión de compra</li>
+        <li>Enlaces internos desde artículos del blog HACIA productos relevantes del catálogo (mismo principio de internal linking visto en la academia de WordPress)</li>
+        <li>Complementa directamente la estrategia de SEO del Módulo 10</li>
+      </ul>
+    </section>
+
+    <!-- 11 -->
+    <section class="topic-section" id="retargeting">
+      <h2><span class="section-num">11</span>Remarketing/Retargeting</h2>
+      <div class="topic-divider"></div>
+
+      <p>Instalar <strong>píxeles de seguimiento</strong> (Facebook Pixel, Google Ads Tag) permite mostrar anuncios ESPECÍFICAMENTE a personas que ya visitaron la tienda o vieron productos concretos, en otras plataformas (redes sociales, red de display de Google).</p>
+
+      <ul>
+        <li>Plugins de integración simplifican la instalación del píxel sin editar código directamente</li>
+        <li>Campañas de retargeting típicamente tienen COSTO POR CONVERSIÓN considerablemente menor que campañas dirigidas a audiencias completamente frías, ya que se dirigen a personas con interés YA demostrado</li>
+      </ul>
+
+      <div class="box box-danger">
+        <div class="box-title">🚫 El Uso de Píxeles de Seguimiento Está Sujeto a Regulaciones de Privacidad</div>
+        <p style="margin:0">Instalar píxeles de tracking implica recopilar datos de comportamiento del visitante — sujeto a las mismas consideraciones de consentimiento de cookies vistas en la academia de WordPress (GDPR y regulaciones similares). El banner de consentimiento de cookies debe cubrir explícitamente estos píxeles de marketing, no solo Google Analytics.</p>
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section class="topic-section" id="afiliados">
+      <h2><span class="section-num">12</span>Programas de Afiliados</h2>
+      <div class="topic-divider"></div>
+
+      <p>Un <strong>programa de afiliados</strong> permite que terceros (influencers, bloggers, otros sitios) promocionen productos de la tienda a cambio de una comisión por cada venta referida.</p>
+
+      <ul>
+        <li>Plugins como "AffiliateWP" gestionan enlaces de seguimiento únicos por afiliado, cálculo automático de comisiones, y pagos</li>
+        <li>Útil para escalar adquisición de tráfico sin costo publicitario directo por adelantado — se paga comisión SOLO sobre ventas efectivamente concretadas</li>
+      </ul>
+    </section>
+
+    <!-- 13 -->
+    <section class="topic-section" id="bundles">
+      <h2><span class="section-num">13</span>Bundles y Ofertas Combinadas</h2>
+      <div class="topic-divider"></div>
+
+      <p>Retomando el producto Agrupado (Módulo 2) desde una perspectiva de estrategia — un <strong>bundle</strong> con precio combinado ESPECIAL (más económico que comprar los ítems por separado) incentiva un ticket de compra mayor.</p>
+
+      <div class="box box-success">
+        <div class="box-title">✅ Bundles Aumentan el Valor Promedio de Pedido con Percepción de Ahorro Real</div>
+        <p style="margin:0">"Comprá el combo completo y ahorrá 20%" comunica valor genuino al cliente mientras aumenta el ticket total de la venta para el negocio — una estrategia que beneficia a ambas partes cuando está bien diseñada, distinta de simplemente subir precios sin justificación.</p>
+      </div>
+    </section>
+
+    <!-- 14 -->
+    <section class="topic-section" id="ventas-flash">
+      <h2><span class="section-num">14</span>Ventas Flash</h2>
+      <div class="topic-divider"></div>
+
+      <p>Una <strong>venta flash</strong> (flash sale) ofrece un descuento significativo por tiempo LIMITADO, frecuentemente con un contador visual de cuenta regresiva (countdown timer) en la página, aprovechando el mismo principio de urgencia visto en el Módulo 6.</p>
+
+      <ul>
+        <li>Configurable mediante el precio de oferta con fechas programadas (Módulo 2)</li>
+        <li>Widget de countdown (disponible en Elementor, Módulo 6) refuerza visualmente la urgencia real de la oferta</li>
+      </ul>
+    </section>
+
+    <!-- 15 -->
+    <section class="topic-section" id="google-shopping">
+      <h2><span class="section-num">15</span>Google Shopping</h2>
+      <div class="topic-divider"></div>
+
+      <p><strong>Google Shopping</strong> muestra productos DIRECTAMENTE en los resultados de búsqueda de Google (con imagen, precio, tienda) — requiere generar un <strong>feed de productos</strong> que sincroniza el catálogo con Google Merchant Center.</p>
+
+      <ol>
+        <li>Crear cuenta en Google Merchant Center</li>
+        <li>Generar el feed de productos — plugins como "Google Listings & Ads" (oficial de WooCommerce/Google) automatizan este proceso</li>
+        <li>Verificar que el feed cumple los requisitos de Google (imágenes de calidad, precios actualizados, disponibilidad correcta)</li>
+        <li>Configurar campañas de Shopping Ads en Google Ads, o listados orgánicos gratuitos si están disponibles en la región</li>
+      </ol>
+
+      <div class="box box-info">
+        <div class="box-title">💡 El Feed Debe Sincronizarse AUTOMÁTICAMENTE con Cambios de Stock/Precio</div>
+        <p style="margin:0">Un feed desactualizado (mostrando un producto como disponible cuando ya no tiene stock, o con un precio incorrecto) genera una mala experiencia y puede resultar en la suspensión de la cuenta de Merchant Center por parte de Google — los plugins de integración sincronizan automáticamente el feed con los cambios reales del catálogo de WooCommerce, evitando mantenimiento manual constante.</p>
+      </div>
+    </section>
+
+    <!-- 16 -->
+    <section class="topic-section" id="interviews">
+      <h2><span class="section-num">16</span>Preguntas de Entrevista</h2>
+      <div class="topic-divider"></div>
+
+      <div class="interview-grid">
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Cuál es la diferencia estratégica fundamental entre un upsell y un cross-sell, y en qué momento del recorrido de compra se presenta típicamente cada uno?</div>
+          <div class="iq-a">Un upsell consiste específicamente en sugerir activamente al cliente potencial una versión alternativa SUPERIOR, generalmente de mayor precio y con características o especificaciones mejoradas, del MISMO producto específico que ese cliente particular ya está considerando activamente comprar en ese momento, presentándose típicamente y de forma más efectiva directamente dentro de la propia ficha individual de ese producto específico, precisamente en el momento en que el cliente todavía está evaluando y decidiendo activamente cuál opción específica comprar entre las alternativas disponibles, antes de haber tomado ya una decisión final y definitiva sobre qué producto particular exactamente adquirir. Un cross-sell, en marcado contraste directo, consiste en sugerir en cambio productos genuinamente COMPLEMENTARIOS y distintos entre sí, que se relacionan naturalmente y funcionalmente con el producto específico que el cliente ya decidió efectivamente agregar a su carrito de compras, presentándose típicamente y de forma más efectiva en la página específica del carrito de compras, momento en el cual el cliente ya tomó su decisión principal de compra respecto a qué producto central adquirir, y se le presenta entonces la oportunidad adicional de complementar esa compra ya decidida con productos relacionados que mejoran o complementan naturalmente esa elección principal ya realizada. La diferencia estratégica fundamental entre ambos enfoques radica precisamente en el momento específico del recorrido completo de decisión de compra en el que cada uno interviene efectivamente: el upsell interviene ANTES de que el cliente haya tomado su decisión final definitiva sobre exactamente qué producto específico comprar, intentando influir activamente en ESA decisión principal hacia una opción de mayor valor y precio superior, mientras que el cross-sell interviene en cambio DESPUÉS de que esa decisión principal específica ya fue tomada efectivamente por el cliente, buscando en cambio expandir el alcance total de la compra ya decidida mediante productos genuinamente complementarios y relacionados que añaden valor adicional a esa elección principal ya confirmada.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Por qué la recuperación de carritos abandonados suele considerarse una de las optimizaciones de mayor retorno de inversión disponibles en marketing de e-commerce?</div>
+          <div class="iq-a">A diferencia fundamental de estrategias de marketing orientadas específicamente hacia la adquisición de clientes completamente nuevos y desconocidos previamente (como campañas publicitarias pagadas dirigidas hacia audiencias frías que nunca tuvieron ningún contacto previo con la marca o el negocio en cuestión), un cliente potencial específico que efectivamente llegó ya hasta el punto concreto de agregar activamente productos determinados a su carrito de compras, pero que finalmente no completó por cualquier razón particular el proceso completo de checkout hasta su finalización exitosa, ya demostró efectivamente y de forma concreta un nivel de interés genuino y una intención de compra real considerablemente alta y significativa hacia esos productos específicos que consideró activamente adquirir. Este cliente específico ya invirtió tiempo real navegando activamente el catálogo completo del sitio, seleccionando deliberadamente productos particulares de su interés genuino, e incluso llegó a iniciar activamente el proceso completo de checkout, pero se detuvo específicamente en algún punto particular de ese proceso por alguna razón concreta (posiblemente una distracción momentánea, dudas puntuales sobre el costo específico de envío, o simplemente necesitar más tiempo adicional de reflexión antes de confirmar su decisión final). Recuperar activamente a este tipo específico de cliente mediante una secuencia bien diseñada de emails automáticos de seguimiento resulta considerablemente más eficiente en términos de costo total de adquisición efectiva en comparación con el costo típicamente mucho mayor asociado a atraer y convertir exitosamente a un cliente completamente nuevo desde cero mediante publicidad paga dirigida hacia audiencias frías sin ningún interés previo ya demostrado, precisamente porque la barrera principal y más significativa para lograr la conversión final ya fue superada exitosamente en gran medida (genuino interés genuino ya demostrado activamente, decisión de producto específico ya tomada efectivamente), y únicamente resta superar exitosamente esa fricción final y puntual específica que efectivamente causó el abandono momentáneo del proceso. Por estas razones combinadas, las campañas de recuperación de carrito abandonado consistentemente logran tasas de conversión efectiva considerablemente más altas y significativamente superiores en comparación con campañas de marketing genéricas dirigidas hacia audiencias completamente frías, convirtiendo a esta estrategia específica en una de las optimizaciones disponibles de mayor retorno de inversión relativo dentro del conjunto completo de herramientas de marketing disponibles para cualquier negocio de comercio electrónico.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Por qué es importante mantener una distinción clara entre emails transaccionales y emails promocionales, más allá de simplemente ser una buena práctica de organización interna?</div>
+          <div class="iq-a">Los correos electrónicos de naturaleza transaccional, como aquellos disparados automáticamente ante eventos específicos y concretos del ciclo de vida de un pedido determinado (confirmación inicial de recepción del pedido, notificación posterior de envío efectivamente realizado), se consideran generalmente comunicaciones que el cliente específico razonablemente ESPERA activamente recibir como parte natural, esperada, y directamente relacionada con la transacción comercial concreta que él mismo inició voluntariamente al realizar su compra específica, y por esta razón particular típicamente se encuentran exentos o al menos considerablemente menos restringidos por las regulaciones legales específicas anti-spam vigentes en numerosas jurisdicciones distintas alrededor del mundo. Los correos electrónicos de naturaleza claramente promocional, en marcado contraste directo, como boletines informativos periódicos (newsletters) anunciando activamente nuevos productos disponibles, u ofertas y descuentos promocionales específicos, constituyen en cambio comunicaciones de marketing que requieren obligatoriamente el consentimiento explícito, previo, y genuinamente informado del destinatario específico antes de poder enviárselas legalmente (comúnmente mediante un proceso formal de suscripción voluntaria u "opt-in" explícito), además de requerir legalmente incluir siempre una opción clara, visible, y de fácil acceso para que ese destinatario específico pueda darse de baja fácilmente de recibir comunicaciones futuras similares en cualquier momento que lo desee. Si un negocio determinado incluye deliberadamente contenido claramente promocional (como ofertas especiales o anuncios de productos nuevos) disfrazándolo o incorporándolo directamente dentro de lo que se presenta formalmente como un correo transaccional legítimo (por ejemplo, agregando una sección promocional prominente dentro del email de confirmación de pedido), y ese envío específico se dirige efectivamente hacia clientes que nunca proporcionaron su consentimiento explícito y genuino para recibir específicamente ese tipo de contenido promocional, ese negocio específico corre el riesgo real, tangible, y potencialmente costoso de violar directamente regulaciones legales anti-spam vigentes y aplicables en su jurisdicción correspondiente (como la ley CAN-SPAM específica en Estados Unidos, o regulaciones sustancialmente equivalentes vigentes en otras jurisdicciones distintas alrededor del mundo), exponiéndose potencialmente a sanciones legales y multas económicas significativas, además de dañar de forma real y potencialmente duradera la confianza genuina de sus clientes hacia la marca específica si estos perciben efectivamente esa práctica como una forma de comunicación comercial engañosa o inapropiada respecto a sus expectativas razonables originales.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Por qué es crítico que el feed de productos de Google Shopping se sincronice automáticamente con los cambios reales de stock y precio del catálogo de WooCommerce?</div>
+          <div class="iq-a">Google Shopping funciona fundamentalmente mostrando de forma pública y visible directamente dentro de sus propios resultados de búsqueda información específica y concreta sobre productos determinados —incluyendo su imagen representativa, precio actual específico, y disponibilidad de stock vigente en ese momento particular— extraída directamente y de forma automatizada desde el feed de productos específico que cada negocio individual proporciona y mantiene actualizado a través de su cuenta correspondiente de Google Merchant Center. Si ese feed de productos específico no se mantiene efectivamente sincronizado de forma automática, continua, y en tiempo prácticamente real con los cambios genuinamente reales y actuales que ocurren efectivamente dentro del catálogo activo de WooCommerce (por ejemplo, si un producto específico determinado se agota completamente de stock disponible en la tienda real, o si su precio específico cambia por cualquier razón legítima del negocio), Google podría continuar mostrando públicamente durante un período de tiempo indeterminado información desactualizada, obsoleta, e incorrecta directamente en sus resultados de búsqueda públicos, generando potencialmente una experiencia de usuario genuinamente negativa, frustrante, y decepcionante para cualquier cliente potencial que hiciera click específicamente en ese resultado de búsqueda esperando encontrar disponible exactamente esa información específica mostrada (como el precio exacto anunciado, o la disponibilidad real confirmada de stock), solo para descubrir efectivamente al llegar al sitio real de la tienda que esa información específica mostrada previamente en el resultado de búsqueda ya no es válida ni corresponde a la realidad actual y vigente del producto. Más allá del impacto negativo directo en la experiencia específica de ese cliente potencial particular, Google mantiene políticas de calidad y precisión de datos considerablemente estrictas y rigurosamente aplicadas específicamente para todos los feeds de productos que participan activamente en su plataforma de Shopping, y la detección repetida y consistente de discrepancias significativas entre la información específica mostrada públicamente en el feed y la realidad efectiva y actual verificada del producto correspondiente puede resultar directamente en consecuencias considerablemente más serias y costosas para el negocio responsable, incluyendo potencialmente la suspensión temporal o incluso permanente completa de toda la cuenta correspondiente de Google Merchant Center de ese negocio específico, eliminando por completo su capacidad de participar efectivamente en Google Shopping como canal de ventas y visibilidad. Por estas razones combinadas de experiencia de usuario y cumplimiento de políticas de plataforma, utilizar herramientas de integración especializadas y específicamente diseñadas para automatizar completamente este proceso crítico de sincronización continua entre el catálogo real y activo de WooCommerce y el feed correspondiente de Google Merchant Center resulta considerablemente preferible, seguro, y confiable en comparación con intentar mantener manualmente actualizado ese mismo feed de forma completamente manual y propensa a errores humanos frecuentes.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+</main>
+
+<script>
+const TODOS = document.querySelectorAll('.toc-item[data-id]').length;
+let done_count = 0;
+
+function loadProgress() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('marketing_progress') || '{}');
+    document.querySelectorAll('.toc-item[data-id]').forEach(item => {
+      if (saved[item.dataset.id]) { item.classList.add('done'); done_count++; }
+    });
+    updateProgress();
+  } catch(e) {}
+}
+function saveProgress() {
+  const state = {};
+  document.querySelectorAll('.toc-item[data-id]').forEach(item => {
+    if (item.classList.contains('done')) state[item.dataset.id] = true;
+  });
+  try { localStorage.setItem('marketing_progress', JSON.stringify(state)); } catch(e) {}
+}
+function updateProgress() {
+  const pct = TODOS > 0 ? Math.round((done_count / TODOS) * 100) : 0;
+  document.getElementById('toc-pct').textContent = pct + '%';
+  document.getElementById('toc-fill').style.width = pct + '%';
+}
+document.querySelectorAll('.toc-item[data-id]').forEach(item => {
+  item.addEventListener('click', () => {
+    if (!item.classList.contains('done')) { item.classList.add('done'); done_count++; saveProgress(); updateProgress(); }
+    closeToc();
+    document.querySelectorAll('.toc-item').forEach(i => i.classList.remove('active'));
+    item.classList.add('active');
+  });
+});
+function markAllDone() {
+  document.querySelectorAll('.toc-item[data-id]').forEach(i => i.classList.add('done'));
+  done_count = TODOS; saveProgress(); updateProgress();
+}
+function resetProgress() {
+  document.querySelectorAll('.toc-item[data-id]').forEach(i => i.classList.remove('done'));
+  done_count = 0; try { localStorage.removeItem('marketing_progress'); } catch(e) {} updateProgress();
+}
+function toggleTheme() {
+  const h = document.documentElement;
+  h.setAttribute('data-theme', h.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  try { localStorage.setItem('woo_academy_theme', h.getAttribute('data-theme')); } catch(e) {}
+}
+function openToc() { document.getElementById('toc').classList.add('open'); document.getElementById('toc-overlay').classList.add('show'); }
+function closeToc() { document.getElementById('toc').classList.remove('open'); document.getElementById('toc-overlay').classList.remove('show'); }
+function toggleIQ(card) {
+  card.classList.toggle('open');
+  card.querySelector('.iq-toggle').textContent = card.classList.contains('open') ? '▼ Ocultar' : '▶ Ver respuesta';
+}
+const sections = document.querySelectorAll('.topic-section[id]');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      document.querySelectorAll('.toc-item').forEach(item => {
+        item.classList.toggle('active', item.getAttribute('href') === '#' + id);
+      });
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+sections.forEach(s => observer.observe(s));
+try { const t = localStorage.getItem('woo_academy_theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch(e) {}
+loadProgress();
+</script>
+</body>
+</html>

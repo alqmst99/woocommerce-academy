@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout & Carrito — WooCommerce TechAcademy Pro</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+
+:root[data-theme="dark"] {
+  --bg:#0a0d10;--bg2:#0d1216;--bg3:#111820;--bg4:#161f28;
+  --border:#1a2530;--border2:#28394a;
+  --t1:#e8f0f4;--t2:#7a94a8;--t3:#3a5568;
+  --acc:#e0447c;--acc2:#ffd43b;
+  --green:#47a248;--orange:#ff8a3d;--red:#e35d5d;
+  --yellow:#ffd43b;--purple:#b39ddb;--cyan:#4dd0e1;--blue:#4b8bbe;
+  --code-bg:#080b0d;--code-border:#1a2530;
+}
+:root[data-theme="light"] {
+  --bg:#f0f5f8;--bg2:#ffffff;--bg3:#ffffff;--bg4:#e6eef4;
+  --border:#c8d8e4;--border2:#a8c0d4;
+  --t1:#0a1520;--t2:#2a4a5a;--t3:#5a7a8a;
+  --acc:#c9327a;--acc2:#a8791f;
+  --green:#2e7d32;--orange:#c05a1d;--red:#c62828;
+  --yellow:#a8791f;--purple:#6a4a9e;--cyan:#0e7c8a;--blue:#2f6690;
+  --code-bg:#0a1520;--code-border:#1a2530;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t1);line-height:1.7;display:flex}
+
+#toc{width:260px;min-height:100vh;background:var(--bg2);border-right:1px solid var(--border);position:fixed;top:0;left:0;bottom:0;overflow-y:auto;z-index:100;transition:transform .3s;display:flex;flex-direction:column}
+.toc-header{padding:18px 16px 12px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--bg2);z-index:2}
+.toc-back{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--t2);text-decoration:none;margin-bottom:10px;transition:color .15s}
+.toc-back:hover{color:var(--acc)}
+.toc-module-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:var(--t1)}
+.toc-progress-wrap{margin-top:10px}
+.toc-progress-label{display:flex;justify-content:space-between;font-size:10px;color:var(--t3);margin-bottom:4px;font-family:'JetBrains Mono',monospace}
+.toc-progress-bar{height:3px;background:var(--border);border-radius:2px;overflow:hidden}
+.toc-progress-fill{height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:2px;transition:width .4s ease}
+.toc-list{padding:8px;flex:1}
+.toc-section{font-size:10px;font-weight:600;color:var(--t3);letter-spacing:1.2px;text-transform:uppercase;padding:10px 8px 4px}
+.toc-item{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:7px;font-size:12.5px;color:var(--t2);cursor:pointer;text-decoration:none;transition:all .15s;margin-bottom:1px;position:relative}
+.toc-item:hover{background:var(--bg4);color:var(--t1)}
+.toc-item.active{background:rgba(224,68,124,.1);color:var(--acc)}
+.toc-item.active::before{content:'';position:absolute;left:0;top:20%;height:60%;width:3px;background:var(--acc);border-radius:0 3px 3px 0}
+.toc-check{width:14px;height:14px;flex-shrink:0;border:1.5px solid var(--border2);border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:8px;color:transparent;transition:all .2s}
+.toc-item.done .toc-check{background:var(--green);border-color:var(--green);color:#fff}
+.toc-footer{padding:12px 16px;border-top:1px solid var(--border);display:flex;gap:8px}
+.toc-btn{flex:1;padding:6px;border-radius:6px;border:1px solid var(--border);background:var(--bg4);color:var(--t2);font-size:11px;cursor:pointer;font-family:inherit;transition:all .15s;text-align:center}
+.toc-btn:hover{border-color:var(--acc);color:var(--acc)}
+
+#main{margin-left:260px;flex:1;min-height:100vh}
+#topbar{position:sticky;top:0;z-index:50;background:var(--bg2);border-bottom:1px solid var(--border);padding:0 32px;height:52px;display:flex;align-items:center;justify-content:space-between}
+.topbar-left{display:flex;align-items:center;gap:10px}
+.breadcrumb{font-size:12px;color:var(--t2);font-family:'JetBrains Mono',monospace}
+.breadcrumb a{color:var(--acc);text-decoration:none}
+.topbar-right{display:flex;gap:8px}
+.tb-btn{background:var(--bg4);border:1px solid var(--border);border-radius:7px;padding:5px 12px;font-size:12px;color:var(--t2);cursor:pointer;font-family:inherit;transition:all .15s;display:flex;align-items:center;gap:5px;text-decoration:none}
+.tb-btn:hover{border-color:var(--acc);color:var(--t1)}
+.hamburger{display:none;background:none;border:none;cursor:pointer;color:var(--t2);font-size:20px}
+
+#content{max-width:900px;margin:0 auto;padding:40px 32px 80px}
+.module-hero{margin-bottom:48px;padding-bottom:32px;border-bottom:1px solid var(--border)}
+.module-hero-label{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--acc);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+.module-hero h1{font-family:'Syne',sans-serif;font-size:40px;font-weight:800;line-height:1.1;margin-bottom:16px;background:linear-gradient(135deg,var(--t1) 0%,var(--t2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.module-hero p{font-size:16px;color:var(--t2);max-width:680px;line-height:1.7}
+.module-meta-row{display:flex;gap:16px;flex-wrap:wrap;margin-top:20px}
+.meta-chip{background:var(--bg4);border:1px solid var(--border);border-radius:20px;padding:4px 14px;font-size:12px;color:var(--t2)}
+
+.topic-section{margin-bottom:64px;scroll-margin-top:70px}
+.topic-section h2{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:var(--t1);margin-bottom:8px;display:flex;align-items:center;gap:12px}
+.section-num{font-size:12px;color:var(--acc);font-family:'JetBrains Mono',monospace;background:rgba(224,68,124,.08);border:1px solid rgba(224,68,124,.2);border-radius:4px;padding:2px 8px}
+.topic-divider{height:1px;background:var(--border);margin-bottom:24px}
+h3{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:var(--t1);margin:28px 0 12px}
+p{color:var(--t2);margin-bottom:14px;font-size:14.5px;line-height:1.8}
+strong{color:var(--t1);font-weight:600}
+ul,ol{color:var(--t2);padding-left:22px;margin-bottom:14px}
+li{margin-bottom:6px;font-size:14.5px;line-height:1.7}
+li::marker{color:var(--acc)}
+
+pre{background:var(--code-bg);border:1px solid var(--code-border);border-radius:10px;padding:20px 22px;overflow-x:auto;margin:16px 0 20px;position:relative;font-size:13px;line-height:1.7}
+pre::before{content:attr(data-lang);position:absolute;top:10px;right:14px;font-size:10px;color:var(--t3);font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:1px}
+code{font-family:'JetBrains Mono',monospace;font-size:13px}
+p code,li code{background:var(--bg4);border:1px solid var(--border);border-radius:4px;padding:1px 6px;font-size:12.5px;color:var(--cyan)}
+
+.box{border-radius:10px;padding:16px 20px;margin:16px 0 20px;border-left:3px solid;font-size:14px}
+.box-info{background:rgba(100,181,246,.07);border-color:var(--blue)}
+.box-warn{background:rgba(255,138,61,.07);border-color:var(--orange)}
+.box-danger{background:rgba(227,93,93,.07);border-color:var(--red)}
+.box-success{background:rgba(71,162,72,.07);border-color:var(--green)}
+.box-note{background:rgba(77,208,225,.07);border-color:var(--cyan)}
+.box-title{font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px;font-family:'JetBrains Mono',monospace}
+.box-info .box-title{color:var(--blue)}
+.box-warn .box-title{color:var(--orange)}
+.box-danger .box-title{color:var(--red)}
+.box-success .box-title{color:var(--green)}
+.box-note .box-title{color:var(--cyan)}
+
+table{width:100%;border-collapse:collapse;margin:16px 0 20px;font-size:13.5px}
+th{background:var(--bg4);border:1px solid var(--border);padding:10px 14px;text-align:left;font-weight:600;color:var(--t1);font-family:'Syne',sans-serif;font-size:13px}
+td{border:1px solid var(--border);padding:9px 14px;color:var(--t2);vertical-align:top}
+tr:hover td{background:var(--bg4)}
+td code{font-size:12px}
+
+.interview-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.iq-card{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:14px;cursor:pointer;transition:border-color .2s}
+.iq-card:hover{border-color:var(--border2)}
+.iq-q{font-size:13px;color:var(--t1);font-weight:500;margin-bottom:0}
+.iq-a{font-size:12.5px;color:var(--t2);margin-top:8px;display:none;line-height:1.6}
+.iq-card.open .iq-a{display:block}
+.iq-card.open{border-color:var(--acc)}
+.iq-toggle{font-size:10px;color:var(--acc);margin-top:6px;display:block}
+
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+@media(max-width:960px){
+  #toc{transform:translateX(-100%)}
+  #toc.open{transform:translateX(0)}
+  #main{margin-left:0}
+  .hamburger{display:block}
+  #content{padding:24px 20px 60px}
+  .interview-grid{grid-template-columns:1fr}
+  .module-hero h1{font-size:28px}
+}
+#toc-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99}
+@media(max-width:960px){#toc-overlay.show{display:block}}
+:target{scroll-margin-top:70px}
+</style>
+</head>
+<body>
+
+<aside id="toc">
+  <div class="toc-header">
+    <a href="../index.html" class="toc-back">← Volver al Dashboard</a>
+    <div class="toc-module-title">🧾 Checkout & Carrito</div>
+    <div class="toc-progress-wrap">
+      <div class="toc-progress-label"><span>Progreso</span><span id="toc-pct">0%</span></div>
+      <div class="toc-progress-bar"><div class="toc-progress-fill" id="toc-fill"></div></div>
+    </div>
+  </div>
+  <nav class="toc-list">
+    <div class="toc-section">Flujo de Checkout</div>
+    <a class="toc-item" href="#flujo-estandar" data-id="t1"><div class="toc-check">✓</div>Flujo Estándar de Checkout</a>
+    <a class="toc-item" href="#un-paso-multi-paso" data-id="t2"><div class="toc-check">✓</div>Un Paso vs Multi-Paso</a>
+    <a class="toc-item" href="#invitado-registro" data-id="t3"><div class="toc-check">✓</div>Invitado vs Registro Obligatorio</a>
+    <a class="toc-item" href="#campos-checkout" data-id="t4"><div class="toc-check">✓</div>Campos del Checkout</a>
+    <a class="toc-item" href="#autocompletado" data-id="t5"><div class="toc-check">✓</div>Autocompletado de Direcciones</a>
+
+    <div class="toc-section">Carrito</div>
+    <a class="toc-item" href="#pagina-carrito" data-id="t6"><div class="toc-check">✓</div>Página de Carrito vs Mini-Carrito</a>
+    <a class="toc-item" href="#actualizar-carrito" data-id="t7"><div class="toc-check">✓</div>Actualizar y Eliminar Productos</a>
+    <a class="toc-item" href="#persistencia-carrito" data-id="t8"><div class="toc-check">✓</div>Persistencia del Carrito</a>
+    <a class="toc-item" href="#carrito-abandonado-concepto" data-id="t9"><div class="toc-check">✓</div>Carrito Abandonado (Concepto)</a>
+
+    <div class="toc-section">Optimización de Conversión</div>
+    <a class="toc-item" href="#indicadores-confianza" data-id="t10"><div class="toc-check">✓</div>Indicadores de Confianza</a>
+    <a class="toc-item" href="#barra-progreso" data-id="t11"><div class="toc-check">✓</div>Barra de Progreso</a>
+    <a class="toc-item" href="#validacion-tiempo-real" data-id="t12"><div class="toc-check">✓</div>Validación en Tiempo Real</a>
+    <a class="toc-item" href="#optimizacion-movil" data-id="t13"><div class="toc-check">✓</div>Optimización Móvil</a>
+    <a class="toc-item" href="#ab-testing" data-id="t14"><div class="toc-check">✓</div>Testing A/B del Checkout</a>
+    <a class="toc-item" href="#interviews" data-id="t15"><div class="toc-check">✓</div>Preguntas de Entrevista</a>
+  </nav>
+  <div class="toc-footer">
+    <button class="toc-btn" onclick="toggleTheme()">🌙 Tema</button>
+    <button class="toc-btn" onclick="markAllDone()">✅ Todo</button>
+    <button class="toc-btn" onclick="resetProgress()">↺ Reset</button>
+  </div>
+</aside>
+
+<div id="toc-overlay" onclick="closeToc()"></div>
+
+<main id="main">
+  <header id="topbar">
+    <div class="topbar-left">
+      <button class="hamburger" onclick="openToc()">☰</button>
+      <div class="breadcrumb"><a href="../index.html">WooCommerce TechAcademy</a> › Checkout & Carrito</div>
+    </div>
+    <div class="topbar-right">
+      <button class="tb-btn" onclick="toggleTheme()">🌙</button>
+      <a href="../index.html" class="tb-btn">← Dashboard</a>
+    </div>
+  </header>
+
+  <div id="content">
+
+    <div class="module-hero">
+      <div class="module-hero-label">Módulo 05 — Donde se Gana o Pierde la Venta</div>
+      <h1>Checkout & Carrito</h1>
+      <p>El checkout es el momento de MÁXIMA fricción de toda tienda online — cada campo innecesario, cada paso confuso, cada duda de seguridad no resuelta puede costar la venta. Este módulo cubre la optimización real del proceso de compra, basada en principios de conversión comprobados, no solo configuración técnica.</p>
+      <div class="module-meta-row">
+        <span class="meta-chip">📖 15 temas</span>
+        <span class="meta-chip">⏱️ ~12 horas</span>
+        <span class="meta-chip">🎯 Intermedio</span>
+        <span class="meta-chip">🧾 Optimización de Conversión</span>
+      </div>
+    </div>
+
+    <!-- 1 -->
+    <section class="topic-section" id="flujo-estandar">
+      <h2><span class="section-num">01</span>Flujo Estándar de Checkout</h2>
+      <div class="topic-divider"></div>
+
+      <ol>
+        <li>Cliente agrega productos → Carrito</li>
+        <li>Revisa el carrito, ajusta cantidades (tema 7) → procede a Checkout</li>
+        <li>Ingresa datos de facturación/envío (o usa cuenta existente)</li>
+        <li>Selecciona método de envío (según zona, Módulo 3)</li>
+        <li>Selecciona método de pago (Módulo 4)</li>
+        <li>Confirma y completa el pedido → Página de "Gracias"/confirmación</li>
+      </ol>
+
+      <div class="box box-info">
+        <div class="box-title">💡 Cada Paso Adicional Es una Oportunidad de Abandono</div>
+        <p style="margin:0">Este flujo, aunque estándar, representa MÚLTIPLES puntos donde el cliente puede decidir abandonar la compra — el objetivo de todo este módulo es reducir la fricción en cada uno de estos pasos sin sacrificar la información realmente necesaria para procesar el pedido correctamente.</p>
+      </div>
+    </section>
+
+    <!-- 2 -->
+    <section class="topic-section" id="un-paso-multi-paso">
+      <h2><span class="section-num">02</span>Un Paso vs Multi-Paso</h2>
+      <div class="topic-divider"></div>
+
+      <table>
+        <tr><th></th><th>Checkout de Un Paso</th><th>Checkout Multi-Paso</th></tr>
+        <tr><td>Experiencia</td><td>TODO en una sola página — dirección, envío, pago juntos</td><td>Dividido en pasos secuenciales con barra de progreso</td></tr>
+        <tr><td>Percepción de esfuerzo</td><td>Se percibe como más rápido — el cliente ve todo de una vez</td><td>Puede sentirse más largo, aunque en tiempo real no lo sea</td></tr>
+        <tr><td>Apropiado para</td><td>Checkouts SIMPLES — pocos campos, un método de pago principal</td><td>Checkouts con MUCHA información (B2B con datos fiscales complejos, múltiples opciones)</td></tr>
+      </table>
+
+      <div class="box box-success">
+        <div class="box-title">✅ Checkout de Un Paso Suele Convertir Mejor para la Mayoría de Tiendas B2C</div>
+        <p style="margin:0">Para la mayoría de tiendas de consumo estándar (Módulo 12), el checkout de UN solo paso reduce la percepción de esfuerzo y elimina clicks adicionales entre pasos — plugins como "WooCommerce One Page Checkout" o temas optimizados específicamente para esto (Módulo 7) facilitan esta implementación sin desarrollo custom extenso.</p>
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section class="topic-section" id="invitado-registro">
+      <h2><span class="section-num">03</span>Invitado vs Registro Obligatorio</h2>
+      <div class="topic-divider"></div>
+
+      <p>WooCommerce → Ajustes → Cuentas y privacidad controla si permitir <strong>checkout como invitado</strong> (sin crear cuenta) o EXIGIR registro antes de comprar.</p>
+
+      <div class="box box-danger">
+        <div class="box-title">🚫 Forzar Registro Obligatorio Es una de las Causas MÁS Documentadas de Abandono de Carrito</div>
+        <p style="margin:0">Múltiples estudios de la industria de e-commerce identifican consistentemente el registro OBLIGATORIO como una de las razones principales de abandono en el checkout — muchos clientes simplemente quieren comprar rápido sin el compromiso adicional de crear una cuenta. La práctica recomendada es permitir checkout de invitado SIEMPRE, ofreciendo la CREACIÓN de cuenta como una opción posterior opcional (frecuentemente tras completar la compra, "¿Querés guardar tus datos para la próxima?"), no como un requisito previo.</p>
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section class="topic-section" id="campos-checkout">
+      <h2><span class="section-num">04</span>Campos del Checkout</h2>
+      <div class="topic-divider"></div>
+
+      <p>WooCommerce permite personalizar QUÉ campos se muestran, cuáles son obligatorios, y su orden — vía código, o plugins como "Checkout Field Editor".</p>
+
+      <table>
+        <tr><th>Campo</th><th>¿Realmente necesario?</th></tr>
+        <tr><td>Nombre, Apellido, Email</td><td>Sí, esencial para cualquier pedido</td></tr>
+        <tr><td>Teléfono</td><td>Depende — útil para logística de envío, pero puede omitirse si genera fricción excesiva sin necesidad real de contacto telefónico</td></tr>
+        <tr><td>Empresa</td><td>Solo relevante para negocios B2B — ocultar para tiendas puramente B2C</td></tr>
+        <tr><td>Dirección línea 2 (Apto/Depto)</td><td>Útil pero debe ser OPCIONAL, no obligatorio (no todos tienen)</td></tr>
+      </table>
+
+      <div class="box box-warn">
+        <div class="box-title">⚠️ Cada Campo Innecesario Es Fricción Adicional que Reduce Conversión</div>
+        <p style="margin:0">Aplicando el mismo principio visto en el módulo de formularios de la academia de WordPress — cada campo adicional en el checkout reduce medible mente la tasa de finalización. Auditar periódicamente los campos activos y preguntarse honestamente "¿esto es realmente necesario para procesar el pedido, o es 'información que sería bueno tener'?" es un ejercicio de optimización de alto impacto.</p>
+      </div>
+    </section>
+
+    <!-- 5 -->
+    <section class="topic-section" id="autocompletado">
+      <h2><span class="section-num">05</span>Autocompletado de Direcciones</h2>
+      <div class="topic-divider"></div>
+
+      <p>Plugins que integran la API de Google Places (o equivalentes) permiten que el cliente empiece a escribir su dirección y seleccione de un AUTOCOMPLETADO, en lugar de escribir manualmente cada campo (calle, ciudad, código postal por separado).</p>
+
+      <div class="box box-success">
+        <div class="box-title">✅ Reduce Errores de Tipeo Y Acelera el Proceso Simultáneamente</div>
+        <p style="margin:0">Además de ser más rápido para el cliente, el autocompletado reduce errores de dirección que causan problemas de ENTREGA posteriores (dirección mal escrita, código postal incorrecto) — una mejora que beneficia tanto la conversión en el checkout COMO la operación logística posterior del negocio.</p>
+      </div>
+    </section>
+
+    <!-- 6 -->
+    <section class="topic-section" id="pagina-carrito">
+      <h2><span class="section-num">06</span>Página de Carrito vs Mini-Carrito</h2>
+      <div class="topic-divider"></div>
+
+      <table>
+        <tr><th></th><th>Página de Carrito Completa</th><th>Mini-Carrito (Dropdown/Sidebar)</th></tr>
+        <tr><td>Navegación</td><td>Requiere ir a una página dedicada</td><td>Se abre superpuesto SIN salir de la página actual</td></tr>
+        <tr><td>Uso típico</td><td>Revisión detallada antes del checkout</td><td>Vistazo rápido tras agregar un producto, sin interrumpir la navegación</td></tr>
+      </table>
+
+      <div class="box box-note">
+        <div class="box-title">💡 La Combinación de Ambos Es el Patrón Más Común y Efectivo</div>
+        <p style="margin:0">La mayoría de tiendas bien diseñadas (implementables con el WooCommerce Builder de Elementor, Módulo 6) ofrecen AMBOS — un mini-carrito accesible desde cualquier página (ícono en el header) para vistazos rápidos, Y una página de carrito completa para revisión detallada antes de proceder al checkout.</p>
+      </div>
+    </section>
+
+    <!-- 7 -->
+    <section class="topic-section" id="actualizar-carrito">
+      <h2><span class="section-num">07</span>Actualizar y Eliminar Productos</h2>
+      <div class="topic-divider"></div>
+
+      <ul>
+        <li>Modificar cantidad directamente desde la página de carrito, con recálculo automático del total</li>
+        <li>Eliminar un ítem individual sin afectar el resto del carrito</li>
+        <li><strong>Guardar para después</strong> (Save for Later) — mueve un ítem fuera del carrito activo sin eliminarlo completamente, común en algunas configuraciones/plugins</li>
+      </ul>
+    </section>
+
+    <!-- 8 -->
+    <section class="topic-section" id="persistencia-carrito">
+      <h2><span class="section-num">08</span>Persistencia del Carrito</h2>
+      <div class="topic-divider"></div>
+
+      <p>Por defecto, WooCommerce PERSISTE el carrito del cliente (vía cookies/sesión) incluso si cierra el navegador y vuelve más tarde — y si el cliente está LOGUEADO, el carrito puede persistir incluso entre DISTINTOS dispositivos.</p>
+
+      <div class="box box-info">
+        <div class="box-title">💡 La Persistencia Cross-Device Requiere que el Cliente Esté Logueado</div>
+        <p style="margin:0">Un carrito de un visitante ANÓNIMO (sin cuenta) persiste solo en ESE navegador/dispositivo específico vía cookies — para que el carrito "siga" al cliente entre su celular y su computadora, necesita estar logueado en una cuenta, ya que WooCommerce asocia el carrito persistente al ID de usuario, no solo a la sesión del navegador.</p>
+      </div>
+    </section>
+
+    <!-- 9 -->
+    <section class="topic-section" id="carrito-abandonado-concepto">
+      <h2><span class="section-num">09</span>Carrito Abandonado (Concepto)</h2>
+      <div class="topic-divider"></div>
+
+      <p>Un <strong>carrito abandonado</strong> es aquel donde el cliente agregó productos pero NO completó la compra — representa oportunidad de venta perdida, pero también una oportunidad de RECUPERACIÓN.</p>
+
+      <div class="box box-note">
+        <div class="box-title">💡 La Estrategia de Recuperación Se Profundiza en el Módulo 9 (Marketing & Ventas)</div>
+        <p style="margin:0">Este módulo se enfoca en REDUCIR la tasa de abandono desde el diseño del checkout mismo (menos fricción, más confianza) — el Módulo 9 cubre específicamente cómo RECUPERAR carritos que ya se abandonaron, vía emails automáticos de seguimiento y plugins especializados en esta funcionalidad.</p>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="topic-section" id="indicadores-confianza">
+      <h2><span class="section-num">10</span>Indicadores de Confianza</h2>
+      <div class="topic-divider"></div>
+
+      <ul>
+        <li><strong>Sellos de seguridad</strong> — íconos de "Compra Segura", candado SSL visible, logos de pasarelas de pago reconocidas (Visa, Mastercard, PayPal)</li>
+        <li><strong>Política de devolución clara</strong> — visible o enlazada cerca del botón de compra, reduce la ansiedad de "¿y si no me gusta?"</li>
+        <li><strong>Reseñas visibles</strong> durante el checkout — recordatorio de que otros clientes ya compraron y confiaron exitosamente</li>
+        <li><strong>Información de contacto accesible</strong> — un cliente indeciso que puede ver fácilmente cómo contactar soporte tiene más confianza para completar la compra</li>
+      </ul>
+
+      <div class="box box-success">
+        <div class="box-title">✅ Estos Indicadores Reducen la Ansiedad del Momento de Mayor Compromiso</div>
+        <p style="margin:0">El checkout es el momento donde el cliente está a punto de ENTREGAR datos de pago reales — cualquier señal que reduzca su ansiedad natural sobre seguridad y confiabilidad tiene impacto directo y medible en la tasa de finalización de compra, especialmente para clientes primerizos que no conocen previamente la marca/tienda.</p>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="topic-section" id="barra-progreso">
+      <h2><span class="section-num">11</span>Barra de Progreso</h2>
+      <div class="topic-divider"></div>
+
+      <p>Para checkouts multi-paso (tema 2), una <strong>barra de progreso</strong> visual ("Paso 2 de 3: Envío") reduce la ansiedad de "¿cuánto falta?" — el mismo principio visto en formularios multi-paso en la academia de WordPress.</p>
+    </section>
+
+    <!-- 12 -->
+    <section class="topic-section" id="validacion-tiempo-real">
+      <h2><span class="section-num">12</span>Validación en Tiempo Real</h2>
+      <div class="topic-divider"></div>
+
+      <p>Validar campos MIENTRAS el cliente completa el formulario (no solo al hacer click en "Finalizar Compra") — mostrando errores específicos INMEDIATAMENTE (email con formato inválido, código postal incorrecto).</p>
+
+      <div class="box box-warn">
+        <div class="box-title">⚠️ Descubrir Errores Solo al Final del Checkout Genera Frustración Innecesaria</div>
+        <p style="margin:0">Un cliente que completa TODO el formulario y recién al hacer click en "Finalizar Compra" descubre que cometió un error en un campo de arriba (teniendo que scrollear de vuelta) experimenta una fricción considerablemente mayor que si ese error se hubiera señalado INMEDIATAMENTE al completar ese campo específico — la validación en tiempo real es una mejora de UX de bajo costo de implementación y alto impacto en la experiencia percibida.</p>
+      </div>
+    </section>
+
+    <!-- 13 -->
+    <section class="topic-section" id="optimizacion-movil">
+      <h2><span class="section-num">13</span>Optimización Móvil</h2>
+      <div class="topic-divider"></div>
+
+      <p>La MAYORÍA del tráfico de e-commerce moderno es móvil — el checkout DEBE estar optimizado específicamente para pantallas pequeñas, no ser simplemente "la versión de escritorio reducida".</p>
+
+      <ul>
+        <li>Botones y campos de tamaño suficiente para tocar con el dedo sin errores (mínimo ~44px recomendado)</li>
+        <li>Teclado apropiado según el campo — numérico para código postal/teléfono, con símbolo @ visible para email</li>
+        <li>Autocompletado nativo del navegador/dispositivo aprovechado (nombre, dirección, tarjeta guardada del sistema operativo)</li>
+        <li>Botón de "Finalizar Compra" siempre VISIBLE sin necesitar scroll excesivo</li>
+      </ul>
+    </section>
+
+    <!-- 14 -->
+    <section class="topic-section" id="ab-testing">
+      <h2><span class="section-num">14</span>Testing A/B del Checkout</h2>
+      <div class="topic-divider"></div>
+
+      <p>Para tiendas con volumen de tráfico SUFICIENTE, probar variantes del checkout (un paso vs multi-paso, con/sin campo de teléfono, distinto texto del botón) mediante herramientas de A/B testing revela QUÉ configuración realmente convierte mejor para esa audiencia específica, en lugar de asumir basándose solo en "mejores prácticas" genéricas.</p>
+
+      <div class="box box-note">
+        <div class="box-title">💡 A/B Testing Requiere Volumen de Tráfico para Ser Estadísticamente Significativo</div>
+        <p style="margin:0">Para tiendas nuevas con poco tráfico, ejecutar A/B tests formales no es realista (no hay suficiente volumen para resultados confiables) — en esos casos, apoyarse en las mejores prácticas documentadas de la industria (como las cubiertas en este módulo) es el enfoque más razonable hasta alcanzar un volumen de tráfico que justifique testing formal propio.</p>
+      </div>
+    </section>
+
+    <!-- 15 -->
+    <section class="topic-section" id="interviews">
+      <h2><span class="section-num">15</span>Preguntas de Entrevista</h2>
+      <div class="topic-divider"></div>
+
+      <div class="interview-grid">
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Por qué forzar el registro obligatorio de cuenta antes de completar una compra es considerado una mala práctica de conversión en e-commerce?</div>
+          <div class="iq-a">Múltiples estudios y análisis ampliamente documentados y recopilados dentro de la industria específica del comercio electrónico han identificado de forma consistente y repetida a lo largo del tiempo que exigir obligatoriamente la creación de una cuenta de usuario completamente nueva como requisito previo indispensable antes de poder completar una compra específica constituye una de las razones principales, más frecuentemente citadas, y mejor documentadas de abandono efectivo del proceso completo de checkout precisamente en esa etapa final y crítica de la transacción. Esto ocurre fundamentalmente porque una proporción significativa y considerable de clientes potenciales genuinos experimenta este requisito adicional de registro obligatorio como una fricción y un compromiso adicional considerablemente mayor y más significativo del que están genuinamente dispuestos a asumir en ese momento específico de su proceso de compra, especialmente en el caso particular de clientes que están realizando su primera compra puntual en esa tienda específica sin ninguna intención real, planeada, o consciente de convertirse en clientes recurrentes habituales de largo plazo en el futuro. El proceso adicional específico de tener que crear deliberadamente una contraseña nueva, proporcionar información personal adicional más allá de la estrictamente necesaria para procesar únicamente esa transacción puntual específica, y comprometerse implícitamente a gestionar una cuenta más entre las probablemente ya numerosas cuentas de usuario que ese cliente mantiene activas en otros servicios digitales distintos, resulta suficiente en la práctica real para que una proporción nada despreciable de esos clientes potenciales genuinos simplemente abandone la compra completamente en ese punto específico del proceso, prefiriendo en cambio buscar activamente una tienda alternativa competidora que ofrezca la opción más flexible de completar su compra específica como invitado sin ese compromiso adicional. La práctica recomendada y ampliamente adoptada por la industria consiste en permitir siempre y por defecto el checkout como invitado sin ninguna restricción, ofreciendo en cambio la opción de creación voluntaria de cuenta como una alternativa completamente opcional presentada idealmente DESPUÉS de que la compra específica ya se completó exitosamente (por ejemplo, mediante un mensaje del tipo "¿Te gustaría guardar tus datos de forma segura para agilizar tu próxima compra futura?"), capturando así de todas formas esa oportunidad legítima de conversión hacia cliente registrado sin arriesgar en el proceso perder la venta puntual original por imponer esa fricción de registro obligatorio precisamente en el momento más crítico y sensible del proceso completo de compra.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Por qué la validación de campos en tiempo real durante el checkout mejora la experiencia de usuario en comparación con validar únicamente al hacer click en el botón final de "Finalizar Compra"?</div>
+          <div class="iq-a">Cuando un formulario extenso y con múltiples campos distintos, como el proceso completo de checkout de una tienda de comercio electrónico, valida y verifica la corrección específica de cada campo individual de entrada únicamente hasta el momento final en que el cliente hace click deliberadamente en el botón de confirmación final para completar la compra (en lugar de validar cada campo específico de forma inmediata y progresiva a medida que el cliente lo va completando individualmente durante el proceso), existe una probabilidad considerablemente mayor de que el cliente descubra la existencia de algún error de formato o dato incorrecto específico (como una dirección de correo electrónico con formato inválido, o un código postal que no corresponde correctamente al formato esperado para esa región específica) recién hasta ese momento final del proceso completo, obligándolo entonces a tener que retroceder manualmente y desplazarse hacia arriba nuevamente en el formulario extenso ya completado para poder localizar específicamente cuál campo particular necesita corrección, y posteriormente volver a desplazarse hacia abajo otra vez hasta el final del formulario para intentar nuevamente completar y confirmar la compra por segunda vez. Esta experiencia de tener que descubrir errores específicos recién al final de un proceso ya considerablemente largo y haber invertido tiempo y esfuerzo significativo completando la totalidad del formulario extenso, solo para descubrir en ese momento tardío que algo específico necesita corrección en una sección anterior ya completada, genera una fricción y frustración considerablemente mayor y más significativa en la experiencia percibida por el cliente que si ese mismo error específico se hubiera señalado de forma clara, inmediata, y contextual justo en el momento preciso en que el cliente completó originalmente ese campo particular con el dato incorrecto. La validación implementada en tiempo real, mostrando mensajes de error específicos y claros de forma inmediata mientras el cliente completa progresivamente cada campo individual del formulario extenso, permite en cambio que cualquier error cometido se corrija de forma mucho más rápida, sencilla, y con considerablemente menos fricción percibida en el momento exacto y preciso en que efectivamente ocurrió ese error específico, en lugar de acumular potencialmente múltiples errores no detectados a lo largo de todo el formulario extenso que recién se descubren y deben corregirse todos juntos de una sola vez hasta el final completo del proceso.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Por qué es importante evaluar críticamente cada campo del formulario de checkout preguntándose si es "realmente necesario" en lugar de simplemente incluir toda la información que "sería útil tener" del cliente?</div>
+          <div class="iq-a">Aplicando exactamente el mismo principio fundamental de diseño de formularios efectivos cubierto en profundidad en el módulo específico de formularios de la academia general de WordPress, cada campo adicional individual presente en un formulario extenso, incluyendo específicamente el formulario crítico de checkout de una tienda de comercio electrónico, introduce inevitablemente una fricción incremental adicional considerable en el proceso completo de completarlo exitosamente, requiriendo del cliente potencial un esfuerzo cognitivo y de tiempo adicional considerable para decidir conscientemente qué información específica proporcionar en cada campo particular, y contribuyendo acumulativamente a que el proceso completo de checkout se perciba subjetivamente como más largo, tedioso, y considerablemente más exigente de lo que el cliente potencial originalmente anticipaba al momento inicial de decidir proceder con su compra específica. En el contexto particular y específico del checkout de comercio electrónico, donde precisamente ocurre el momento de MÁXIMA fricción psicológica y de mayor abandono potencial de todo el proceso completo de compra según fue explicado en detalle en la introducción misma de este módulo específico, cada campo adicional individual presente que no resulta genuina y estrictamente necesario para poder procesar correcta y completamente esa transacción específica (por ejemplo, solicitar el nombre completo específico de la empresa del cliente en una tienda que opera exclusivamente bajo un modelo de negocio puramente B2C dirigido a consumidores finales individuales, donde esa información específica de empresa resulta genuinamente irrelevante para el proceso de compra) representa una oportunidad adicional e innecesaria más de abandono potencial de la compra sin ningún beneficio genuino y proporcional correspondiente que justifique razonablemente ese costo adicional de fricción introducida. La disciplina de cuestionar y evaluar críticamente cada campo específico individual presente en el checkout preguntándose honesta y rigurosamente "¿esto resulta genuinamente indispensable y necesario para poder procesar correctamente este pedido específico, o simplemente representa información adicional que potencialmente 'sería conveniente o interesante tener' pero no resulta estrictamente esencial para completar la transacción?" constituye precisamente el ejercicio de optimización de checkout de mayor impacto potencial disponible y menor costo relativo de implementación, dado que eliminar deliberadamente campos genuinamente innecesarios del proceso reduce directamente y de forma medible la fricción total acumulada experimentada por el cliente potencial sin sacrificar en absoluto ninguna información que resulte realmente crítica o indispensable para poder procesar correcta y exitosamente ese pedido específico del cliente.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Por qué el checkout de una tienda debería diseñarse teniendo en cuenta primero la experiencia móvil, dado el contexto actual del tráfico de e-commerce?</div>
+          <div class="iq-a">En el panorama actual y contemporáneo específico del comercio electrónico, la proporción absolutamente mayoritaria y predominante del tráfico total de visitantes que acceden efectivamente a cualquier tienda online determinada proviene consistentemente de dispositivos móviles como teléfonos inteligentes, en contraposición al tráfico proveniente de computadoras de escritorio tradicionales, lo cual convierte a la experiencia específica de checkout en dispositivos móviles no en una consideración meramente secundaria, adicional, o complementaria a tener en cuenta únicamente después del diseño principal, sino más bien en el escenario de uso PRIMARIO, predominante, y más frecuente y relevante que debe considerarse cuidadosamente y priorizarse deliberadamente desde el inicio mismo del proceso completo de diseño de esa experiencia crítica de checkout. Diseñar inicialmente el checkout completo pensando primero y principalmente en la experiencia de escritorio tradicional, y posteriormente simplemente intentar adaptar o "encajar" de forma más o menos improvisada esa misma experiencia ya diseñada hacia una pantalla considerablemente más pequeña y con interacción táctil mediante los dedos en lugar de mouse y teclado tradicionales, generalmente resulta en una experiencia de usuario final considerablemente subóptima e insatisfactoria para la mayoría estadística y predominante de los visitantes reales de esa tienda específica, quienes efectivamente acceden mayoritariamente desde sus dispositivos móviles personales. Elementos de diseño específicos como el tamaño mínimo adecuado y suficiente de los botones interactivos y campos de formulario (para permitir que puedan tocarse con precisión razonable usando el dedo pulgar sin generar errores frecuentes de toque impreciso), la configuración correcta y automática del tipo específico apropiado de teclado virtual que se despliega automáticamente según la naturaleza particular de cada campo específico (por ejemplo, desplegando automáticamente un teclado numérico simplificado para el campo de código postal o número de teléfono, en lugar del teclado alfabético completo estándar menos eficiente para ese propósito específico), y la garantía deliberada de que el botón crítico final de "Finalizar Compra" permanezca siempre claramente visible y fácilmente accesible sin requerir scroll excesivo e innecesario en la pantalla, resultan todas consideraciones de diseño específicamente relevantes, críticas, y con impacto directo y medible en la tasa final de conversión exitosa que únicamente se identifican, priorizan, y optimizan adecuadamente cuando el proceso completo de diseño del checkout se aborda deliberadamente desde una perspectiva mobile-first genuina, en lugar de tratarse simplemente como una adaptación posterior, secundaria, y menos cuidadosa de un diseño originalmente concebido y priorizado para el contexto de escritorio tradicional.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+</main>
+
+<script>
+const TODOS = document.querySelectorAll('.toc-item[data-id]').length;
+let done_count = 0;
+
+function loadProgress() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('checkout_progress') || '{}');
+    document.querySelectorAll('.toc-item[data-id]').forEach(item => {
+      if (saved[item.dataset.id]) { item.classList.add('done'); done_count++; }
+    });
+    updateProgress();
+  } catch(e) {}
+}
+function saveProgress() {
+  const state = {};
+  document.querySelectorAll('.toc-item[data-id]').forEach(item => {
+    if (item.classList.contains('done')) state[item.dataset.id] = true;
+  });
+  try { localStorage.setItem('checkout_progress', JSON.stringify(state)); } catch(e) {}
+}
+function updateProgress() {
+  const pct = TODOS > 0 ? Math.round((done_count / TODOS) * 100) : 0;
+  document.getElementById('toc-pct').textContent = pct + '%';
+  document.getElementById('toc-fill').style.width = pct + '%';
+}
+document.querySelectorAll('.toc-item[data-id]').forEach(item => {
+  item.addEventListener('click', () => {
+    if (!item.classList.contains('done')) { item.classList.add('done'); done_count++; saveProgress(); updateProgress(); }
+    closeToc();
+    document.querySelectorAll('.toc-item').forEach(i => i.classList.remove('active'));
+    item.classList.add('active');
+  });
+});
+function markAllDone() {
+  document.querySelectorAll('.toc-item[data-id]').forEach(i => i.classList.add('done'));
+  done_count = TODOS; saveProgress(); updateProgress();
+}
+function resetProgress() {
+  document.querySelectorAll('.toc-item[data-id]').forEach(i => i.classList.remove('done'));
+  done_count = 0; try { localStorage.removeItem('checkout_progress'); } catch(e) {} updateProgress();
+}
+function toggleTheme() {
+  const h = document.documentElement;
+  h.setAttribute('data-theme', h.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  try { localStorage.setItem('woo_academy_theme', h.getAttribute('data-theme')); } catch(e) {}
+}
+function openToc() { document.getElementById('toc').classList.add('open'); document.getElementById('toc-overlay').classList.add('show'); }
+function closeToc() { document.getElementById('toc').classList.remove('open'); document.getElementById('toc-overlay').classList.remove('show'); }
+function toggleIQ(card) {
+  card.classList.toggle('open');
+  card.querySelector('.iq-toggle').textContent = card.classList.contains('open') ? '▼ Ocultar' : '▶ Ver respuesta';
+}
+const sections = document.querySelectorAll('.topic-section[id]');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      document.querySelectorAll('.toc-item').forEach(item => {
+        item.classList.toggle('active', item.getAttribute('href') === '#' + id);
+      });
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+sections.forEach(s => observer.observe(s));
+try { const t = localStorage.getItem('woo_academy_theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch(e) {}
+loadProgress();
+</script>
+</body>
+</html>

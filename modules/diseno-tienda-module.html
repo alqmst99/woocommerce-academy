@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diseño de Tienda con Elementor — WooCommerce TechAcademy Pro</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+
+:root[data-theme="dark"] {
+  --bg:#0a0d10;--bg2:#0d1216;--bg3:#111820;--bg4:#161f28;
+  --border:#1a2530;--border2:#28394a;
+  --t1:#e8f0f4;--t2:#7a94a8;--t3:#3a5568;
+  --acc:#c9327a;--acc2:#9b6dd6;
+  --green:#47a248;--orange:#ff8a3d;--red:#e35d5d;
+  --yellow:#ffd43b;--purple:#b39ddb;--cyan:#4dd0e1;--blue:#4b8bbe;
+  --code-bg:#080b0d;--code-border:#1a2530;
+}
+:root[data-theme="light"] {
+  --bg:#f0f5f8;--bg2:#ffffff;--bg3:#ffffff;--bg4:#e6eef4;
+  --border:#c8d8e4;--border2:#a8c0d4;
+  --t1:#0a1520;--t2:#2a4a5a;--t3:#5a7a8a;
+  --acc:#a02563;--acc2:#6b3fa0;
+  --green:#2e7d32;--orange:#c05a1d;--red:#c62828;
+  --yellow:#a8791f;--purple:#6a4a9e;--cyan:#0e7c8a;--blue:#2f6690;
+  --code-bg:#0a1520;--code-border:#1a2530;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t1);line-height:1.7;display:flex}
+
+#toc{width:260px;min-height:100vh;background:var(--bg2);border-right:1px solid var(--border);position:fixed;top:0;left:0;bottom:0;overflow-y:auto;z-index:100;transition:transform .3s;display:flex;flex-direction:column}
+.toc-header{padding:18px 16px 12px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--bg2);z-index:2}
+.toc-back{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--t2);text-decoration:none;margin-bottom:10px;transition:color .15s}
+.toc-back:hover{color:var(--acc)}
+.toc-module-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:var(--t1)}
+.toc-progress-wrap{margin-top:10px}
+.toc-progress-label{display:flex;justify-content:space-between;font-size:10px;color:var(--t3);margin-bottom:4px;font-family:'JetBrains Mono',monospace}
+.toc-progress-bar{height:3px;background:var(--border);border-radius:2px;overflow:hidden}
+.toc-progress-fill{height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:2px;transition:width .4s ease}
+.toc-list{padding:8px;flex:1}
+.toc-section{font-size:10px;font-weight:600;color:var(--t3);letter-spacing:1.2px;text-transform:uppercase;padding:10px 8px 4px}
+.toc-item{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:7px;font-size:12.5px;color:var(--t2);cursor:pointer;text-decoration:none;transition:all .15s;margin-bottom:1px;position:relative}
+.toc-item:hover{background:var(--bg4);color:var(--t1)}
+.toc-item.active{background:rgba(201,50,122,.1);color:var(--acc)}
+.toc-item.active::before{content:'';position:absolute;left:0;top:20%;height:60%;width:3px;background:var(--acc);border-radius:0 3px 3px 0}
+.toc-check{width:14px;height:14px;flex-shrink:0;border:1.5px solid var(--border2);border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:8px;color:transparent;transition:all .2s}
+.toc-item.done .toc-check{background:var(--green);border-color:var(--green);color:#fff}
+.toc-footer{padding:12px 16px;border-top:1px solid var(--border);display:flex;gap:8px}
+.toc-btn{flex:1;padding:6px;border-radius:6px;border:1px solid var(--border);background:var(--bg4);color:var(--t2);font-size:11px;cursor:pointer;font-family:inherit;transition:all .15s;text-align:center}
+.toc-btn:hover{border-color:var(--acc);color:var(--acc)}
+
+#main{margin-left:260px;flex:1;min-height:100vh}
+#topbar{position:sticky;top:0;z-index:50;background:var(--bg2);border-bottom:1px solid var(--border);padding:0 32px;height:52px;display:flex;align-items:center;justify-content:space-between}
+.topbar-left{display:flex;align-items:center;gap:10px}
+.breadcrumb{font-size:12px;color:var(--t2);font-family:'JetBrains Mono',monospace}
+.breadcrumb a{color:var(--acc);text-decoration:none}
+.topbar-right{display:flex;gap:8px}
+.tb-btn{background:var(--bg4);border:1px solid var(--border);border-radius:7px;padding:5px 12px;font-size:12px;color:var(--t2);cursor:pointer;font-family:inherit;transition:all .15s;display:flex;align-items:center;gap:5px;text-decoration:none}
+.tb-btn:hover{border-color:var(--acc);color:var(--t1)}
+.hamburger{display:none;background:none;border:none;cursor:pointer;color:var(--t2);font-size:20px}
+
+#content{max-width:900px;margin:0 auto;padding:40px 32px 80px}
+.module-hero{margin-bottom:48px;padding-bottom:32px;border-bottom:1px solid var(--border)}
+.module-hero-label{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--acc);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+.module-hero h1{font-family:'Syne',sans-serif;font-size:40px;font-weight:800;line-height:1.1;margin-bottom:16px;background:linear-gradient(135deg,var(--t1) 0%,var(--t2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.module-hero p{font-size:16px;color:var(--t2);max-width:680px;line-height:1.7}
+.module-meta-row{display:flex;gap:16px;flex-wrap:wrap;margin-top:20px}
+.meta-chip{background:var(--bg4);border:1px solid var(--border);border-radius:20px;padding:4px 14px;font-size:12px;color:var(--t2)}
+
+.topic-section{margin-bottom:64px;scroll-margin-top:70px}
+.topic-section h2{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:var(--t1);margin-bottom:8px;display:flex;align-items:center;gap:12px}
+.section-num{font-size:12px;color:var(--acc);font-family:'JetBrains Mono',monospace;background:rgba(201,50,122,.08);border:1px solid rgba(201,50,122,.2);border-radius:4px;padding:2px 8px}
+.topic-divider{height:1px;background:var(--border);margin-bottom:24px}
+h3{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:var(--t1);margin:28px 0 12px}
+p{color:var(--t2);margin-bottom:14px;font-size:14.5px;line-height:1.8}
+strong{color:var(--t1);font-weight:600}
+ul,ol{color:var(--t2);padding-left:22px;margin-bottom:14px}
+li{margin-bottom:6px;font-size:14.5px;line-height:1.7}
+li::marker{color:var(--acc)}
+
+pre{background:var(--code-bg);border:1px solid var(--code-border);border-radius:10px;padding:20px 22px;overflow-x:auto;margin:16px 0 20px;position:relative;font-size:13px;line-height:1.7}
+pre::before{content:attr(data-lang);position:absolute;top:10px;right:14px;font-size:10px;color:var(--t3);font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:1px}
+code{font-family:'JetBrains Mono',monospace;font-size:13px}
+p code,li code{background:var(--bg4);border:1px solid var(--border);border-radius:4px;padding:1px 6px;font-size:12.5px;color:var(--cyan)}
+
+.box{border-radius:10px;padding:16px 20px;margin:16px 0 20px;border-left:3px solid;font-size:14px}
+.box-info{background:rgba(100,181,246,.07);border-color:var(--blue)}
+.box-warn{background:rgba(255,138,61,.07);border-color:var(--orange)}
+.box-danger{background:rgba(227,93,93,.07);border-color:var(--red)}
+.box-success{background:rgba(71,162,72,.07);border-color:var(--green)}
+.box-note{background:rgba(77,208,225,.07);border-color:var(--cyan)}
+.box-title{font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px;font-family:'JetBrains Mono',monospace}
+.box-info .box-title{color:var(--blue)}
+.box-warn .box-title{color:var(--orange)}
+.box-danger .box-title{color:var(--red)}
+.box-success .box-title{color:var(--green)}
+.box-note .box-title{color:var(--cyan)}
+
+table{width:100%;border-collapse:collapse;margin:16px 0 20px;font-size:13.5px}
+th{background:var(--bg4);border:1px solid var(--border);padding:10px 14px;text-align:left;font-weight:600;color:var(--t1);font-family:'Syne',sans-serif;font-size:13px}
+td{border:1px solid var(--border);padding:9px 14px;color:var(--t2);vertical-align:top}
+tr:hover td{background:var(--bg4)}
+td code{font-size:12px}
+
+.interview-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.iq-card{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:14px;cursor:pointer;transition:border-color .2s}
+.iq-card:hover{border-color:var(--border2)}
+.iq-q{font-size:13px;color:var(--t1);font-weight:500;margin-bottom:0}
+.iq-a{font-size:12.5px;color:var(--t2);margin-top:8px;display:none;line-height:1.6}
+.iq-card.open .iq-a{display:block}
+.iq-card.open{border-color:var(--acc)}
+.iq-toggle{font-size:10px;color:var(--acc);margin-top:6px;display:block}
+
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+@media(max-width:960px){
+  #toc{transform:translateX(-100%)}
+  #toc.open{transform:translateX(0)}
+  #main{margin-left:0}
+  .hamburger{display:block}
+  #content{padding:24px 20px 60px}
+  .interview-grid{grid-template-columns:1fr}
+  .module-hero h1{font-size:28px}
+}
+#toc-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99}
+@media(max-width:960px){#toc-overlay.show{display:block}}
+:target{scroll-margin-top:70px}
+</style>
+</head>
+<body>
+
+<aside id="toc">
+  <div class="toc-header">
+    <a href="../index.html" class="toc-back">← Volver al Dashboard</a>
+    <div class="toc-module-title">🎨 Diseño de Tienda</div>
+    <div class="toc-progress-wrap">
+      <div class="toc-progress-label"><span>Progreso</span><span id="toc-pct">0%</span></div>
+      <div class="toc-progress-bar"><div class="toc-progress-fill" id="toc-fill"></div></div>
+    </div>
+  </div>
+  <nav class="toc-list">
+    <div class="toc-section">WooCommerce Builder</div>
+    <a class="toc-item" href="#panorama-builder" data-id="t1"><div class="toc-check">✓</div>Panorama del WooCommerce Builder</a>
+    <a class="toc-item" href="#plantilla-single" data-id="t2"><div class="toc-check">✓</div>Plantilla Single de Producto</a>
+    <a class="toc-item" href="#plantilla-archivo" data-id="t3"><div class="toc-check">✓</div>Plantilla de Archivo/Catálogo</a>
+    <a class="toc-item" href="#widgets-woo" data-id="t4"><div class="toc-check">✓</div>Widgets de WooCommerce</a>
+
+    <div class="toc-section">Páginas Clave</div>
+    <a class="toc-item" href="#pagina-tienda" data-id="t5"><div class="toc-check">✓</div>Diseño de la Página Tienda</a>
+    <a class="toc-item" href="#pagina-carrito-diseno" data-id="t6"><div class="toc-check">✓</div>Diseño de la Página Carrito</a>
+    <a class="toc-item" href="#pagina-checkout-diseno" data-id="t7"><div class="toc-check">✓</div>Diseño de la Página Checkout</a>
+    <a class="toc-item" href="#pagina-mi-cuenta" data-id="t11"><div class="toc-check">✓</div>Diseño de Mi Cuenta</a>
+
+    <div class="toc-section">Personalización Avanzada</div>
+    <a class="toc-item" href="#widget-add-cart" data-id="t8"><div class="toc-check">✓</div>Widget Añadir al Carrito</a>
+    <a class="toc-item" href="#galeria-personalizada" data-id="t9"><div class="toc-check">✓</div>Galería Personalizada</a>
+    <a class="toc-item" href="#breadcrumbs" data-id="t10"><div class="toc-check">✓</div>Migas de Pan</a>
+    <a class="toc-item" href="#condicionales" data-id="t12"><div class="toc-check">✓</div>Elementos Condicionales</a>
+    <a class="toc-item" href="#plantillas-categoria" data-id="t13"><div class="toc-check">✓</div>Plantillas por Categoría</a>
+    <a class="toc-item" href="#popups-ecommerce" data-id="t14"><div class="toc-check">✓</div>Popups de E-commerce</a>
+    <a class="toc-item" href="#performance-builder" data-id="t15"><div class="toc-check">✓</div>Performance del Builder</a>
+    <a class="toc-item" href="#interviews" data-id="t16"><div class="toc-check">✓</div>Preguntas de Entrevista</a>
+  </nav>
+  <div class="toc-footer">
+    <button class="toc-btn" onclick="toggleTheme()">🌙 Tema</button>
+    <button class="toc-btn" onclick="markAllDone()">✅ Todo</button>
+    <button class="toc-btn" onclick="resetProgress()">↺ Reset</button>
+  </div>
+</aside>
+
+<div id="toc-overlay" onclick="closeToc()"></div>
+
+<main id="main">
+  <header id="topbar">
+    <div class="topbar-left">
+      <button class="hamburger" onclick="openToc()">☰</button>
+      <div class="breadcrumb"><a href="../index.html">WooCommerce TechAcademy</a> › Diseño de Tienda</div>
+    </div>
+    <div class="topbar-right">
+      <button class="tb-btn" onclick="toggleTheme()">🌙</button>
+      <a href="../index.html" class="tb-btn">← Dashboard</a>
+    </div>
+  </header>
+
+  <div id="content">
+
+    <div class="module-hero">
+      <div class="module-hero-label">Módulo 06 — Vestir la Tienda</div>
+      <h1>Diseño de Tienda con Elementor</h1>
+      <p>El WooCommerce Builder de Elementor Pro permite diseñar VISUALMENTE cada página crítica de la tienda — producto, catálogo, carrito, checkout, cuenta — sin tocar una línea de PHP. Este módulo asume dominio previo de Elementor (academia de WordPress) y lo aplica específicamente al contexto de e-commerce.</p>
+      <div class="module-meta-row">
+        <span class="meta-chip">📖 16 temas</span>
+        <span class="meta-chip">⏱️ ~14 horas</span>
+        <span class="meta-chip">🎯 Intermedio-Avanzado</span>
+        <span class="meta-chip">🎨 Elementor Pro</span>
+      </div>
+    </div>
+
+    <!-- 1 -->
+    <section class="topic-section" id="panorama-builder">
+      <h2><span class="section-num">01</span>Panorama del WooCommerce Builder</h2>
+      <div class="topic-divider"></div>
+
+      <p>El <strong>WooCommerce Builder</strong> es una extensión del Theme Builder de Elementor Pro (visto en profundidad en la academia de WordPress, Módulo 5) específicamente para páginas de e-commerce.</p>
+
+      <table>
+        <tr><th>Tipo de plantilla</th><th>Aplica a</th></tr>
+        <tr><td>Single Product</td><td>La ficha individual de CADA producto</td></tr>
+        <tr><td>Product Archive</td><td>Listados de catálogo — Tienda, páginas de categoría</td></tr>
+        <tr><td>My Account</td><td>El panel completo de cuenta del cliente</td></tr>
+        <tr><td>Cart / Checkout</td><td>Rediseño visual de estas páginas específicas (con limitaciones, tema 7)</td></tr>
+      </table>
+
+      <div class="box box-info">
+        <div class="box-title">💡 Una Plantilla, Aplicada a TODOS los Productos Automáticamente</div>
+        <p style="margin:0">Igual que con el Theme Builder general — diseñar UNA plantilla Single Product la aplica automáticamente a TODO el catálogo (miles de productos si es necesario), usando Dynamic Tags (visto en la academia de WordPress) para que cada campo muestre el dato correcto de CADA producto específico sin diseñar cada ficha individualmente.</p>
+      </div>
+    </section>
+
+    <!-- 2 -->
+    <section class="topic-section" id="plantilla-single">
+      <h2><span class="section-num">02</span>Plantilla Single de Producto</h2>
+      <div class="topic-divider"></div>
+
+      <p>La plantilla más importante de toda la tienda — determina cómo se ve CADA ficha de producto.</p>
+
+      <ul>
+        <li>Widgets de WooCommerce (tema 4) para: título, precio, galería de imágenes, botón añadir al carrito, descripción, reseñas</li>
+        <li>Diseño típico: galería a la izquierda, información y CTA de compra a la derecha (o apilado en móvil)</li>
+        <li>Secciones adicionales debajo: descripción extendida, especificaciones técnicas, productos relacionados (Módulo 2)</li>
+      </ul>
+
+      <div class="box box-success">
+        <div class="box-title">✅ Optimizar Esta Plantilla Tiene Impacto Directo en TODA la Tienda</div>
+        <p style="margin:0">Como esta plantilla se replica en cada uno de los productos del catálogo, cualquier mejora de conversión aplicada acá (posición del botón de compra, indicadores de confianza del Módulo 5, urgencia de stock) se multiplica por CADA producto de la tienda — es la inversión de diseño de mayor apalancamiento en todo el proyecto.</p>
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section class="topic-section" id="plantilla-archivo">
+      <h2><span class="section-num">03</span>Plantilla de Archivo/Catálogo</h2>
+      <div class="topic-divider"></div>
+
+      <p>La plantilla de Archivo controla cómo se ve el LISTADO de productos — página Tienda principal, y cualquier página de categoría específica.</p>
+
+      <ul>
+        <li>Widget "Productos" con Loop Grid (mismo concepto de Loop Builder visto en la academia de WordPress) — controla cuántas columnas, qué información muestra cada tarjeta de producto</li>
+        <li>Filtros de producto (por precio, atributo, categoría) — sidebar o barra superior</li>
+        <li>Ordenamiento (por precio, popularidad, más nuevo)</li>
+        <li>Paginación o scroll infinito para catálogos extensos</li>
+      </ul>
+    </section>
+
+    <!-- 4 -->
+    <section class="topic-section" id="widgets-woo">
+      <h2><span class="section-num">04</span>Widgets de WooCommerce</h2>
+      <div class="topic-divider"></div>
+
+      <table>
+        <tr><th>Widget</th><th>Función</th></tr>
+        <tr><td>Título del Producto</td><td>Nombre del producto, con opciones de tipografía/tamaño</td></tr>
+        <tr><td>Precio del Producto</td><td>Muestra precio regular/oferta dinámicamente según el producto</td></tr>
+        <tr><td>Imágenes del Producto</td><td>Galería con zoom, miniaturas, lightbox</td></tr>
+        <tr><td>Añadir al Carrito</td><td>Botón de compra funcional, respeta el tipo de producto (simple/variable, Módulo 2)</td></tr>
+        <tr><td>Valoraciones</td><td>Estrellas de reseñas (Módulo 2)</td></tr>
+        <tr><td>Productos</td><td>Grid configurable de productos — más vendidos, relacionados, por categoría</td></tr>
+        <tr><td>Migas de Pan</td><td>Navegación jerárquica (tema 10)</td></tr>
+      </table>
+    </section>
+
+    <!-- 5 -->
+    <section class="topic-section" id="pagina-tienda">
+      <h2><span class="section-num">05</span>Diseño de la Página Tienda</h2>
+      <div class="topic-divider"></div>
+
+      <ul>
+        <li>Banner/hero de categorías destacadas en la parte superior</li>
+        <li>Grid de productos con filtros accesibles (sidebar en desktop, panel deslizable en móvil)</li>
+        <li>Considerar cantidad de columnas según el tipo de catálogo — 3-4 columnas es estándar para la mayoría de dispositivos desktop</li>
+      </ul>
+
+      <div class="box box-warn">
+        <div class="box-title">⚠️ Priorizar Claridad de Navegación sobre Densidad Visual Excesiva</div>
+        <p style="margin:0">Es tentador mostrar TANTOS productos como sea posible en la página Tienda — pero un catálogo denso y desordenado dificulta que el cliente encuentre lo que busca. Filtros claros, categorización visible, y suficiente espacio en blanco entre productos mejoran la experiencia de navegación más que simplemente maximizar la cantidad de ítems visibles por pantalla.</p>
+      </div>
+    </section>
+
+    <!-- 6 -->
+    <section class="topic-section" id="pagina-carrito-diseno">
+      <h2><span class="section-num">06</span>Diseño de la Página Carrito</h2>
+      <div class="topic-divider"></div>
+
+      <ul>
+        <li>Widget "Carrito" de WooCommerce Builder — muestra ítems, cantidades, subtotal editable visualmente</li>
+        <li>Considerar mostrar "productos relacionados" o "también te puede interesar" en la página de carrito — oportunidad adicional de venta antes del checkout</li>
+        <li>Botón "Proceder al Pago" prominente y claro, sin competir visualmente con otros elementos</li>
+      </ul>
+    </section>
+
+    <!-- 7 -->
+    <section class="topic-section" id="pagina-checkout-diseno">
+      <h2><span class="section-num">07</span>Diseño de la Página Checkout</h2>
+      <div class="topic-divider"></div>
+
+      <p>Elementor permite personalizar el checkout, pero con MÁS limitaciones estructurales que otras páginas — WooCommerce mantiene lógica interna estricta en este flujo por razones de seguridad y funcionalidad de pago.</p>
+
+      <div class="box box-warn">
+        <div class="box-title">⚠️ El Checkout Prioriza Funcionalidad sobre Personalización Visual Extrema</div>
+        <p style="margin:0">A diferencia de la página Tienda o Single Product (con libertad de diseño casi total), el checkout debe mantener ciertos elementos funcionales estructurales intactos — es apropiado ajustar estilos visuales (colores, tipografía, espaciado) para que combine con la marca, pero reestructurar DRÁSTICAMENTE la lógica del formulario de checkout requiere considerablemente más cuidado técnico, y errores acá tienen impacto directo en la capacidad de la tienda de procesar pagos correctamente.</p>
+      </div>
+    </section>
+
+    <!-- 8 -->
+    <section class="topic-section" id="widget-add-cart">
+      <h2><span class="section-num">08</span>Widget Añadir al Carrito</h2>
+      <div class="topic-divider"></div>
+
+      <p>El widget de <strong>Añadir al Carrito</strong> respeta AUTOMÁTICAMENTE el tipo de producto (Módulo 2) — para productos Variables, muestra los selectores de atributo (talle, color) ANTES de habilitar el botón de compra.</p>
+
+      <ul>
+        <li>Personalizable visualmente (color, tamaño, texto del botón) manteniendo la funcionalidad intacta</li>
+        <li>Considerar agregar feedback visual inmediato tras hacer click (animación, notificación) para confirmar que el producto se agregó exitosamente</li>
+      </ul>
+    </section>
+
+    <!-- 9 -->
+    <section class="topic-section" id="galeria-personalizada">
+      <h2><span class="section-num">09</span>Galería Personalizada</h2>
+      <div class="topic-divider"></div>
+
+      <p>El widget de Imágenes del Producto permite configurar el comportamiento de la galería — zoom al pasar el mouse, lightbox al hacer click, miniaturas en carrusel horizontal o vertical.</p>
+
+      <div class="box box-info">
+        <div class="box-title">💡 El Zoom de Imagen Es una Expectativa Estándar en E-commerce Moderno</div>
+        <p style="margin:0">Especialmente para productos donde el detalle visual importa (ropa, joyería, artesanías), permitir que el cliente haga zoom para ver texturas/detalles es una funcionalidad que los consumidores ESPERAN de una tienda profesional — su ausencia puede percibirse como un sitio menos confiable o menos cuidado.</p>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="topic-section" id="breadcrumbs">
+      <h2><span class="section-num">10</span>Migas de Pan</h2>
+      <div class="topic-divider"></div>
+
+      <p>Las <strong>migas de pan</strong> (breadcrumbs) muestran la ruta jerárquica de navegación — "Inicio &gt; Ropa &gt; Hombre &gt; Remeras &gt; Remera Azul" — ayudando al cliente a entender dónde está y navegar fácilmente hacia categorías superiores.</p>
+
+      <div class="box box-note">
+        <div class="box-title">💡 Beneficio Doble — UX y SEO</div>
+        <p style="margin:0">Además de mejorar la navegación del usuario, las migas de pan generan Schema Markup de tipo BreadcrumbList (relacionado con lo visto en el módulo de SEO de la academia de WordPress) que Google puede mostrar directamente en los resultados de búsqueda, mejorando la presentación visual del resultado y potencialmente el CTR.</p>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="topic-section" id="pagina-mi-cuenta">
+      <h2><span class="section-num">11</span>Diseño de Mi Cuenta</h2>
+      <div class="topic-divider"></div>
+
+      <p>La plantilla "Mi Cuenta" del WooCommerce Builder permite rediseñar el panel completo donde el cliente gestiona pedidos, direcciones, y datos personales — por defecto, WooCommerce ofrece un diseño funcional pero genérico que frecuentemente no combina visualmente con el resto de la marca.</p>
+
+      <ul>
+        <li>Personalizar colores/tipografía para que combine con la identidad visual del resto del sitio</li>
+        <li>Mantener CLARIDAD ante todo — es una página funcional/utilitaria, no el lugar para experimentación visual excesiva</li>
+      </ul>
+    </section>
+
+    <!-- 12 -->
+    <section class="topic-section" id="condicionales">
+      <h2><span class="section-num">12</span>Elementos Condicionales</h2>
+      <div class="topic-divider"></div>
+
+      <p>Usando lógica condicional de Elementor (o plugins complementarios), es posible mostrar/ocultar elementos SEGÚN el tipo o estado de producto.</p>
+
+<pre data-lang="text"><code>SI producto.stock &lt; 5 Y producto.stock &gt; 0:
+    MOSTRAR "¡Solo quedan {stock} unidades!"
+
+SI producto.tipo == "descargable":
+    OCULTAR sección de "Información de Envío"
+
+SI producto.en_oferta == verdadero:
+    MOSTRAR badge "OFERTA" en la esquina de la imagen</code></pre>
+
+      <div class="box box-success">
+        <div class="box-title">✅ Indicadores de Urgencia de Stock Son una Técnica de Conversión Comprobada</div>
+        <p style="margin:0">Mostrar "¡Solo quedan 3 unidades!" cuando el stock es genuinamente bajo aprovecha el sesgo psicológico de escasez — un incentivo real (no manipulador, siempre que el dato sea VERAZ) para decidir la compra antes de que se agote. Fundamental: el dato debe ser preciso y actualizado en tiempo real, mostrar urgencia falsa es una práctica engañosa que daña la confianza del cliente a largo plazo.</p>
+      </div>
+    </section>
+
+    <!-- 13 -->
+    <section class="topic-section" id="plantillas-categoria">
+      <h2><span class="section-num">13</span>Plantillas por Categoría</h2>
+      <div class="topic-divider"></div>
+
+      <p>Es posible asignar plantillas de Archivo DISTINTAS según la categoría específica — útil si diferentes líneas de producto necesitan presentaciones visuales diferenciadas.</p>
+
+      <div class="box box-note">
+        <div class="box-title">💡 Ejemplo: Sección de Liquidación con Diseño Visual Diferenciado</div>
+        <p style="margin:0">Una tienda podría usar la plantilla de archivo estándar para el catálogo general, pero una plantilla DISTINTA (con badges de descuento más prominentes, contador de tiempo limitado) específicamente para la categoría "Liquidación" o "Ofertas" — usando Display Conditions (visto en la academia de WordPress) para aplicar la plantilla correcta según la categoría que se está visualizando.</p>
+      </div>
+    </section>
+
+    <!-- 14 -->
+    <section class="topic-section" id="popups-ecommerce">
+      <h2><span class="section-num">14</span>Popups de E-commerce</h2>
+      <div class="topic-divider"></div>
+
+      <p>Usando el sistema de Popups de Elementor Pro (visto en la academia de WordPress), aplicado específicamente a contextos de e-commerce:</p>
+
+      <ul>
+        <li><strong>Confirmación de "Agregado al carrito"</strong> — popup breve confirmando la acción, con opción de "Ver Carrito" o "Seguir Comprando"</li>
+        <li><strong>Popup de salida (exit intent) con descuento</strong> — oferta especial cuando el cliente parece a punto de abandonar la página sin comprar</li>
+        <li><strong>Popup de suscripción a newsletter</strong> a cambio de un cupón de primera compra (conecta con el Módulo 9 de Marketing)</li>
+      </ul>
+
+      <div class="box box-warn">
+        <div class="box-title">⚠️ Popups Excesivos Dañan la Experiencia y Pueden Aumentar el Abandono</div>
+        <p style="margin:0">Múltiples popups agresivos e interruptivos (especialmente en móvil, donde ocupan la pantalla completa) generan frustración y pueden EMPEORAR la conversión en lugar de mejorarla — usar popups con moderación, con triggers bien pensados (exit intent, tiempo en página), no simplemente al cargar cada página.</p>
+      </div>
+    </section>
+
+    <!-- 15 -->
+    <section class="topic-section" id="performance-builder">
+      <h2><span class="section-num">15</span>Performance del Builder</h2>
+      <div class="topic-divider"></div>
+
+      <p>Retomando la optimización de Elementor vista en la academia de WordPress, aplicada específicamente al contexto de catálogos grandes de e-commerce.</p>
+
+      <ul>
+        <li>Un Loop Grid mostrando CIENTOS de productos en una sola página sin paginación puede generar cargas muy pesadas — implementar paginación o scroll infinito con carga progresiva</li>
+        <li>Optimización de imágenes de producto (Módulo 2) es AÚN más crítica que en un sitio informativo estándar, dado el volumen de imágenes en catálogos grandes</li>
+        <li>Considerar caché específica de WooCommerce (algunos plugins de caché general pueden generar problemas con el carrito/precios si no están configurados correctamente para e-commerce)</li>
+      </ul>
+
+      <div class="box box-danger">
+        <div class="box-title">🚫 Caché Mal Configurada Puede Mostrar Precios/Stock Desactualizados</div>
+        <p style="margin:0">A diferencia de un sitio de contenido estático, una tienda tiene datos que cambian CONSTANTEMENTE (stock, precios, carrito específico de cada usuario) — un plugin de caché configurado sin excluir apropiadamente estas páginas dinámicas (carrito, checkout, mi cuenta) puede mostrar información desactualizada o incorrecta a los clientes. La mayoría de plugins de caché populares (WP Rocket, LiteSpeed) tienen configuraciones específicas de compatibilidad con WooCommerce que deben activarse explícitamente.</p>
+      </div>
+    </section>
+
+    <!-- 16 -->
+    <section class="topic-section" id="interviews">
+      <h2><span class="section-num">16</span>Preguntas de Entrevista</h2>
+      <div class="topic-divider"></div>
+
+      <div class="interview-grid">
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Por qué invertir tiempo adicional optimizando la plantilla Single Product tiene un impacto de mayor apalancamiento que optimizar cualquier página individual del sitio?</div>
+          <div class="iq-a">A diferencia de una página individual y única como la página de Inicio o la página de Contacto, donde cualquier mejora o ajuste de diseño específico realizado afecta exclusivamente a esa única página particular del sitio completo, la plantilla Single Product del WooCommerce Builder de Elementor se aplica automáticamente y de forma simultánea a absolutamente TODOS los productos individuales del catálogo completo de la tienda, sin importar cuántos cientos o incluso miles de productos distintos contenga efectivamente ese catálogo específico. Esto significa en la práctica que cualquier mejora específica de diseño, de experiencia de usuario, o de optimización de conversión que se implemente deliberadamente en esa única plantilla central (por ejemplo, reposicionar estratégicamente el botón de compra para mayor visibilidad, agregar indicadores de confianza y seguridad más efectivos, o mejorar la presentación visual de las reseñas de clientes) se replica y multiplica automáticamente de forma simultánea a través de absolutamente TODAS las fichas de producto individuales existentes en el catálogo completo de la tienda, sin requerir ningún trabajo manual adicional repetido producto por producto para lograr ese mismo efecto de mejora en cada uno. Esta característica arquitectónica fundamental convierte a esa plantilla central específica en el punto de mayor apalancamiento potencial disponible para cualquier esfuerzo de optimización de conversión dentro de toda la tienda completa, ya que el tiempo y esfuerzo específico invertido perfeccionando esa única plantilla central se traduce directamente en una mejora simultánea y proporcional de la experiencia de compra completa a través de absolutamente todo el catálogo del negocio, en contraste directo con el impacto mucho más limitado, acotado, y aislado que tendría optimizar cualquier otra página individual y única del sitio que no se replique de esta misma forma sistemática hacia múltiples instancias de contenido distintas.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Por qué un plugin de caché genérico mal configurado puede causar problemas específicos en una tienda WooCommerce que no ocurrirían en un sitio de contenido estático?</div>
+          <div class="iq-a">A diferencia fundamental de un sitio web puramente informativo o de contenido predominantemente estático, donde el contenido específico mostrado a distintos visitantes es generalmente idéntico y no cambia de forma significativa entre una visita y otra (haciendo que el cacheo agresivo de páginas completas resulte generalmente seguro, apropiado, y sin riesgo real de mostrar información incorrecta), una tienda de comercio electrónico construida con WooCommerce maneja constante y dinámicamente múltiples tipos distintos de información que cambia con extrema frecuencia y que además es específica y particular de cada usuario individual visitante en un momento determinado, incluyendo el contenido exacto y específico del carrito de compras particular de ese usuario específico en ese momento (que obviamente difiere completamente entre un visitante y otro distinto), los niveles actuales y en tiempo real de stock disponible de cada producto individual (que puede agotarse o actualizarse en cualquier momento dado según las ventas efectivamente procesadas), y los precios específicos de productos que pueden estar sujetos a ofertas temporales con fechas de inicio y fin programadas, o precios diferenciados dinámicamente según el rol particular asignado a ese usuario específico (como se discutió en el módulo anterior de precios). Si un plugin de caché configurado de forma genérica, sin las adaptaciones y exclusiones específicas necesarias para el contexto particular de e-commerce, almacena y sirve automáticamente una versión previamente cacheada y ya potencialmente desactualizada de páginas fundamentalmente dinámicas como el carrito de compras, la página de checkout, o el panel de "Mi Cuenta" del usuario, existe un riesgo real, tangible, y potencialmente grave de que se le muestre a un cliente específico información completamente incorrecta y desactualizada, como por ejemplo el contenido del carrito de compras de otro usuario visitante completamente distinto, un precio de producto que ya no corresponde efectivamente al precio actual y vigente en ese momento específico, o información de stock disponible que ya no refleja con precisión la disponibilidad real y actual de ese producto particular. Por esta razón específica y crítica, los plugins de caché más establecidos y ampliamente utilizados en el mercado (como WP Rocket o LiteSpeed Cache) incluyen deliberadamente configuraciones de compatibilidad específicas diseñadas particularmente para WooCommerce, que automáticamente excluyen del proceso general de cacheo agresivo esas páginas específicamente dinámicas y sensibles al contexto individual del usuario, garantizando así que esas páginas críticas se generen siempre dinámicamente y en tiempo real para cada visitante específico en cada momento particular, mientras que páginas genuinamente más estáticas del mismo sitio (como la página principal de Inicio, o páginas informativas generales) sí pueden beneficiarse plenamente y sin riesgo alguno del cacheo agresivo estándar para mejorar directamente la performance general percibida del sitio completo.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Qué consideración ética es importante tener en cuenta al implementar indicadores de urgencia de stock ("¡Solo quedan 3 unidades!") en la ficha de producto?</div>
+          <div class="iq-a">Los indicadores de urgencia de stock, que muestran de forma visible y destacada al cliente potencial una cantidad específica y numéricamente concreta de unidades restantes genuinamente disponibles de un producto determinado cuando ese nivel de stock efectivamente se encuentra por debajo de cierto umbral relativamente bajo y limitado, constituyen efectivamente una técnica de optimización de conversión ampliamente reconocida, documentada, y comprobada dentro de la industria del comercio electrónico, que aprovecha deliberadamente un sesgo psicológico cognitivo bien establecido y estudiado conocido específicamente como aversión a la escasez o miedo genuino a perderse una oportunidad limitada (comúnmente denominado FOMO por sus siglas en inglés), incentivando efectivamente al cliente potencial a tomar la decisión de compra con mayor rapidez y determinación en lugar de postergar indefinidamente esa decisión para un momento futuro indeterminado. La consideración ética fundamental, crítica, y absolutamente no negociable al implementar deliberadamente este tipo específico de indicador de urgencia es que la información numérica específica mostrada debe corresponder siempre, sin ninguna excepción posible, a datos genuinamente VERACES, precisos, y actualizados en tiempo real que reflejen fielmente el nivel real y actual de inventario efectivamente disponible del producto específico en cuestión en ese momento exacto, y de ninguna manera debe tratarse jamás de una cifra artificialmente inventada, fabricada deliberadamente, o mostrada de forma engañosa únicamente con el propósito manipulador de crear una falsa sensación de urgencia y escasez donde en realidad no existe genuinamente tal escasez real de inventario disponible. Mostrar deliberadamente indicadores de urgencia falsos o fabricados artificialmente (por ejemplo, mostrando permanentemente y sin ninguna variación real "¡Solo quedan 2 unidades!" en un producto que en realidad cuenta consistentemente con abundante stock genuinamente disponible sin ninguna escasez real) constituye una práctica comercial genuinamente engañosa y potencialmente incluso ilegal según diversas regulaciones específicas de protección al consumidor vigentes en numerosas jurisdicciones distintas, que además, más allá de sus implicaciones legales específicas, daña de forma real, significativa, y duradera la confianza genuina del cliente hacia la marca y el negocio específico a mediano y largo plazo si eventualmente ese cliente particular descubre por cualquier medio que esa urgencia mostrada era efectivamente falsa y no correspondía a ninguna escasez real de inventario, resultando potencialmente en consecuencias reputacionales negativas considerablemente más costosas y duraderas para el negocio que cualquier beneficio de conversión de corto plazo obtenido mediante esa práctica engañosa específica.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Por qué el checkout tiene mayores limitaciones de personalización estructural en Elementor comparado con la página de Tienda o la ficha de producto?</div>
+          <div class="iq-a">A diferencia de páginas primariamente orientadas hacia la presentación visual y de contenido informativo del catálogo, como la página general de Tienda o la ficha individual específica de un producto particular (donde efectivamente existe una libertad de diseño visual considerablemente amplia y casi total para reorganizar, restructurar, y personalizar prácticamente cualquier aspecto visual y de disposición de esos elementos según las preferencias específicas de diseño del proyecto), la página específica de checkout cumple una función crítica, sensible, y fundamentalmente distinta dentro de la arquitectura funcional completa de la tienda: procesar de forma correcta, segura, y confiable transacciones financieras reales que involucran directamente el intercambio efectivo de dinero real entre el cliente y el negocio, además de gestionar y procesar apropiadamente información considerablemente sensible del cliente como sus datos personales de contacto y potencialmente información relacionada con métodos de pago específicos utilizados. Debido precisamente a esta naturaleza crítica, sensible, y funcionalmente compleja de la página de checkout, WooCommerce mantiene deliberadamente ciertos elementos estructurales fundamentales y ciertas validaciones internas de lógica de negocio considerablemente más estrictas y menos flexibles en esta página específica particular, en comparación con la libertad de diseño mucho más amplia disponible en otras páginas del sitio menos críticas funcionalmente, precisamente para garantizar que la funcionalidad esencial y crítica del checkout (validación apropiada de todos los campos necesarios, correcto y confiable procesamiento efectivo del pago a través de la pasarela correspondiente según lo visto en el módulo anterior específico de pasarelas de pago, y generación apropiada y completa del pedido final correspondiente en el sistema) continúe funcionando correcta, confiable, y consistentemente sin importar qué personalizaciones visuales específicas adicionales se hayan aplicado deliberadamente sobre ella. Esto no significa en absoluto que el checkout no pueda personalizarse visualmente en ningún aspecto específico —ajustar colores, tipografías, espaciados generales, y otros elementos puramente estéticos y visuales para que combine apropiadamente y de forma coherente con la identidad visual general de marca del resto del sitio sigue siendo perfectamente posible y recomendable—, pero sí implica que reestructurar de forma drástica, radical, o fundamental la lógica interna subyacente específica de ese formulario crítico particular requiere considerablemente mayor cuidado técnico, conocimiento especializado más profundo, y comprensión más detallada de cómo funciona internamente WooCommerce, dado que cualquier error de implementación cometido específicamente en esta página crítica particular tiene un impacto directo, inmediato, y potencialmente muy costoso en la capacidad fundamental misma de la tienda completa de poder procesar pagos correctamente y generar ingresos efectivos para el negocio.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+</main>
+
+<script>
+const TODOS = document.querySelectorAll('.toc-item[data-id]').length;
+let done_count = 0;
+
+function loadProgress() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('diseno_progress') || '{}');
+    document.querySelectorAll('.toc-item[data-id]').forEach(item => {
+      if (saved[item.dataset.id]) { item.classList.add('done'); done_count++; }
+    });
+    updateProgress();
+  } catch(e) {}
+}
+function saveProgress() {
+  const state = {};
+  document.querySelectorAll('.toc-item[data-id]').forEach(item => {
+    if (item.classList.contains('done')) state[item.dataset.id] = true;
+  });
+  try { localStorage.setItem('diseno_progress', JSON.stringify(state)); } catch(e) {}
+}
+function updateProgress() {
+  const pct = TODOS > 0 ? Math.round((done_count / TODOS) * 100) : 0;
+  document.getElementById('toc-pct').textContent = pct + '%';
+  document.getElementById('toc-fill').style.width = pct + '%';
+}
+document.querySelectorAll('.toc-item[data-id]').forEach(item => {
+  item.addEventListener('click', () => {
+    if (!item.classList.contains('done')) { item.classList.add('done'); done_count++; saveProgress(); updateProgress(); }
+    closeToc();
+    document.querySelectorAll('.toc-item').forEach(i => i.classList.remove('active'));
+    item.classList.add('active');
+  });
+});
+function markAllDone() {
+  document.querySelectorAll('.toc-item[data-id]').forEach(i => i.classList.add('done'));
+  done_count = TODOS; saveProgress(); updateProgress();
+}
+function resetProgress() {
+  document.querySelectorAll('.toc-item[data-id]').forEach(i => i.classList.remove('done'));
+  done_count = 0; try { localStorage.removeItem('diseno_progress'); } catch(e) {} updateProgress();
+}
+function toggleTheme() {
+  const h = document.documentElement;
+  h.setAttribute('data-theme', h.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  try { localStorage.setItem('woo_academy_theme', h.getAttribute('data-theme')); } catch(e) {}
+}
+function openToc() { document.getElementById('toc').classList.add('open'); document.getElementById('toc-overlay').classList.add('show'); }
+function closeToc() { document.getElementById('toc').classList.remove('open'); document.getElementById('toc-overlay').classList.remove('show'); }
+function toggleIQ(card) {
+  card.classList.toggle('open');
+  card.querySelector('.iq-toggle').textContent = card.classList.contains('open') ? '▼ Ocultar' : '▶ Ver respuesta';
+}
+const sections = document.querySelectorAll('.topic-section[id]');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      document.querySelectorAll('.toc-item').forEach(item => {
+        item.classList.toggle('active', item.getAttribute('href') === '#' + id);
+      });
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+sections.forEach(s => observer.observe(s));
+try { const t = localStorage.getItem('woo_academy_theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch(e) {}
+loadProgress();
+</script>
+</body>
+</html>

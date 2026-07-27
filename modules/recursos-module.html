@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recursos — WooCommerce TechAcademy Pro</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+
+:root[data-theme="dark"] {
+  --bg:#0a0d10;--bg2:#0d1216;--bg3:#111820;--bg4:#161f28;
+  --border:#1a2530;--border2:#28394a;
+  --t1:#e8f0f4;--t2:#7a94a8;--t3:#3a5568;
+  --acc:#9b6dd6;--acc2:#ffd43b;
+  --green:#47a248;--orange:#ff8a3d;--red:#e35d5d;
+  --yellow:#ffd43b;--purple:#b39ddb;--cyan:#4dd0e1;--blue:#4b8bbe;
+}
+:root[data-theme="light"] {
+  --bg:#f0f5f8;--bg2:#ffffff;--bg3:#ffffff;--bg4:#e6eef4;
+  --border:#c8d8e4;--border2:#a8c0d4;
+  --t1:#0a1520;--t2:#2a4a5a;--t3:#5a7a8a;
+  --acc:#6b3fa0;--acc2:#a8791f;
+  --green:#2e7d32;--orange:#c05a1d;--red:#c62828;
+  --yellow:#a8791f;--purple:#6a4a9e;--cyan:#0e7c8a;--blue:#2f6690;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t1);line-height:1.7;display:flex}
+
+#toc{width:260px;min-height:100vh;background:var(--bg2);border-right:1px solid var(--border);position:fixed;top:0;left:0;bottom:0;overflow-y:auto;z-index:100;transition:transform .3s;display:flex;flex-direction:column}
+.toc-header{padding:18px 16px 12px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--bg2);z-index:2}
+.toc-back{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--t2);text-decoration:none;margin-bottom:10px;transition:color .15s}
+.toc-back:hover{color:var(--acc)}
+.toc-module-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:var(--t1)}
+.toc-list{padding:8px;flex:1}
+.toc-item{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:7px;font-size:12.5px;color:var(--t2);cursor:pointer;text-decoration:none;transition:all .15s;margin-bottom:1px;position:relative}
+.toc-item:hover{background:var(--bg4);color:var(--t1)}
+.toc-item.active{background:rgba(155,109,214,.12);color:var(--acc)}
+.toc-item.active::before{content:'';position:absolute;left:0;top:20%;height:60%;width:3px;background:var(--acc);border-radius:0 3px 3px 0}
+.toc-footer{padding:12px 16px;border-top:1px solid var(--border);display:flex;gap:8px}
+.toc-btn{flex:1;padding:6px;border-radius:6px;border:1px solid var(--border);background:var(--bg4);color:var(--t2);font-size:11px;cursor:pointer;font-family:inherit;transition:all .15s;text-align:center}
+.toc-btn:hover{border-color:var(--acc);color:var(--acc)}
+
+#main{margin-left:260px;flex:1;min-height:100vh}
+#topbar{position:sticky;top:0;z-index:50;background:var(--bg2);border-bottom:1px solid var(--border);padding:0 32px;height:52px;display:flex;align-items:center;justify-content:space-between}
+.topbar-left{display:flex;align-items:center;gap:10px}
+.breadcrumb{font-size:12px;color:var(--t2);font-family:'JetBrains Mono',monospace}
+.breadcrumb a{color:var(--acc);text-decoration:none}
+.topbar-right{display:flex;gap:8px}
+.tb-btn{background:var(--bg4);border:1px solid var(--border);border-radius:7px;padding:5px 12px;font-size:12px;color:var(--t2);cursor:pointer;font-family:inherit;transition:all .15s;display:flex;align-items:center;gap:5px;text-decoration:none}
+.tb-btn:hover{border-color:var(--acc);color:var(--t1)}
+.hamburger{display:none;background:none;border:none;cursor:pointer;color:var(--t2);font-size:20px}
+
+#content{max-width:900px;margin:0 auto;padding:40px 32px 80px}
+.module-hero{margin-bottom:48px;padding-bottom:32px;border-bottom:1px solid var(--border)}
+.module-hero-label{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--acc);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+.module-hero h1{font-family:'Syne',sans-serif;font-size:40px;font-weight:800;line-height:1.1;margin-bottom:16px;background:linear-gradient(135deg,var(--t1) 0%,var(--t2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.module-hero p{font-size:16px;color:var(--t2);max-width:680px;line-height:1.7}
+
+.topic-section{margin-bottom:56px;scroll-margin-top:70px}
+.topic-section h2{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;color:var(--t1);margin-bottom:8px}
+.topic-divider{height:1px;background:var(--border);margin-bottom:24px}
+p{color:var(--t2);margin-bottom:14px;font-size:14.5px;line-height:1.8}
+strong{color:var(--t1);font-weight:600}
+ul{color:var(--t2);padding-left:22px;margin-bottom:14px}
+li{margin-bottom:8px;font-size:14.5px;line-height:1.7}
+li::marker{color:var(--acc)}
+
+.resource-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.resource-card{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:16px 18px}
+.resource-title{font-family:'Syne',sans-serif;font-weight:700;font-size:14.5px;color:var(--t1);margin-bottom:4px}
+.resource-meta{font-size:11.5px;color:var(--acc2);font-family:'JetBrains Mono',monospace;margin-bottom:8px}
+.resource-desc{font-size:13px;color:var(--t2);line-height:1.6}
+
+table{width:100%;border-collapse:collapse;margin:16px 0 20px;font-size:13.5px}
+th{background:var(--bg4);border:1px solid var(--border);padding:10px 14px;text-align:left;font-weight:600;color:var(--t1);font-family:'Syne',sans-serif;font-size:13px}
+td{border:1px solid var(--border);padding:9px 14px;color:var(--t2);vertical-align:top}
+tr:hover td{background:var(--bg4)}
+
+.roadmap-step{display:flex;gap:16px;margin-bottom:20px;align-items:flex-start}
+.roadmap-num{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#0a0d10;font-weight:800;font-family:'Syne',sans-serif;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px}
+.roadmap-content h4{font-family:'Syne',sans-serif;font-size:15px;color:var(--t1);margin-bottom:4px}
+.roadmap-content p{margin-bottom:0;font-size:13.5px}
+
+.box{border-radius:10px;padding:16px 20px;margin:16px 0 20px;border-left:3px solid;font-size:14px}
+.box-note{background:rgba(77,208,225,.07);border-color:var(--cyan)}
+.box-title{font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px;font-family:'JetBrains Mono',monospace;color:var(--cyan)}
+
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+@media(max-width:960px){
+  #toc{transform:translateX(-100%)}
+  #toc.open{transform:translateX(0)}
+  #main{margin-left:0}
+  .hamburger{display:block}
+  #content{padding:24px 20px 60px}
+  .module-hero h1{font-size:28px}
+  .resource-grid{grid-template-columns:1fr}
+}
+#toc-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99}
+@media(max-width:960px){#toc-overlay.show{display:block}}
+:target{scroll-margin-top:70px}
+</style>
+</head>
+<body>
+
+<aside id="toc">
+  <div class="toc-header">
+    <a href="../index.html" class="toc-back">← Volver al Dashboard</a>
+    <div class="toc-module-title">📚 Recursos</div>
+  </div>
+  <nav class="toc-list">
+    <a class="toc-item" href="#plugins-referencia">🔌 Plugins de Referencia</a>
+    <a class="toc-item" href="#comunidades">👥 Comunidades</a>
+    <a class="toc-item" href="#certificaciones">🎓 Certificaciones</a>
+    <a class="toc-item" href="#tarifas">💰 Tarifas de Mercado</a>
+    <a class="toc-item" href="#roadmap">🗺️ Roadmap de Carrera</a>
+    <a class="toc-item" href="#herramientas">🛠️ Herramientas del Día a Día</a>
+  </nav>
+  <div class="toc-footer">
+    <button class="toc-btn" onclick="toggleTheme()">🌙 Tema</button>
+  </div>
+</aside>
+
+<div id="toc-overlay" onclick="closeToc()"></div>
+
+<main id="main">
+  <header id="topbar">
+    <div class="topbar-left">
+      <button class="hamburger" onclick="openToc()">☰</button>
+      <div class="breadcrumb"><a href="../index.html">WooCommerce TechAcademy</a> › Recursos</div>
+    </div>
+    <div class="topbar-right">
+      <button class="tb-btn" onclick="toggleTheme()">🌙</button>
+      <a href="../index.html" class="tb-btn">← Dashboard</a>
+    </div>
+  </header>
+
+  <div id="content">
+
+    <div class="module-hero">
+      <div class="module-hero-label">Módulo 13 — Referencia y Carrera</div>
+      <h1>Recursos</h1>
+      <p>Plugins de referencia para cada necesidad de e-commerce, comunidades activas, certificaciones con valor real, tarifas orientativas de mercado freelance/agencia, y un roadmap para navegar la carrera de especialista en WooCommerce.</p>
+    </div>
+
+    <!-- PLUGINS -->
+    <section class="topic-section" id="plugins-referencia">
+      <h2>🔌 Plugins de Referencia</h2>
+      <div class="topic-divider"></div>
+
+      <div class="resource-grid">
+        <div class="resource-card">
+          <div class="resource-title">WooCommerce Subscriptions</div>
+          <div class="resource-meta">Pagos Recurrentes — Oficial</div>
+          <div class="resource-desc">Extensión oficial para modelos de negocio por suscripción, cajas mensuales, y membresías con cobro automático.</div>
+        </div>
+        <div class="resource-card">
+          <div class="resource-title">AffiliateWP</div>
+          <div class="resource-meta">Marketing — Afiliados</div>
+          <div class="resource-desc">Gestión completa de programas de afiliados, enlaces de seguimiento, comisiones, y pagos automatizados.</div>
+        </div>
+        <div class="resource-card">
+          <div class="resource-title">Dynamic Pricing & Discounts</div>
+          <div class="resource-meta">Precios — Oficial</div>
+          <div class="resource-desc">Descuentos por volumen, precios por rol de usuario, y reglas de precios complejas más allá de lo nativo.</div>
+        </div>
+        <div class="resource-card">
+          <div class="resource-title">Google Listings & Ads</div>
+          <div class="resource-meta">Marketing — Google Shopping</div>
+          <div class="resource-desc">Sincronización automática del feed de productos con Google Merchant Center, oficial de WooCommerce/Google.</div>
+        </div>
+        <div class="resource-card">
+          <div class="resource-title">Retainful / CartFlows</div>
+          <div class="resource-meta">Marketing — Recuperación de Carrito</div>
+          <div class="resource-desc">Secuencias automáticas de emails de recuperación de carrito abandonado, una de las optimizaciones de mayor ROI en e-commerce.</div>
+        </div>
+        <div class="resource-card">
+          <div class="resource-title">WPML</div>
+          <div class="resource-meta">Multiidioma — Internacional</div>
+          <div class="resource-desc">El estándar para tiendas multiidioma, esencial para proyectos de expansión internacional (Módulo 12).</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMUNIDADES -->
+    <section class="topic-section" id="comunidades">
+      <h2>👥 Comunidades</h2>
+      <div class="topic-divider"></div>
+
+      <ul>
+        <li><strong>WooCommerce.com Support Docs</strong> — documentación oficial extensa, primer lugar para dudas de configuración específica</li>
+        <li><strong>WooCommerce Community Slack</strong> — canal oficial con desarrolladores activos, útil para dudas técnicas más profundas</li>
+        <li><strong>r/WooCommerce (Reddit)</strong> — discusiones de la comunidad sobre problemas comunes y mejores prácticas</li>
+        <li><strong>Advanced WooCommerce (Facebook)</strong> — grupo orientado a desarrolladores/agencias con experiencia, discusiones técnicas avanzadas</li>
+        <li><strong>WordCamps con track de e-commerce</strong> — muchas conferencias regionales de WordPress incluyen contenido específico de WooCommerce</li>
+      </ul>
+    </section>
+
+    <!-- CERTIFICACIONES -->
+    <section class="topic-section" id="certificaciones">
+      <h2>🎓 Certificaciones</h2>
+      <div class="topic-divider"></div>
+
+      <table>
+        <tr><th>Certificación</th><th>Valor en el mercado</th></tr>
+        <tr><td>Stripe Certified Developer</td><td>Reconocimiento de dominio de la pasarela de pago más usada del mercado — útil para proyectos de mayor complejidad de pagos</td></tr>
+        <tr><td>Google Merchant Center (Skillshop)</td><td>Gratuita, refuerza credibilidad en la parte de Google Shopping (Módulo 9)</td></tr>
+        <tr><td>Portafolio de tiendas reales</td><td>Igual que en WordPress general, PESA más que cualquier certificación formal — tiendas completas y funcionales demuestran capacidad real</td></tr>
+      </table>
+
+      <div class="box box-note">
+        <div class="box-title">💡 Para E-commerce, un Portafolio con Métricas Reales Es Aún Más Persuasivo</div>
+        <p style="margin:0">Más allá de mostrar capturas visuales de tiendas construidas, poder hablar de RESULTADOS concretos ("esta tienda aumentó su conversión 15% tras optimizar el checkout") demuestra un nivel de competencia considerablemente más persuasivo para clientes potenciales que buscan específicamente resultados de negocio, no solo un sitio bonito.</p>
+      </div>
+    </section>
+
+    <!-- TARIFAS -->
+    <section class="topic-section" id="tarifas">
+      <h2>💰 Tarifas de Mercado</h2>
+      <div class="topic-divider"></div>
+
+      <p>Rangos ORIENTATIVOS (varían significativamente por país, experiencia, y complejidad específica) — los proyectos de e-commerce generalmente justifican tarifas más altas que sitios informativos equivalentes, dado el mayor riesgo/complejidad técnica involucrada.</p>
+
+      <table>
+        <tr><th>Tipo de Proyecto</th><th>Rango orientativo</th></tr>
+        <tr><td>Tienda simple (catálogo acotado)</td><td>$800 - $2,500</td></tr>
+        <tr><td>Tienda estándar (moda, artesanal)</td><td>$1,500 - $5,000</td></tr>
+        <tr><td>Tienda compleja (B2B, multiidioma, suscripciones)</td><td>$3,000 - $10,000+</td></tr>
+        <tr><td>Plan de mantenimiento e-commerce mensual</td><td>$100 - $800/mes según nivel de servicio (Módulo 11)</td></tr>
+        <tr><td>Retainer de marketing/optimización continua</td><td>$300 - $1,500/mes adicional si se incluye gestión activa de campañas</td></tr>
+      </table>
+    </section>
+
+    <!-- ROADMAP -->
+    <section class="topic-section" id="roadmap">
+      <h2>🗺️ Roadmap de Carrera</h2>
+      <div class="topic-divider"></div>
+
+      <div class="roadmap-step">
+        <div class="roadmap-num">1</div>
+        <div class="roadmap-content">
+          <h4>Fundamentos de WordPress (academia previa)</h4>
+          <p>WooCommerce se construye SOBRE WordPress — dominar los fundamentos de esa academia es prerequisito antes de especializarse en e-commerce específicamente.</p>
+        </div>
+      </div>
+      <div class="roadmap-step">
+        <div class="roadmap-num">2</div>
+        <div class="roadmap-content">
+          <h4>WooCommerce Core, Catálogo, y Pagos (Módulos 1-4)</h4>
+          <p>La base técnica INDISPENSABLE de cualquier tienda — sin dominar esto, ningún proyecto de e-commerce es viable de ejecutar profesionalmente.</p>
+        </div>
+      </div>
+      <div class="roadmap-step">
+        <div class="roadmap-num">3</div>
+        <div class="roadmap-content">
+          <h4>Construir 2-3 tiendas de portafolio propio</h4>
+          <p>Antes de buscar clientes de e-commerce reales, construir tiendas completas (aunque sean de práctica) que demuestren dominio del checkout, catálogo, y diseño — el portafolio de e-commerce es aún más persuasivo con demostraciones funcionales, no solo capturas visuales.</p>
+        </div>
+      </div>
+      <div class="roadmap-step">
+        <div class="roadmap-num">4</div>
+        <div class="roadmap-content">
+          <h4>Marketing, SEO, y Seguridad específicos de e-commerce (Módulos 9-11)</h4>
+          <p>Estas competencias transforman "sé construir una tienda" en "sé hacer crecer un negocio de e-commerce" — el diferenciador entre un desarrollador técnico y un socio de negocio genuino para el cliente.</p>
+        </div>
+      </div>
+      <div class="roadmap-step">
+        <div class="roadmap-num">5</div>
+        <div class="roadmap-content">
+          <h4>Especialización en un vertical o modelo de negocio</h4>
+          <p>A partir de acá, considerar especializarse en un tipo específico de e-commerce (suscripciones, B2B, digital) donde la profundidad de conocimiento particular genera mayor valor diferenciado que ser generalista de todos los tipos de tienda.</p>
+        </div>
+      </div>
+      <div class="roadmap-step">
+        <div class="roadmap-num">6</div>
+        <div class="roadmap-content">
+          <h4>Explorar plataformas alternativas (Shopify)</h4>
+          <p>Dominar también Shopify (academia futura de esta serie) da flexibilidad real para recomendar la plataforma CORRECTA según las necesidades específicas de cada cliente, en lugar de forzar siempre la misma solución.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HERRAMIENTAS -->
+    <section class="topic-section" id="herramientas">
+      <h2>🛠️ Herramientas del Día a Día</h2>
+      <div class="topic-divider"></div>
+
+      <table>
+        <tr><th>Categoría</th><th>Herramientas</th></tr>
+        <tr><td>Entorno local con WooCommerce</td><td>Local (by WP Engine) — igual que WordPress general, con plugin WooCommerce preinstalable</td></tr>
+        <tr><td>Testing de pasarelas de pago</td><td>Modo sandbox de Stripe/PayPal/Mercado Pago (Módulo 4) — imprescindible antes de cualquier lanzamiento</td></tr>
+        <tr><td>Analytics de e-commerce</td><td>Google Analytics 4 con Enhanced Ecommerce configurado, complementario al panel nativo de WooCommerce (Módulo 1)</td></tr>
+        <tr><td>Gestión de proyectos con clientes</td><td>Trello/Notion/ClickUp para trackear tareas de configuración de catálogo, pagos, y lanzamiento</td></tr>
+        <tr><td>Monitoreo de disponibilidad</td><td>UptimeRobot — crítico específicamente para tiendas activas, donde downtime significa ventas perdidas en tiempo real</td></tr>
+      </table>
+    </section>
+
+  </div>
+</main>
+
+<script>
+function toggleTheme() {
+  const h = document.documentElement;
+  h.setAttribute('data-theme', h.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  try { localStorage.setItem('woo_academy_theme', h.getAttribute('data-theme')); } catch(e) {}
+}
+function openToc() { document.getElementById('toc').classList.add('open'); document.getElementById('toc-overlay').classList.add('show'); }
+function closeToc() { document.getElementById('toc').classList.remove('open'); document.getElementById('toc-overlay').classList.remove('show'); }
+document.querySelectorAll('.toc-item').forEach(item => {
+  item.addEventListener('click', () => {
+    closeToc();
+    document.querySelectorAll('.toc-item').forEach(i => i.classList.remove('active'));
+    item.classList.add('active');
+  });
+});
+const sections = document.querySelectorAll('.topic-section[id]');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      document.querySelectorAll('.toc-item').forEach(item => {
+        item.classList.toggle('active', item.getAttribute('href') === '#' + id);
+      });
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+sections.forEach(s => observer.observe(s));
+try { const t = localStorage.getItem('woo_academy_theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch(e) {}
+</script>
+</body>
+</html>

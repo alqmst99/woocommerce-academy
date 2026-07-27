@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pasarelas de Pago — WooCommerce TechAcademy Pro</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+
+:root[data-theme="dark"] {
+  --bg:#0a0d10;--bg2:#0d1216;--bg3:#111820;--bg4:#161f28;
+  --border:#1a2530;--border2:#28394a;
+  --t1:#e8f0f4;--t2:#7a94a8;--t3:#3a5568;
+  --acc:#5b8def;--acc2:#43c98a;
+  --green:#47a248;--orange:#ff8a3d;--red:#e35d5d;
+  --yellow:#ffd43b;--purple:#b39ddb;--cyan:#4dd0e1;--blue:#4b8bbe;
+  --code-bg:#080b0d;--code-border:#1a2530;
+}
+:root[data-theme="light"] {
+  --bg:#f0f5f8;--bg2:#ffffff;--bg3:#ffffff;--bg4:#e6eef4;
+  --border:#c8d8e4;--border2:#a8c0d4;
+  --t1:#0a1520;--t2:#2a4a5a;--t3:#5a7a8a;
+  --acc:#2a56b8;--acc2:#1e8a5f;
+  --green:#2e7d32;--orange:#c05a1d;--red:#c62828;
+  --yellow:#a8791f;--purple:#6a4a9e;--cyan:#0e7c8a;--blue:#2f6690;
+  --code-bg:#0a1520;--code-border:#1a2530;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t1);line-height:1.7;display:flex}
+
+#toc{width:260px;min-height:100vh;background:var(--bg2);border-right:1px solid var(--border);position:fixed;top:0;left:0;bottom:0;overflow-y:auto;z-index:100;transition:transform .3s;display:flex;flex-direction:column}
+.toc-header{padding:18px 16px 12px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--bg2);z-index:2}
+.toc-back{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--t2);text-decoration:none;margin-bottom:10px;transition:color .15s}
+.toc-back:hover{color:var(--acc)}
+.toc-module-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:var(--t1)}
+.toc-progress-wrap{margin-top:10px}
+.toc-progress-label{display:flex;justify-content:space-between;font-size:10px;color:var(--t3);margin-bottom:4px;font-family:'JetBrains Mono',monospace}
+.toc-progress-bar{height:3px;background:var(--border);border-radius:2px;overflow:hidden}
+.toc-progress-fill{height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:2px;transition:width .4s ease}
+.toc-list{padding:8px;flex:1}
+.toc-section{font-size:10px;font-weight:600;color:var(--t3);letter-spacing:1.2px;text-transform:uppercase;padding:10px 8px 4px}
+.toc-item{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:7px;font-size:12.5px;color:var(--t2);cursor:pointer;text-decoration:none;transition:all .15s;margin-bottom:1px;position:relative}
+.toc-item:hover{background:var(--bg4);color:var(--t1)}
+.toc-item.active{background:rgba(91,141,239,.12);color:var(--acc)}
+.toc-item.active::before{content:'';position:absolute;left:0;top:20%;height:60%;width:3px;background:var(--acc);border-radius:0 3px 3px 0}
+.toc-check{width:14px;height:14px;flex-shrink:0;border:1.5px solid var(--border2);border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:8px;color:transparent;transition:all .2s}
+.toc-item.done .toc-check{background:var(--green);border-color:var(--green);color:#fff}
+.toc-footer{padding:12px 16px;border-top:1px solid var(--border);display:flex;gap:8px}
+.toc-btn{flex:1;padding:6px;border-radius:6px;border:1px solid var(--border);background:var(--bg4);color:var(--t2);font-size:11px;cursor:pointer;font-family:inherit;transition:all .15s;text-align:center}
+.toc-btn:hover{border-color:var(--acc);color:var(--acc)}
+
+#main{margin-left:260px;flex:1;min-height:100vh}
+#topbar{position:sticky;top:0;z-index:50;background:var(--bg2);border-bottom:1px solid var(--border);padding:0 32px;height:52px;display:flex;align-items:center;justify-content:space-between}
+.topbar-left{display:flex;align-items:center;gap:10px}
+.breadcrumb{font-size:12px;color:var(--t2);font-family:'JetBrains Mono',monospace}
+.breadcrumb a{color:var(--acc);text-decoration:none}
+.topbar-right{display:flex;gap:8px}
+.tb-btn{background:var(--bg4);border:1px solid var(--border);border-radius:7px;padding:5px 12px;font-size:12px;color:var(--t2);cursor:pointer;font-family:inherit;transition:all .15s;display:flex;align-items:center;gap:5px;text-decoration:none}
+.tb-btn:hover{border-color:var(--acc);color:var(--t1)}
+.hamburger{display:none;background:none;border:none;cursor:pointer;color:var(--t2);font-size:20px}
+
+#content{max-width:900px;margin:0 auto;padding:40px 32px 80px}
+.module-hero{margin-bottom:48px;padding-bottom:32px;border-bottom:1px solid var(--border)}
+.module-hero-label{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--acc);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+.module-hero h1{font-family:'Syne',sans-serif;font-size:40px;font-weight:800;line-height:1.1;margin-bottom:16px;background:linear-gradient(135deg,var(--t1) 0%,var(--t2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.module-hero p{font-size:16px;color:var(--t2);max-width:680px;line-height:1.7}
+.module-meta-row{display:flex;gap:16px;flex-wrap:wrap;margin-top:20px}
+.meta-chip{background:var(--bg4);border:1px solid var(--border);border-radius:20px;padding:4px 14px;font-size:12px;color:var(--t2)}
+
+.topic-section{margin-bottom:64px;scroll-margin-top:70px}
+.topic-section h2{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:var(--t1);margin-bottom:8px;display:flex;align-items:center;gap:12px}
+.section-num{font-size:12px;color:var(--acc);font-family:'JetBrains Mono',monospace;background:rgba(91,141,239,.08);border:1px solid rgba(91,141,239,.2);border-radius:4px;padding:2px 8px}
+.topic-divider{height:1px;background:var(--border);margin-bottom:24px}
+h3{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:var(--t1);margin:28px 0 12px}
+p{color:var(--t2);margin-bottom:14px;font-size:14.5px;line-height:1.8}
+strong{color:var(--t1);font-weight:600}
+ul,ol{color:var(--t2);padding-left:22px;margin-bottom:14px}
+li{margin-bottom:6px;font-size:14.5px;line-height:1.7}
+li::marker{color:var(--acc)}
+
+pre{background:var(--code-bg);border:1px solid var(--code-border);border-radius:10px;padding:20px 22px;overflow-x:auto;margin:16px 0 20px;position:relative;font-size:13px;line-height:1.7}
+pre::before{content:attr(data-lang);position:absolute;top:10px;right:14px;font-size:10px;color:var(--t3);font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:1px}
+code{font-family:'JetBrains Mono',monospace;font-size:13px}
+p code,li code{background:var(--bg4);border:1px solid var(--border);border-radius:4px;padding:1px 6px;font-size:12.5px;color:var(--cyan)}
+
+.st{color:#c3e88d}.cm{color:#546e7a;font-style:italic}.nm{color:#f78c6c}.pr{color:#ff5370}.op{color:#89ddff}
+
+.box{border-radius:10px;padding:16px 20px;margin:16px 0 20px;border-left:3px solid;font-size:14px}
+.box-info{background:rgba(100,181,246,.07);border-color:var(--blue)}
+.box-warn{background:rgba(255,138,61,.07);border-color:var(--orange)}
+.box-danger{background:rgba(227,93,93,.07);border-color:var(--red)}
+.box-success{background:rgba(71,162,72,.07);border-color:var(--green)}
+.box-note{background:rgba(77,208,225,.07);border-color:var(--cyan)}
+.box-title{font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px;font-family:'JetBrains Mono',monospace}
+.box-info .box-title{color:var(--blue)}
+.box-warn .box-title{color:var(--orange)}
+.box-danger .box-title{color:var(--red)}
+.box-success .box-title{color:var(--green)}
+.box-note .box-title{color:var(--cyan)}
+
+table{width:100%;border-collapse:collapse;margin:16px 0 20px;font-size:13.5px}
+th{background:var(--bg4);border:1px solid var(--border);padding:10px 14px;text-align:left;font-weight:600;color:var(--t1);font-family:'Syne',sans-serif;font-size:13px}
+td{border:1px solid var(--border);padding:9px 14px;color:var(--t2);vertical-align:top}
+tr:hover td{background:var(--bg4)}
+td code{font-size:12px}
+
+.interview-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.iq-card{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:14px;cursor:pointer;transition:border-color .2s}
+.iq-card:hover{border-color:var(--border2)}
+.iq-q{font-size:13px;color:var(--t1);font-weight:500;margin-bottom:0}
+.iq-a{font-size:12.5px;color:var(--t2);margin-top:8px;display:none;line-height:1.6}
+.iq-card.open .iq-a{display:block}
+.iq-card.open{border-color:var(--acc)}
+.iq-toggle{font-size:10px;color:var(--acc);margin-top:6px;display:block}
+
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+@media(max-width:960px){
+  #toc{transform:translateX(-100%)}
+  #toc.open{transform:translateX(0)}
+  #main{margin-left:0}
+  .hamburger{display:block}
+  #content{padding:24px 20px 60px}
+  .interview-grid{grid-template-columns:1fr}
+  .module-hero h1{font-size:28px}
+}
+#toc-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99}
+@media(max-width:960px){#toc-overlay.show{display:block}}
+:target{scroll-margin-top:70px}
+</style>
+</head>
+<body>
+
+<aside id="toc">
+  <div class="toc-header">
+    <a href="../index.html" class="toc-back">← Volver al Dashboard</a>
+    <div class="toc-module-title">💳 Pasarelas de Pago</div>
+    <div class="toc-progress-wrap">
+      <div class="toc-progress-label"><span>Progreso</span><span id="toc-pct">0%</span></div>
+      <div class="toc-progress-bar"><div class="toc-progress-fill" id="toc-fill"></div></div>
+    </div>
+  </div>
+  <nav class="toc-list">
+    <div class="toc-section">Panorama</div>
+    <a class="toc-item" href="#panorama-pasarelas" data-id="t1"><div class="toc-check">✓</div>Panorama de Pasarelas</a>
+
+    <div class="toc-section">Pasarelas Principales</div>
+    <a class="toc-item" href="#stripe-config" data-id="t2"><div class="toc-check">✓</div>Stripe — Configuración</a>
+    <a class="toc-item" href="#stripe-sandbox" data-id="t3"><div class="toc-check">✓</div>Stripe — Modo de Pruebas</a>
+    <a class="toc-item" href="#paypal" data-id="t4"><div class="toc-check">✓</div>PayPal</a>
+    <a class="toc-item" href="#mercado-pago" data-id="t5"><div class="toc-check">✓</div>Mercado Pago</a>
+    <a class="toc-item" href="#pagos-locales" data-id="t6"><div class="toc-check">✓</div>Métodos de Pago Locales</a>
+
+    <div class="toc-section">Infraestructura de Pagos</div>
+    <a class="toc-item" href="#webhooks" data-id="t7"><div class="toc-check">✓</div>Webhooks</a>
+    <a class="toc-item" href="#tokenizacion" data-id="t8"><div class="toc-check">✓</div>Seguridad — Tokenización</a>
+    <a class="toc-item" href="#pci-intro" data-id="t9"><div class="toc-check">✓</div>PCI DSS (Intro)</a>
+    <a class="toc-item" href="#comisiones" data-id="t10"><div class="toc-check">✓</div>Comisiones de Pasarelas</a>
+
+    <div class="toc-section">Escenarios Avanzados</div>
+    <a class="toc-item" href="#suscripciones" data-id="t11"><div class="toc-check">✓</div>Pagos Recurrentes</a>
+    <a class="toc-item" href="#multiples-pasarelas" data-id="t12"><div class="toc-check">✓</div>Múltiples Pasarelas</a>
+    <a class="toc-item" href="#pagos-fallidos" data-id="t13"><div class="toc-check">✓</div>Pagos Fallidos y Reintentos</a>
+    <a class="toc-item" href="#reembolsos-pasarela" data-id="t14"><div class="toc-check">✓</div>Reembolsos vía Pasarela</a>
+    <a class="toc-item" href="#interviews" data-id="t15"><div class="toc-check">✓</div>Preguntas de Entrevista</a>
+  </nav>
+  <div class="toc-footer">
+    <button class="toc-btn" onclick="toggleTheme()">🌙 Tema</button>
+    <button class="toc-btn" onclick="markAllDone()">✅ Todo</button>
+    <button class="toc-btn" onclick="resetProgress()">↺ Reset</button>
+  </div>
+</aside>
+
+<div id="toc-overlay" onclick="closeToc()"></div>
+
+<main id="main">
+  <header id="topbar">
+    <div class="topbar-left">
+      <button class="hamburger" onclick="openToc()">☰</button>
+      <div class="breadcrumb"><a href="../index.html">WooCommerce TechAcademy</a> › Pasarelas de Pago</div>
+    </div>
+    <div class="topbar-right">
+      <button class="tb-btn" onclick="toggleTheme()">🌙</button>
+      <a href="../index.html" class="tb-btn">← Dashboard</a>
+    </div>
+  </header>
+
+  <div id="content">
+
+    <div class="module-hero">
+      <div class="module-hero-label">Módulo 04 — Donde el Dinero Realmente se Mueve</div>
+      <h1>Pasarelas de Pago</h1>
+      <p>Stripe, PayPal, Mercado Pago, y métodos locales — configuración real, modo de pruebas antes de lanzar, y los conceptos de seguridad (tokenización, webhooks) que cualquier profesional serio de e-commerce debe entender, incluso sin ser el que procesa directamente los datos de tarjeta.</p>
+      <div class="module-meta-row">
+        <span class="meta-chip">📖 15 temas</span>
+        <span class="meta-chip">⏱️ ~13 horas</span>
+        <span class="meta-chip">🎯 Intermedio</span>
+        <span class="meta-chip">💳 Stripe / PayPal / Mercado Pago</span>
+      </div>
+    </div>
+
+    <!-- 1 -->
+    <section class="topic-section" id="panorama-pasarelas">
+      <h2><span class="section-num">01</span>Panorama de Pasarelas</h2>
+      <div class="topic-divider"></div>
+
+      <table>
+        <tr><th>Pasarela</th><th>Fortaleza principal</th></tr>
+        <tr><td>Stripe</td><td>Estándar de la industria, excelente documentación, integración nativa fuerte con WooCommerce</td></tr>
+        <tr><td>PayPal</td><td>Reconocimiento de marca universal, alta confianza del consumidor, útil para ventas internacionales</td></tr>
+        <tr><td>Mercado Pago</td><td>Dominante en Latinoamérica, métodos de pago locales (efectivo, cuotas) integrados</td></tr>
+        <tr><td>Square</td><td>Fuerte integración con punto de venta físico, útil para negocios con tienda física + online</td></tr>
+      </table>
+
+      <div class="box box-info">
+        <div class="box-title">💡 La Elección Depende Fuertemente de la Región del Negocio</div>
+        <p style="margin:0">No existe una "mejor" pasarela universal — Stripe domina en mercados norteamericanos/europeos, Mercado Pago es prácticamente indispensable en Latinoamérica por sus métodos de pago locales familiares para el consumidor. Investigar qué pasarela es la EXPECTATIVA естándar del mercado específico del cliente es tan importante como cualquier consideración técnica.</p>
+      </div>
+    </section>
+
+    <!-- 2 -->
+    <section class="topic-section" id="stripe-config">
+      <h2><span class="section-num">02</span>Stripe — Configuración</h2>
+      <div class="topic-divider"></div>
+
+      <ol>
+        <li>Crear cuenta en stripe.com, completar verificación de identidad/negocio (KYC)</li>
+        <li>Instalar el plugin oficial "WooCommerce Stripe Gateway"</li>
+        <li>Obtener las API Keys (Publishable Key y Secret Key) desde el panel de Stripe</li>
+        <li>Configurar las claves en WooCommerce → Ajustes → Pagos → Stripe</li>
+        <li>Habilitar métodos adicionales si aplica (Apple Pay, Google Pay, se activan automáticamente con Stripe en navegadores compatibles)</li>
+      </ol>
+
+      <div class="box box-success">
+        <div class="box-title">✅ Stripe Procesa la Tarjeta SIN que Pase por el Servidor de la Tienda</div>
+        <p style="margin:0">Stripe usa tokenización del lado del cliente (Stripe.js) — los datos de tarjeta viajan DIRECTAMENTE del navegador del cliente a los servidores de Stripe, sin pasar nunca por el servidor de WooCommerce. Esto reduce significativamente el alcance de cumplimiento PCI DSS de la tienda (profundizado en tema 9 y en el Módulo 11), ya que el servidor propio nunca "toca" datos de tarjeta reales.</p>
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section class="topic-section" id="stripe-sandbox">
+      <h2><span class="section-num">03</span>Stripe — Modo de Pruebas</h2>
+      <div class="topic-divider"></div>
+
+      <p>El <strong>modo de pruebas (test/sandbox)</strong> permite simular transacciones completas SIN mover dinero real — esencial para probar todo el flujo de checkout antes de lanzar la tienda.</p>
+
+<pre data-lang="text"><code><span class="cm"># Tarjetas de prueba estándar de Stripe (funcionan SOLO en modo test)</span>
+4242 4242 4242 4242    → Pago exitoso
+4000 0000 0000 0002    → Tarjeta rechazada
+4000 0000 0000 9995    → Fondos insuficientes
+
+<span class="cm"># Cualquier fecha futura de vencimiento y cualquier CVC de 3 dígitos son válidos en modo test</span></code></pre>
+
+      <div class="box box-danger">
+        <div class="box-title">🚫 Lanzar una Tienda sin Probar el Flujo Completo en Modo Test Es un Riesgo Innecesario</div>
+        <p style="margin:0">Antes de activar el modo LIVE (producción) de cualquier pasarela, es OBLIGATORIO probar el flujo COMPLETO — desde agregar al carrito hasta recibir la confirmación de pedido y el email de confirmación — usando el modo test. Un checkout roto descubierto DESPUÉS del lanzamiento significa clientes reales frustrados intentando pagar sin éxito, con impacto directo en ventas perdidas y reputación.</p>
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section class="topic-section" id="paypal">
+      <h2><span class="section-num">04</span>PayPal</h2>
+      <div class="topic-divider"></div>
+
+      <table>
+        <tr><th>Variante</th><th>Experiencia</th></tr>
+        <tr><td>PayPal Standard</td><td>Redirige al cliente FUERA del sitio hacia PayPal para completar el pago, luego regresa a la tienda</td></tr>
+        <tr><td>PayPal Checkout (moderno)</td><td>Botón integrado que abre un modal SIN salir de la página, experiencia más fluida</td></tr>
+      </table>
+
+      <ul>
+        <li>Muchos clientes prefieren PayPal específicamente por NO tener que ingresar datos de tarjeta directamente en un sitio de terceros que no conocen</li>
+        <li>Comisiones ligeramente distintas según el volumen y país — verificar la estructura de comisiones vigente al configurar</li>
+      </ul>
+    </section>
+
+    <!-- 5 -->
+    <section class="topic-section" id="mercado-pago">
+      <h2><span class="section-num">05</span>Mercado Pago</h2>
+      <div class="topic-divider"></div>
+
+      <p><strong>Mercado Pago</strong> es la pasarela DOMINANTE en gran parte de Latinoamérica — su plugin oficial para WooCommerce integra métodos de pago locales familiares para el consumidor de la región.</p>
+
+      <ul>
+        <li><strong>Cuotas sin interés</strong> — funcionalidad ampliamente esperada por consumidores en varios países de la región, configurable directamente desde el panel de Mercado Pago</li>
+        <li><strong>Pago en efectivo</strong> (Rapipago, Pago Fácil según el país) — el cliente genera un cupón y paga en un punto físico, relevante para consumidores sin tarjeta</li>
+        <li><strong>Dinero en cuenta de Mercado Pago</strong> — pago directo desde saldo de la billetera virtual del usuario</li>
+      </ul>
+
+      <div class="box box-success">
+        <div class="box-title">✅ Para Tiendas Latinoamericanas, Mercado Pago Suele Ser Prácticamente Obligatorio</div>
+        <p style="margin:0">Ofrecer SOLO Stripe/PayPal en una tienda dirigida al mercado latinoamericano excluye a una porción significativa de consumidores que prefieren o directamente solo pueden pagar con métodos locales (efectivo, cuotas). Para proyectos de esta región (relevante para el Módulo 12), Mercado Pago como opción de pago es frecuentemente una expectativa básica del cliente/negocio, no un "extra opcional".</p>
+      </div>
+    </section>
+
+    <!-- 6 -->
+    <section class="topic-section" id="pagos-locales">
+      <h2><span class="section-num">06</span>Métodos de Pago Locales</h2>
+      <div class="topic-divider"></div>
+
+      <table>
+        <tr><th>Método</th><th>Cuándo tiene sentido</th></tr>
+        <tr><td>Transferencia bancaria directa (BACS)</td><td>Nativo de WooCommerce — el cliente transfiere manualmente, el pedido queda "en espera" hasta confirmar recepción</td></tr>
+        <tr><td>Pago contra entrega (Cash on Delivery)</td><td>Común en mercados con baja penetración de tarjetas o desconfianza en pagos online, especialmente para primeras compras de un cliente nuevo</td></tr>
+        <tr><td>Cheque</td><td>Poco común hoy, pero disponible nativamente para negocios B2B específicos que aún lo requieren</td></tr>
+      </table>
+
+      <div class="box box-note">
+        <div class="box-title">💡 Estos Métodos Requieren Confirmación MANUAL del Vendedor</div>
+        <p style="margin:0">A diferencia de Stripe/PayPal/Mercado Pago (que confirman automáticamente el pago vía webhook, tema 7), transferencia bancaria y pago contra entrega requieren que el administrador de la tienda MARQUE manualmente el pedido como pagado tras verificar la recepción del dinero — un paso operativo adicional que debe incluirse en el flujo de trabajo diario del negocio (relacionado con el Módulo 8).</p>
+      </div>
+    </section>
+
+    <!-- 7 -->
+    <section class="topic-section" id="webhooks">
+      <h2><span class="section-num">07</span>Webhooks</h2>
+      <div class="topic-divider"></div>
+
+      <p>Un <strong>webhook</strong> es una notificación automática que la pasarela de pago envía al servidor de WooCommerce cuando ocurre un evento — confirmación de pago exitoso, pago fallido, reembolso procesado.</p>
+
+<pre data-lang="text"><code>Cliente completa el pago en Stripe
+  → Stripe procesa la transacción
+  → Stripe envía un webhook a: https://mitienda.com/wc-api/wc_stripe
+  → WooCommerce recibe la notificación y actualiza el estado del pedido a "Procesando"</code></pre>
+
+      <div class="box box-danger">
+        <div class="box-title">🚫 Sin Webhooks Configurados Correctamente, Pedidos Pueden Quedar "Atascados"</div>
+        <p style="margin:0">Si el webhook falla (por configuración incorrecta de URL, o el servidor bloquea la petición entrante por error), WooCommerce puede NO enterarse de que un pago se completó exitosamente — el pedido queda en estado "Pendiente de pago" indefinidamente aunque el dinero ya fue cobrado al cliente. Verificar que los webhooks estén correctamente configurados y funcionando (los paneles de Stripe/Mercado Pago muestran logs de webhooks enviados y su estado) es un chequeo técnico crítico tras cualquier configuración de pasarela.</p>
+      </div>
+    </section>
+
+    <!-- 8 -->
+    <section class="topic-section" id="tokenizacion">
+      <h2><span class="section-num">08</span>Seguridad — Tokenización</h2>
+      <div class="topic-divider"></div>
+
+      <p>La <strong>tokenización</strong> reemplaza el número real de tarjeta con un <strong>token</strong> — un identificador único sin valor fuera del contexto de esa transacción/pasarela específica, que la pasarela genera del lado del cliente ANTES de que el dato sensible llegue al servidor de la tienda.</p>
+
+      <ul>
+        <li>El servidor de WooCommerce nunca "ve" ni almacena el número real de tarjeta</li>
+        <li>Permite además el <strong>guardado de método de pago</strong> para compras futuras (el cliente no re-ingresa la tarjeta) sin que la tienda almacene el número real</li>
+        <li>Reduce dramáticamente la responsabilidad de seguridad de la tienda — un token robado no es útil fuera del contexto específico donde se generó</li>
+      </ul>
+    </section>
+
+    <!-- 9 -->
+    <section class="topic-section" id="pci-intro">
+      <h2><span class="section-num">09</span>PCI DSS (Intro)</h2>
+      <div class="topic-divider"></div>
+
+      <p><strong>PCI DSS</strong> (Payment Card Industry Data Security Standard) es el estándar de seguridad OBLIGATORIO para cualquier negocio que procesa pagos con tarjeta — el nivel de responsabilidad específico depende de CÓMO se procesan los pagos.</p>
+
+      <div class="box box-note">
+        <div class="box-title">💡 Este Tema Se Profundiza Completo en el Módulo 11 (Seguridad & Cumplimiento)</div>
+        <p style="margin:0">Acá se introduce el concepto — usando pasarelas como Stripe con tokenización del lado del cliente (tema 8), la tienda opera bajo un nivel de cumplimiento PCI significativamente MÁS SIMPLE (SAQ A) que si procesara datos de tarjeta directamente en su propio servidor — el Módulo 11 detalla estas categorías y las obligaciones específicas de cada una.</p>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="topic-section" id="comisiones">
+      <h2><span class="section-num">10</span>Comisiones de Pasarelas</h2>
+      <div class="topic-divider"></div>
+
+      <table>
+        <tr><th>Pasarela</th><th>Estructura de comisión típica</th></tr>
+        <tr><td>Stripe</td><td>Porcentaje + monto fijo por transacción (varía por país/tipo de tarjeta)</td></tr>
+        <tr><td>PayPal</td><td>Similar a Stripe, con posibles comisiones adicionales en transacciones internacionales</td></tr>
+        <tr><td>Mercado Pago</td><td>Comisión variable, frecuentemente más alta al ofrecer cuotas sin interés (el costo del financiamiento se traslada en parte al vendedor)</td></tr>
+      </table>
+
+      <div class="box box-warn">
+        <div class="box-title">⚠️ Las Comisiones Deben Considerarse en el Pricing del Producto, No Ser una Sorpresa</div>
+        <p style="margin:0">Un negocio que no considera las comisiones de pasarela al fijar sus precios puede descubrir que su margen de ganancia real es significativamente menor al esperado — comunicar claramente al cliente/dueño de la tienda que estas comisiones son un costo operativo real y recurrente a incorporar en su estrategia de precios (Módulo 3) es parte de una configuración profesional completa, no solo un detalle técnico.</p>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="topic-section" id="suscripciones">
+      <h2><span class="section-num">11</span>Pagos Recurrentes</h2>
+      <div class="topic-divider"></div>
+
+      <p>La extensión oficial <strong>WooCommerce Subscriptions</strong> permite vender productos con cobro RECURRENTE automático (mensual, anual) — cajas de suscripción, membresías, servicios continuos.</p>
+
+      <ul>
+        <li>Se apoya en la capacidad de la pasarela (Stripe, PayPal) de guardar el método de pago tokenizado (tema 8) para cobrar automáticamente en cada ciclo</li>
+        <li>Gestiona automáticamente renovaciones, cancelaciones, y reintentos ante fallos de cobro (tema 13)</li>
+        <li>El cliente gestiona su suscripción desde "Mi Cuenta" (Módulo 8)</li>
+      </ul>
+
+      <div class="box box-success">
+        <div class="box-title">✅ Suscripciones Representan un Modelo de Negocio de Ingreso Predecible</div>
+        <p style="margin:0">Para negocios que pueden ofrecer un modelo de suscripción (cajas mensuales, servicios de reposición, membresías de contenido), este modelo genera ingreso RECURRENTE y predecible — considerablemente más valioso para la estabilidad financiera del negocio que ventas puntuales únicas, un ángulo de negocio valioso para proponer a clientes con el producto/servicio adecuado.</p>
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section class="topic-section" id="multiples-pasarelas">
+      <h2><span class="section-num">12</span>Múltiples Pasarelas</h2>
+      <div class="topic-divider"></div>
+
+      <p>Ofrecer VARIAS pasarelas simultáneamente (por ejemplo, Stripe + Mercado Pago + Transferencia) le da al cliente flexibilidad de elegir su método preferido, reduciendo abandono de checkout por falta de la opción esperada.</p>
+
+      <ul>
+        <li>WooCommerce → Ajustes → Pagos muestra TODOS los métodos activos, arrastrables para reordenar la prioridad de visualización</li>
+        <li>El orden importa — colocar primero el método MÁS usado/esperado por la audiencia específica del negocio</li>
+      </ul>
+
+      <div class="box box-info">
+        <div class="box-title">💡 Más Opciones de Pago Correlaciona con Menor Abandono de Checkout</div>
+        <p style="margin:0">Un estudio recurrente en e-commerce muestra que la AUSENCIA del método de pago preferido del cliente es una de las razones principales de abandono de carrito en el paso final — ofrecer 2-3 opciones bien elegidas (no necesariamente todas las posibles, que puede generar sobrecarga de decisión) suele ser el punto óptimo entre flexibilidad y simplicidad.</p>
+      </div>
+    </section>
+
+    <!-- 13 -->
+    <section class="topic-section" id="pagos-fallidos">
+      <h2><span class="section-num">13</span>Pagos Fallidos y Reintentos</h2>
+      <div class="topic-divider"></div>
+
+      <ul>
+        <li><strong>Pedido con estado "Fallido"</strong> — WooCommerce marca automáticamente el pedido si la pasarela reporta un rechazo</li>
+        <li><strong>Comunicación clara al cliente</strong> — mostrar un mensaje de error específico (fondos insuficientes, tarjeta rechazada) en lugar de un genérico "Error", cuando la pasarela provee ese detalle</li>
+        <li><strong>Reintentos de suscripciones</strong> — WooCommerce Subscriptions reintenta automáticamente el cobro varias veces antes de suspender la suscripción, dando margen ante fallos temporales (fondos momentáneamente insuficientes)</li>
+      </ul>
+    </section>
+
+    <!-- 14 -->
+    <section class="topic-section" id="reembolsos-pasarela">
+      <h2><span class="section-num">14</span>Reembolsos vía Pasarela</h2>
+      <div class="topic-divider"></div>
+
+      <p>WooCommerce permite procesar reembolsos DIRECTAMENTE desde el panel de administración del pedido, que se sincronizan automáticamente con la pasarela de pago original (si la integración lo soporta).</p>
+
+      <ol>
+        <li>Abrir el pedido específico → botón "Reembolsar"</li>
+        <li>Especificar el monto (total o parcial)</li>
+        <li>Si la pasarela soporta reembolsos automáticos vía API (Stripe sí lo hace), el dinero se devuelve directamente sin salir de WooCommerce</li>
+        <li>El estado del pedido se actualiza automáticamente reflejando el reembolso</li>
+      </ol>
+
+      <div class="box box-note">
+        <div class="box-title">💡 Profundizado en el Módulo 8 (Gestión de Pedidos)</div>
+        <p style="margin:0">El proceso operativo COMPLETO de reembolsos, incluyendo reembolsos parciales, políticas de devolución, y comunicación con el cliente, se cubre en profundidad en el Módulo 8 — acá se cubre específicamente el aspecto técnico de cómo la pasarela procesa la devolución del dinero.</p>
+      </div>
+    </section>
+
+    <!-- 15 -->
+    <section class="topic-section" id="interviews">
+      <h2><span class="section-num">15</span>Preguntas de Entrevista</h2>
+      <div class="topic-divider"></div>
+
+      <div class="interview-grid">
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">Explica qué es un webhook en el contexto de pasarelas de pago y por qué su correcta configuración es crítica</div>
+          <div class="iq-a">Un webhook en el contexto específico de pasarelas de pago es un mecanismo de notificación automática y asíncrona mediante el cual la pasarela de pago externa (como Stripe o Mercado Pago) envía activamente una petición HTTP hacia una URL específica y predefinida del servidor de la tienda WooCommerce cada vez que ocurre un evento relevante relacionado con una transacción de pago procesada externamente en los propios sistemas de esa pasarela, como la confirmación exitosa de un pago, el rechazo de una transacción, o el procesamiento completado de un reembolso solicitado. Este mecanismo resulta fundamental y crítico porque el procesamiento real y efectivo de la transacción de pago ocurre completamente en los servidores externos de la propia pasarela, fuera del control directo e inmediato de WooCommerce, por lo que el sistema de WooCommerce necesita algún mecanismo confiable de ser notificado activamente sobre el resultado final de esa transacción externa para poder actualizar correctamente y de forma sincronizada el estado interno correspondiente del pedido en su propia base de datos (por ejemplo, cambiando automáticamente el estado de un pedido de "Pendiente de pago" a "Procesando" únicamente después de recibir la confirmación explícita del webhook correspondiente indicando que el pago efectivamente se completó con éxito del lado de la pasarela). Si la configuración de estos webhooks específicos falla por cualquier razón técnica (una URL de destino incorrectamente configurada, un firewall del servidor bloqueando inesperadamente las peticiones entrantes desde la pasarela, o cualquier otro problema de conectividad), WooCommerce puede simplemente nunca enterarse ni recibir la confirmación explícita de que una transacción específica efectivamente se completó exitosamente del lado de la pasarela externa, resultando en la situación problemática y confusa de que un pedido específico permanezca indefinidamente "atascado" en un estado de pendiente de pago dentro del sistema de WooCommerce, a pesar de que el cliente en cuestión ya efectivamente completó y pagó esa transacción con éxito desde la perspectiva de la pasarela de pago externa, generando potencial confusión operativa considerable tanto para el negocio administrador de la tienda como una experiencia particularmente frustrante para el cliente final que legítimamente ya pagó mientras su pedido no avanza ni se procesa correctamente en el sistema.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Por qué la tokenización reduce significativamente la responsabilidad de cumplimiento PCI DSS de una tienda WooCommerce que usa Stripe?</div>
+          <div class="iq-a">Cuando una tienda WooCommerce utiliza una pasarela de pago moderna como Stripe implementada correctamente mediante su tecnología de tokenización del lado del cliente (comúnmente denominada Stripe.js o Stripe Elements), el flujo técnico real de la transacción está diseñado deliberadamente de manera que los datos sensibles reales de la tarjeta de crédito o débito del cliente (el número completo de la tarjeta, la fecha de vencimiento, y el código de seguridad CVC) se transmiten de forma segura y directa desde el navegador web del propio cliente final hacia los servidores seguros de Stripe, sin que esos datos sensibles reales pasen en ningún momento del proceso a través del servidor propio donde está alojado WordPress y WooCommerce, ni se almacenen jamás, ni siquiera de forma temporal o transitoria, dentro de la infraestructura tecnológica propia de la tienda. En lugar de recibir y manejar directamente esos datos sensibles reales de la tarjeta, lo único que efectivamente recibe y procesa el servidor propio de WooCommerce es un TOKEN generado específicamente por Stripe —un identificador único, aleatorio, y completamente inútil e inservible fuera del contexto específico de esa transacción particular y esa cuenta específica de Stripe involucrada— que representa de forma segura esa información sensible sin exponerla directamente en ningún momento al servidor de la tienda. Dado que el servidor propio de la tienda nunca llega a "tocar", procesar, ni almacenar los datos reales y sensibles de tarjetas de crédito en ningún momento del flujo completo de la transacción, el alcance real de las obligaciones específicas de cumplimiento con el estándar de seguridad PCI DSS que recae directamente sobre esa tienda en particular se reduce dramáticamente en comparación con un escenario hipotético alternativo donde el propio servidor de la tienda tuviera que procesar, manejar, o incluso almacenar temporalmente esos datos sensibles de tarjeta directamente por sí mismo, permitiendo consecuentemente que la tienda pueda calificar generalmente para el nivel de cumplimiento más simplificado y considerablemente menos exigente conocido específicamente como SAQ A dentro de la clasificación oficial de niveles de cumplimiento PCI DSS, en lugar de tener que cumplir con los niveles considerablemente más estrictos, exigentes, y costosos de implementar que aplicarían si la tienda manejara esos datos sensibles directamente por su propia cuenta.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Por qué es importante probar el flujo completo de checkout en modo de pruebas (sandbox) antes de activar el modo de producción de una pasarela de pago?</div>
+          <div class="iq-a">El modo de pruebas o sandbox que ofrecen las pasarelas de pago principales como Stripe permite simular y ejecutar transacciones de pago completamente funcionales y realistas a través de todo el flujo técnico normal del proceso de checkout, utilizando específicamente números de tarjeta de prueba predefinidos y documentados oficialmente por la propia pasarela (que representan de forma simulada distintos escenarios posibles como un pago exitoso, un rechazo por fondos insuficientes, o una tarjeta directamente rechazada por el banco emisor), pero sin que en ningún momento del proceso se mueva o transfiera dinero real efectivo entre las partes involucradas en la transacción simulada. Esta capacidad de simulación resulta absolutamente esencial y crítica porque permite verificar exhaustiva y minuciosamente que absolutamente TODO el flujo técnico completo de la tienda funciona correctamente de principio a fin exactamente como se espera —desde el momento inicial en que el cliente agrega productos a su carrito de compras, pasando por el proceso completo detallado de checkout con la introducción de sus datos, hasta la confirmación final exitosa del pedido, la correcta actualización automática del estado del pedido en el sistema administrativo, y el envío efectivo de emails de confirmación correspondientes al cliente— todo esto sin arriesgar en ningún momento dinero real de clientes reales genuinos durante ese proceso extenso de pruebas y verificación técnica exhaustiva. Si se activara el modo de producción en vivo de la pasarela de pago prematuramente, sin haber verificado exhaustiva y cuidadosamente primero este flujo completo de extremo a extremo utilizando el modo de pruebas disponible, y resultara que existiera algún problema técnico no detectado previamente en la configuración específica (como webhooks configurados incorrectamente, como se discutió en detalle en el tema anterior de este mismo módulo, o cualquier otro error de configuración similar), ese problema específico no detectado se manifestaría entonces directamente con clientes reales genuinos intentando efectivamente completar compras reales con dinero real, generando en consecuencia experiencias de compra fallidas, frustrantes, y potencialmente dañinas para la reputación del negocio, además de representar directamente ventas reales genuinamente perdidas para el negocio durante ese período de fallos no detectados oportunamente, siendo consecuentemente mucho más prudente, económico, y profesionalmente responsable identificar y corregir proactivamente cualquier problema técnico de esta naturaleza durante la fase de pruebas controladas en el entorno sandbox seguro, antes de proceder con confianza genuina hacia la activación completa del entorno de producción en vivo con dinero real de clientes reales.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Por qué ofrecer múltiples opciones de pago (por ejemplo, Stripe + Mercado Pago + transferencia bancaria) puede reducir la tasa de abandono de checkout?</div>
+          <div class="iq-a">Estudios y análisis recurrentes y ampliamente documentados en el ámbito específico del comercio electrónico han identificado consistentemente que la ausencia específica del método de pago particular que un cliente potencial determinado prefiere genuinamente utilizar, esperaba encontrar disponible, o directamente es el único método de pago al que efectivamente tiene acceso real (por ejemplo, un cliente que específicamente no posee ni utiliza tarjeta de crédito internacional pero sí tiene acceso normal a métodos de pago en efectivo o transferencia bancaria local), constituye consistentemente una de las razones principales y más frecuentemente citadas de abandono completo del proceso de checkout precisamente en esa etapa final y crítica de la transacción, justo quando el cliente ya había invertido tiempo y esfuerzo considerable navegando el catálogo, seleccionando productos específicos, y completando la mayor parte del proceso de compra hasta llegar a ese punto final decisivo. Al ofrecer deliberadamente una selección cuidadosamente elegida de dos o tres opciones de pago distintas y complementarias entre sí (por ejemplo, combinando una pasarela internacional ampliamente reconocida y de alta confianza como Stripe para procesar pagos con tarjeta de crédito o débito estándar, junto con Mercado Pago específicamente para capturar efectivamente a la porción significativa de clientes que prefieren genuinamente o requieren métodos de pago locales particulares de la región como el pago en efectivo en puntos físicos o el pago financiado en cuotas sin interés, complementado adicionalmente con la opción de transferencia bancaria directa para aquellos clientes que prefieren específicamente ese método tradicional), se amplía consecuentemente y de forma significativa el conjunto total de clientes potenciales que efectivamente encuentran disponible en el checkout su método de pago preferido o único disponible, reduciendo así directamente la probabilidad real de que abandonen la compra completamente en esa etapa final crítica simplemente por la ausencia específica de esa opción particular de pago que necesitaban. Es importante señalar simultáneamente y con la misma relevancia que ofrecer un número absolutamente excesivo de opciones de pago distintas más allá de lo razonablemente necesario puede paradójicamente generar el efecto contrario y no deseado de una sobrecarga cognitiva de decisión considerable para el cliente en ese momento crítico del proceso, por lo cual la estrategia recomendada y generalmente más efectiva no consiste simplemente en ofrecer indiscriminadamente absolutamente TODAS las opciones de pago técnicamente posibles y disponibles en el mercado, sino más bien en seleccionar deliberada y estratégicamente aquel conjunto específico y acotado de métodos de pago que mejor y más precisamente se alinean con las preferencias reales, demostradas, y predominantes de la audiencia específica particular y el mercado geográfico concreto al que ese negocio específico efectivamente atiende.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+</main>
+
+<script>
+const TODOS = document.querySelectorAll('.toc-item[data-id]').length;
+let done_count = 0;
+
+function loadProgress() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('pagos_progress') || '{}');
+    document.querySelectorAll('.toc-item[data-id]').forEach(item => {
+      if (saved[item.dataset.id]) { item.classList.add('done'); done_count++; }
+    });
+    updateProgress();
+  } catch(e) {}
+}
+function saveProgress() {
+  const state = {};
+  document.querySelectorAll('.toc-item[data-id]').forEach(item => {
+    if (item.classList.contains('done')) state[item.dataset.id] = true;
+  });
+  try { localStorage.setItem('pagos_progress', JSON.stringify(state)); } catch(e) {}
+}
+function updateProgress() {
+  const pct = TODOS > 0 ? Math.round((done_count / TODOS) * 100) : 0;
+  document.getElementById('toc-pct').textContent = pct + '%';
+  document.getElementById('toc-fill').style.width = pct + '%';
+}
+document.querySelectorAll('.toc-item[data-id]').forEach(item => {
+  item.addEventListener('click', () => {
+    if (!item.classList.contains('done')) { item.classList.add('done'); done_count++; saveProgress(); updateProgress(); }
+    closeToc();
+    document.querySelectorAll('.toc-item').forEach(i => i.classList.remove('active'));
+    item.classList.add('active');
+  });
+});
+function markAllDone() {
+  document.querySelectorAll('.toc-item[data-id]').forEach(i => i.classList.add('done'));
+  done_count = TODOS; saveProgress(); updateProgress();
+}
+function resetProgress() {
+  document.querySelectorAll('.toc-item[data-id]').forEach(i => i.classList.remove('done'));
+  done_count = 0; try { localStorage.removeItem('pagos_progress'); } catch(e) {} updateProgress();
+}
+function toggleTheme() {
+  const h = document.documentElement;
+  h.setAttribute('data-theme', h.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  try { localStorage.setItem('woo_academy_theme', h.getAttribute('data-theme')); } catch(e) {}
+}
+function openToc() { document.getElementById('toc').classList.add('open'); document.getElementById('toc-overlay').classList.add('show'); }
+function closeToc() { document.getElementById('toc').classList.remove('open'); document.getElementById('toc-overlay').classList.remove('show'); }
+function toggleIQ(card) {
+  card.classList.toggle('open');
+  card.querySelector('.iq-toggle').textContent = card.classList.contains('open') ? '▼ Ocultar' : '▶ Ver respuesta';
+}
+const sections = document.querySelectorAll('.topic-section[id]');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      document.querySelectorAll('.toc-item').forEach(item => {
+        item.classList.toggle('active', item.getAttribute('href') === '#' + id);
+      });
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+sections.forEach(s => observer.observe(s));
+try { const t = localStorage.getItem('woo_academy_theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch(e) {}
+loadProgress();
+</script>
+</body>
+</html>

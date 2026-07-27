@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WooCommerce TechAcademy Pro</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+
+:root[data-theme="dark"] {
+  --bg:#0a0d10;--bg2:#0d1216;--bg3:#111820;--bg4:#161f28;
+  --border:#1a2530;--border2:#28394a;
+  --t1:#e8f0f4;--t2:#7a94a8;--t3:#3a5568;
+  --acc:#9b6dd6;--acc2:#ffd43b;
+  --woo-purple:#7f54b3;--woo-purple2:#a37fd4;
+  --green:#47a248;--orange:#ff8a3d;--red:#e35d5d;--yellow:#ffd43b;
+}
+:root[data-theme="light"] {
+  --bg:#f0f5f8;--bg2:#ffffff;--bg3:#ffffff;--bg4:#e6eef4;
+  --border:#c8d8e4;--border2:#a8c0d4;
+  --t1:#0a1520;--t2:#2a4a5a;--t3:#5a7a8a;
+  --acc:#6b3fa0;--acc2:#a8791f;
+  --woo-purple:#6b3fa0;--woo-purple2:#8a5fc0;
+  --green:#2e7d32;--orange:#c05a1d;--red:#c62828;--yellow:#a8791f;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t1);line-height:1.7}
+
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+#topbar{position:sticky;top:0;z-index:60;background:var(--bg2);border-bottom:1px solid var(--border);padding:0 32px;height:60px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Syne',sans-serif;font-weight:800;font-size:16px}
+.brand-icon{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--woo-purple),var(--woo-purple2));display:flex;align-items:center;justify-content:center;font-size:16px}
+.topbar-right{display:flex;gap:10px;align-items:center}
+.tb-btn{background:var(--bg4);border:1px solid var(--border);border-radius:8px;padding:7px 14px;font-size:12.5px;color:var(--t2);cursor:pointer;font-family:inherit;transition:all .15s;display:flex;align-items:center;gap:6px}
+.tb-btn:hover{border-color:var(--acc);color:var(--t1)}
+kbd{background:var(--bg3);border:1px solid var(--border2);border-radius:4px;padding:1px 6px;font-size:10.5px;font-family:'JetBrains Mono',monospace}
+
+#hero{max-width:1100px;margin:0 auto;padding:64px 32px 40px;text-align:center}
+.hero-label{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--acc);letter-spacing:2px;text-transform:uppercase;margin-bottom:16px}
+#hero h1{font-family:'Syne',sans-serif;font-size:48px;font-weight:800;line-height:1.1;margin-bottom:18px;background:linear-gradient(135deg,var(--t1) 0%,var(--t2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+#hero p{font-size:16.5px;color:var(--t2);max-width:640px;margin:0 auto 28px}
+
+.stats-row{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:8px}
+.stat-chip{background:var(--bg3);border:1px solid var(--border);border-radius:14px;padding:14px 24px;text-align:center;min-width:120px}
+.stat-num{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:var(--acc)}
+.stat-label{font-size:11px;color:var(--t3);text-transform:uppercase;letter-spacing:.8px;margin-top:2px}
+
+#content{max-width:1100px;margin:0 auto;padding:20px 32px 100px}
+.section-title{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;margin:56px 0 6px}
+.section-sub{color:var(--t2);font-size:14px;margin-bottom:24px}
+
+.modules-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.module-card{background:var(--bg3);border:1px solid var(--border);border-radius:14px;padding:22px;text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:all .2s;position:relative;overflow:hidden}
+.module-card:hover{border-color:var(--acc);transform:translateY(-2px)}
+.module-num{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--acc);background:rgba(155,109,214,.08);border:1px solid rgba(155,109,214,.2);border-radius:4px;padding:2px 8px;width:fit-content;margin-bottom:12px}
+.module-icon{font-size:26px;margin-bottom:8px}
+.module-title{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;margin-bottom:6px;color:var(--t1)}
+.module-desc{font-size:13px;color:var(--t2);margin-bottom:16px;flex:1;line-height:1.6}
+.module-meta{display:flex;gap:10px;font-size:11px;color:var(--t3);margin-bottom:12px}
+.module-progress-bar{height:4px;background:var(--border);border-radius:2px;overflow:hidden;margin-bottom:6px}
+.module-progress-fill{height:100%;background:linear-gradient(90deg,var(--woo-purple),var(--acc2));border-radius:2px;transition:width .4s}
+.module-progress-label{font-size:10.5px;color:var(--t3);font-family:'JetBrains Mono',monospace}
+
+.checklist-box{background:var(--bg3);border:1px solid var(--border);border-radius:14px;padding:28px}
+.checklist-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px}
+.check-item{display:flex;align-items:center;gap:10px;padding:8px 0;cursor:pointer;font-size:13.5px;color:var(--t2)}
+.check-box{width:16px;height:16px;border:1.5px solid var(--border2);border-radius:4px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:9px;color:transparent;transition:all .15s}
+.check-item.done .check-box{background:var(--green);border-color:var(--green);color:#fff}
+.check-item.done{color:var(--t1)}
+
+.roadmap-flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.roadmap-node{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:12px 16px;font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:8px}
+.roadmap-arrow{color:var(--t3);font-size:14px}
+
+.notes-box textarea{width:100%;min-height:120px;background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:16px;color:var(--t1);font-family:'Inter',sans-serif;font-size:13.5px;resize:vertical}
+.notes-box textarea:focus{outline:none;border-color:var(--acc)}
+
+#search-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:200;align-items:flex-start;justify-content:center;padding-top:12vh}
+#search-modal.open{display:flex}
+.search-box{background:var(--bg2);border:1px solid var(--border2);border-radius:14px;width:600px;max-width:90vw;max-height:60vh;display:flex;flex-direction:column;overflow:hidden}
+.search-input{padding:16px 20px;border:none;border-bottom:1px solid var(--border);background:transparent;color:var(--t1);font-size:15px;font-family:inherit}
+.search-input:focus{outline:none}
+.search-results{overflow-y:auto;padding:8px}
+.search-result{padding:10px 14px;border-radius:8px;cursor:pointer;font-size:13.5px;color:var(--t2);display:flex;justify-content:space-between}
+.search-result:hover,.search-result.active{background:var(--bg4);color:var(--t1)}
+.search-result-tag{font-size:10px;color:var(--acc);font-family:'JetBrains Mono',monospace}
+
+footer{text-align:center;padding:40px;color:var(--t3);font-size:12.5px;border-top:1px solid var(--border)}
+
+@media(max-width:760px){
+  .modules-grid{grid-template-columns:1fr}
+  .checklist-grid{grid-template-columns:1fr}
+  #hero h1{font-size:32px}
+}
+</style>
+</head>
+<body>
+
+<header id="topbar">
+  <div class="brand"><div class="brand-icon">🛒</div>WooCommerce TechAcademy Pro</div>
+  <div class="topbar-right">
+    <button class="tb-btn" onclick="openSearch()">🔍 Buscar <kbd>Ctrl K</kbd></button>
+    <button class="tb-btn" onclick="toggleTheme()">🌙</button>
+  </div>
+</header>
+
+<section id="hero">
+  <div class="hero-label">Academia de Tiendas Online con WordPress</div>
+  <h1>Construí tiendas WooCommerce completas</h1>
+  <p>Desde catálogo de productos hasta pasarelas de pago, checkout optimizado, marketing de ventas, y cumplimiento legal — todo lo necesario para lanzar tiendas online profesionales sobre WordPress, construyendo una tienda real módulo a módulo.</p>
+
+  <div class="stats-row">
+    <div class="stat-chip"><div class="stat-num">13</div><div class="stat-label">Módulos</div></div>
+    <div class="stat-chip"><div class="stat-num">200+</div><div class="stat-label">Temas</div></div>
+    <div class="stat-chip"><div class="stat-num">~145h</div><div class="stat-label">Contenido</div></div>
+    <div class="stat-chip"><div class="stat-num" id="stat-progress">0%</div><div class="stat-label">Tu Progreso</div></div>
+  </div>
+</section>
+
+<div id="content">
+
+  <h2 class="section-title">📚 Módulos</h2>
+  <p class="section-sub">Cada módulo construye sobre el anterior — la tienda que armás desde el Módulo 1 se sigue completando hasta el Módulo 11. Los últimos dos son 100% proyectos y referencia.</p>
+
+  <div class="modules-grid">
+
+    <a class="module-card" href="modules/woocommerce-core-module.html">
+      <div class="module-num">01</div>
+      <div class="module-icon">🛒</div>
+      <div class="module-title">WooCommerce Core — Fundamentos</div>
+      <div class="module-desc">Instalación, asistente de configuración, tipos de producto, y la estructura de datos central de WooCommerce. Arrancás tu tienda real.</div>
+      <div class="module-meta"><span>📖 17 temas</span><span>⏱️ ~14h</span></div>
+      <div class="module-progress-bar"><div class="module-progress-fill" data-key="woo_core_progress" data-total="17" style="width:0%"></div></div>
+      <div class="module-progress-label" data-label="woo_core_progress">0 / 17 completados</div>
+    </a>
+
+    <a class="module-card" href="modules/catalogo-productos-module.html">
+      <div class="module-num">02</div>
+      <div class="module-icon">📦</div>
+      <div class="module-title">Catálogo de Productos</div>
+      <div class="module-desc">Productos simples, variables, agrupados, y virtuales/descargables — atributos, variaciones, galería, categorías y etiquetas de producto.</div>
+      <div class="module-meta"><span>📖 18 temas</span><span>⏱️ ~15h</span></div>
+      <div class="module-progress-bar"><div class="module-progress-fill" data-key="catalogo_progress" data-total="18" style="width:0%"></div></div>
+      <div class="module-progress-label" data-label="catalogo_progress">0 / 18 completados</div>
+    </a>
+
+    <a class="module-card" href="modules/precios-impuestos-envios-module.html">
+      <div class="module-num">03</div>
+      <div class="module-icon">💲</div>
+      <div class="module-title">Precios, Impuestos & Envíos</div>
+      <div class="module-desc">Configuración de impuestos por región, zonas y métodos de envío, tarifas planas vs calculadas, y clases de envío para productos especiales.</div>
+      <div class="module-meta"><span>📖 16 temas</span><span>⏱️ ~13h</span></div>
+      <div class="module-progress-bar"><div class="module-progress-fill" data-key="precios_progress" data-total="16" style="width:0%"></div></div>
+      <div class="module-progress-label" data-label="precios_progress">0 / 16 completados</div>
+    </a>
+
+    <a class="module-card" href="modules/pasarelas-pago-module.html">
+      <div class="module-num">04</div>
+      <div class="module-icon">💳</div>
+      <div class="module-title">Pasarelas de Pago</div>
+      <div class="module-desc">Stripe, PayPal, y Mercado Pago — configuración, modo de pruebas (sandbox), seguridad de transacciones, y métodos de pago locales por región.</div>
+      <div class="module-meta"><span>📖 15 temas</span><span>⏱️ ~13h</span></div>
+      <div class="module-progress-bar"><div class="module-progress-fill" data-key="pagos_progress" data-total="15" style="width:0%"></div></div>
+      <div class="module-progress-label" data-label="pagos_progress">0 / 15 completados</div>
+    </a>
+
+    <a class="module-card" href="modules/checkout-carrito-module.html">
+      <div class="module-num">05</div>
+      <div class="module-icon">🧾</div>
+      <div class="module-title">Checkout & Carrito</div>
+      <div class="module-desc">Optimización del proceso de compra, checkout de un solo paso, cuentas de invitado, recuperación de carritos abandonados, y reducción de fricción.</div>
+      <div class="module-meta"><span>📖 15 temas</span><span>⏱️ ~12h</span></div>
+      <div class="module-progress-bar"><div class="module-progress-fill" data-key="checkout_progress" data-total="15" style="width:0%"></div></div>
+      <div class="module-progress-label" data-label="checkout_progress">0 / 15 completados</div>
+    </a>
+
+    <a class="module-card" href="modules/diseno-tienda-module.html">
+      <div class="module-num">06</div>
+      <div class="module-icon">🎨</div>
+      <div class="module-title">Diseño de Tienda con Elementor</div>
+      <div class="module-desc">WooCommerce Builder de Elementor Pro — plantillas de producto, catálogo, carrito y checkout diseñadas visualmente sin tocar código.</div>
+      <div class="module-meta"><span>📖 16 temas</span><span>⏱️ ~14h</span></div>
+      <div class="module-progress-bar"><div class="module-progress-fill" data-key="diseno_progress" data-total="16" style="width:0%"></div></div>
+      <div class="module-progress-label" data-label="diseno_progress">0 / 16 completados</div>
+    </a>
+
+    <a class="module-card" href="modules/temas-woocommerce-module.html">
+      <div class="module-num">07</div>
+      <div class="module-icon">🖼️</div>
+      <div class="module-title">Temas para WooCommerce</div>
+      <div class="module-desc">Astra, Flatsome, OceanWP — comparativa de los temas más usados específicamente para e-commerce, y cómo elegir según el tipo de catálogo.</div>
+      <div class="module-meta"><span>📖 13 temas</span><span>⏱️ ~10h</span></div>
+      <div class="module-progress-bar"><div class="module-progress-fill" data-key="temas_woo_progress" data-total="13" style="width:0%"></div></div>
+      <div class="module-progress-label" data-label="temas_woo_progress">0 / 13 completados</div>
+    </a>
+
+    <a class="module-card" href="modules/pedidos-clientes-module.html">
+      <div class="module-num">08</div>
+      <div class="module-icon">📋</div>
+      <div class="module-title">Gestión de Pedidos & Clientes</div>
+      <div class="module-desc">Estados de pedido, reembolsos, facturación, cuentas de cliente, y el panel "Mi Cuenta" — el día a día operativo de administrar una tienda.</div>
+      <div class="module-meta"><span>📖 15 temas</span><span>⏱️ ~12h</span></div>
+      <div class="module-progress-bar"><div class="module-progress-fill" data-key="pedidos_progress" data-total="15" style="width:0%"></div></div>
+      <div class="module-progress-label" data-label="pedidos_progress">0 / 15 completados</div>
+    </a>
+
+    <a class="module-card" href="modules/marketing-ventas-module.html">
+      <div class="module-num">09</div>
+      <div class="module-icon">📈</div>
+      <div class="module-title">Marketing & Ventas</div>
+      <div class="module-desc">Cupones, upsells y cross-sells, recuperación de carrito abandonado, email marketing transaccional, y programas de fidelización.</div>
+      <div class="module-meta"><span>📖 16 temas</span><span>⏱️ ~13h</span></div>
+      <div class="module-progress-bar"><div class="module-progress-fill" data-key="marketing_progress" data-total="16" style="width:0%"></div></div>
+      <div class="module-progress-label" data-label="marketing_progress">0 / 16 completados</div>
+    </a>
+
+    <a class="module-card" href="modules/seo-performance-ecommerce-module.html">
+      <div class="module-num">10</div>
+      <div class="module-icon">🚀</div>
+      <div class="module-title">SEO & Performance para E-commerce</div>
+      <div class="module-desc">SEO de fichas de producto, contenido duplicado en variaciones, Schema de producto, y optimización de performance específica para catálogos grandes.</div>
+      <div class="module-meta"><span>📖 15 temas</span><span>⏱️ ~13h</span></div>
+      <div class="module-progress-bar"><div class="module-progress-fill" data-key="seo_ecommerce_progress" data-total="15" style="width:0%"></div></div>
+      <div class="module-progress-label" data-label="seo_ecommerce_progress">0 / 15 completados</div>
+    </a>
+
+    <a class="module-card" href="modules/seguridad-cumplimiento-module.html">
+      <div class="module-num">11</div>
+      <div class="module-icon">🔐</div>
+      <div class="module-title">Seguridad & Cumplimiento</div>
+      <div class="module-desc">PCI DSS, protección de datos de pago, GDPR para e-commerce, políticas legales obligatorias, y auditoría de seguridad específica de tiendas.</div>
+      <div class="module-meta"><span>📖 14 temas</span><span>⏱️ ~11h</span></div>
+      <div class="module-progress-bar"><div class="module-progress-fill" data-key="seguridad_woo_progress" data-total="14" style="width:0%"></div></div>
+      <div class="module-progress-label" data-label="seguridad_woo_progress">0 / 14 completados</div>
+    </a>
+
+    <a class="module-card" href="modules/proyectos-module.html">
+      <div class="module-num">12</div>
+      <div class="module-icon">💼</div>
+      <div class="module-title">Proyectos Vendibles</div>
+      <div class="module-desc">7 tiendas completas de principio a fin (moda, artesanal, digital/descargable, suscripción, B2B...) + el modelo de negocio de agencia e-commerce.</div>
+      <div class="module-meta"><span>📖 7 proyectos</span><span>⏱️ Práctico</span></div>
+      <div class="module-progress-bar"><div class="module-progress-fill" data-key="woo_projects_progress" data-total="7" style="width:0%"></div></div>
+      <div class="module-progress-label" data-label="woo_projects_progress">0 / 7 completados</div>
+    </a>
+
+    <a class="module-card" href="modules/recursos-module.html" style="grid-column:1 / -1">
+      <div class="module-num">13</div>
+      <div class="module-icon">📚</div>
+      <div class="module-title">Recursos</div>
+      <div class="module-desc">Plugins de referencia, comunidades, certificaciones, tarifas de mercado para proyectos e-commerce, y roadmap de carrera como especialista WooCommerce.</div>
+      <div class="module-meta"><span>📖 Referencia</span></div>
+    </a>
+
+  </div>
+
+  <h2 class="section-title">✅ Checklist de Fundamentos</h2>
+  <p class="section-sub">Marcá lo que ya dominás — se guarda automáticamente en este navegador.</p>
+  <div class="checklist-box">
+    <div class="checklist-grid" id="checklist"></div>
+  </div>
+
+  <h2 class="section-title">🗺️ Roadmap Sugerido</h2>
+  <p class="section-sub">El orden recomendado si estás empezando de cero.</p>
+  <div class="roadmap-flow">
+    <div class="roadmap-node">🛒 WooCommerce Core</div><div class="roadmap-arrow">→</div>
+    <div class="roadmap-node">📦 Catálogo</div><div class="roadmap-arrow">→</div>
+    <div class="roadmap-node">💳 Pagos & Envíos</div><div class="roadmap-arrow">→</div>
+    <div class="roadmap-node">🎨 Diseño</div><div class="roadmap-arrow">→</div>
+    <div class="roadmap-node">📈 Marketing</div><div class="roadmap-arrow">→</div>
+    <div class="roadmap-node">🔐 Seguridad</div><div class="roadmap-arrow">→</div>
+    <div class="roadmap-node">💼 Tiendas reales</div>
+  </div>
+
+  <h2 class="section-title">📝 Notas Personales</h2>
+  <p class="section-sub">Espacio libre — se guarda en este navegador.</p>
+  <div class="notes-box">
+    <textarea id="notas" placeholder="Ideas de nichos de tienda, clientes potenciales, plugins para probar..."></textarea>
+  </div>
+
+</div>
+
+<footer>WooCommerce TechAcademy Pro — 100% offline, tu progreso vive solo en tu navegador</footer>
+
+<div id="search-modal">
+  <div class="search-box">
+    <input class="search-input" id="search-input" placeholder="Buscar tema, plugin, concepto...">
+    <div class="search-results" id="search-results"></div>
+  </div>
+</div>
+
+<script>
+const MODULOS = [
+  {file:"woocommerce-core-module.html", key:"woo_core_progress"},
+  {file:"catalogo-productos-module.html", key:"catalogo_progress"},
+  {file:"precios-impuestos-envios-module.html", key:"precios_progress"},
+  {file:"pasarelas-pago-module.html", key:"pagos_progress"},
+  {file:"checkout-carrito-module.html", key:"checkout_progress"},
+  {file:"diseno-tienda-module.html", key:"diseno_progress"},
+  {file:"temas-woocommerce-module.html", key:"temas_woo_progress"},
+  {file:"pedidos-clientes-module.html", key:"pedidos_progress"},
+  {file:"marketing-ventas-module.html", key:"marketing_progress"},
+  {file:"seo-performance-ecommerce-module.html", key:"seo_ecommerce_progress"},
+  {file:"seguridad-cumplimiento-module.html", key:"seguridad_woo_progress"},
+  {file:"proyectos-module.html", key:"woo_projects_progress"},
+];
+
+const FUNDAMENTOS = [
+  "Diferencia entre producto simple y variable", "Qué es una zona de envío",
+  "SKU y su propósito", "Estados de un pedido (pendiente, procesando, completado)",
+  "Diferencia entre cupón de monto fijo y porcentaje", "Qué es el modo sandbox de una pasarela de pago",
+  "Producto virtual vs descargable", "Impuestos incluidos vs excluidos en el precio",
+  "Qué es un carrito abandonado", "Diferencia entre upsell y cross-sell",
+  "Atributos vs variaciones de producto", "Página Mi Cuenta y su propósito",
+  "Webhooks de pasarelas de pago", "PCI DSS — qué implica para una tienda",
+  "Stock de inventario y gestión de backorders", "Reembolsos parciales vs totales",
+  "Qué es un producto agrupado (grouped product)", "Diferencia entre WooCommerce y una plataforma SaaS como Shopify"
+];
+
+function loadModuleProgress() {
+  let totalDone = 0, totalItems = 0;
+  MODULOS.forEach(m => {
+    const fill = document.querySelector(`[data-key="${m.key}"]`);
+    const label = document.querySelector(`[data-label="${m.key}"]`);
+    if (!fill) return;
+    const total = parseInt(fill.dataset.total);
+    let done = 0;
+    try {
+      const saved = JSON.parse(localStorage.getItem(m.key) || '{}');
+      done = Object.keys(saved).filter(k => saved[k]).length;
+    } catch(e) {}
+    const pct = total > 0 ? Math.round((done/total)*100) : 0;
+    fill.style.width = pct + '%';
+    if (label) label.textContent = `${done} / ${total} completados`;
+    totalDone += done; totalItems += total;
+  });
+  const globalPct = totalItems > 0 ? Math.round((totalDone/totalItems)*100) : 0;
+  document.getElementById('stat-progress').textContent = globalPct + '%';
+}
+
+function renderChecklist() {
+  const cont = document.getElementById('checklist');
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem('woo_fundamentos') || '{}'); } catch(e) {}
+  FUNDAMENTOS.forEach((texto, i) => {
+    const div = document.createElement('div');
+    div.className = 'check-item' + (saved[i] ? ' done' : '');
+    div.innerHTML = `<div class="check-box">✓</div><span>${texto}</span>`;
+    div.onclick = () => {
+      div.classList.toggle('done');
+      saved[i] = div.classList.contains('done');
+      try { localStorage.setItem('woo_fundamentos', JSON.stringify(saved)); } catch(e) {}
+    };
+    cont.appendChild(div);
+  });
+}
+
+function toggleTheme() {
+  const h = document.documentElement;
+  h.setAttribute('data-theme', h.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  try { localStorage.setItem('woo_academy_theme', h.getAttribute('data-theme')); } catch(e) {}
+}
+
+// Notas
+const notas = document.getElementById('notas');
+try { notas.value = localStorage.getItem('woo_notas') || ''; } catch(e) {}
+notas.addEventListener('input', () => { try { localStorage.setItem('woo_notas', notas.value); } catch(e) {} });
+
+// Búsqueda
+const SEARCH_INDEX = [
+  {label:"Instalación de WooCommerce", tag:"Core", url:"modules/woocommerce-core-module.html"},
+  {label:"Asistente de configuración inicial", tag:"Core", url:"modules/woocommerce-core-module.html"},
+  {label:"Producto simple vs variable", tag:"Catálogo", url:"modules/catalogo-productos-module.html"},
+  {label:"Atributos y variaciones", tag:"Catálogo", url:"modules/catalogo-productos-module.html"},
+  {label:"Zonas de envío", tag:"Envíos", url:"modules/precios-impuestos-envios-module.html"},
+  {label:"Configuración de impuestos", tag:"Impuestos", url:"modules/precios-impuestos-envios-module.html"},
+  {label:"Stripe — configuración", tag:"Pagos", url:"modules/pasarelas-pago-module.html"},
+  {label:"Mercado Pago", tag:"Pagos", url:"modules/pasarelas-pago-module.html"},
+  {label:"Checkout de un paso", tag:"Checkout", url:"modules/checkout-carrito-module.html"},
+  {label:"Carrito abandonado", tag:"Checkout", url:"modules/checkout-carrito-module.html"},
+  {label:"WooCommerce Builder de Elementor", tag:"Diseño", url:"modules/diseno-tienda-module.html"},
+  {label:"Flatsome", tag:"Temas", url:"modules/temas-woocommerce-module.html"},
+  {label:"Estados de pedido", tag:"Pedidos", url:"modules/pedidos-clientes-module.html"},
+  {label:"Reembolsos", tag:"Pedidos", url:"modules/pedidos-clientes-module.html"},
+  {label:"Cupones de descuento", tag:"Marketing", url:"modules/marketing-ventas-module.html"},
+  {label:"Upsells y cross-sells", tag:"Marketing", url:"modules/marketing-ventas-module.html"},
+  {label:"Schema de producto", tag:"SEO", url:"modules/seo-performance-ecommerce-module.html"},
+  {label:"PCI DSS", tag:"Seguridad", url:"modules/seguridad-cumplimiento-module.html"},
+  {label:"Tienda de moda", tag:"Proyecto", url:"modules/proyectos-module.html"},
+  {label:"Productos digitales/descargables", tag:"Proyecto", url:"modules/proyectos-module.html"},
+  {label:"Tarifas freelance e-commerce", tag:"Recursos", url:"modules/recursos-module.html"},
+];
+
+function openSearch() {
+  document.getElementById('search-modal').classList.add('open');
+  document.getElementById('search-input').value = '';
+  document.getElementById('search-input').focus();
+  renderResults(SEARCH_INDEX);
+}
+function closeSearch() { document.getElementById('search-modal').classList.remove('open'); }
+function renderResults(items) {
+  const cont = document.getElementById('search-results');
+  cont.innerHTML = '';
+  items.slice(0, 20).forEach(item => {
+    const div = document.createElement('div');
+    div.className = 'search-result';
+    div.innerHTML = `<span>${item.label}</span><span class="search-result-tag">${item.tag}</span>`;
+    div.onclick = () => window.location.href = item.url;
+    cont.appendChild(div);
+  });
+}
+document.getElementById('search-input').addEventListener('input', (e) => {
+  const q = e.target.value.toLowerCase();
+  renderResults(SEARCH_INDEX.filter(i => i.label.toLowerCase().includes(q) || i.tag.toLowerCase().includes(q)));
+});
+document.addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 'k') { e.preventDefault(); openSearch(); }
+  if (e.key === 'Escape') closeSearch();
+});
+document.getElementById('search-modal').addEventListener('click', (e) => {
+  if (e.target.id === 'search-modal') closeSearch();
+});
+
+try { const t = localStorage.getItem('woo_academy_theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch(e) {}
+renderChecklist();
+loadModuleProgress();
+</script>
+</body>
+</html>

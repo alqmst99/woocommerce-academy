@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gestión de Pedidos & Clientes — WooCommerce TechAcademy Pro</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+
+:root[data-theme="dark"] {
+  --bg:#0a0d10;--bg2:#0d1216;--bg3:#111820;--bg4:#161f28;
+  --border:#1a2530;--border2:#28394a;
+  --t1:#e8f0f4;--t2:#7a94a8;--t3:#3a5568;
+  --acc:#5b8def;--acc2:#47a248;
+  --green:#47a248;--orange:#ff8a3d;--red:#e35d5d;
+  --yellow:#ffd43b;--purple:#b39ddb;--cyan:#4dd0e1;--blue:#4b8bbe;
+  --code-bg:#080b0d;--code-border:#1a2530;
+}
+:root[data-theme="light"] {
+  --bg:#f0f5f8;--bg2:#ffffff;--bg3:#ffffff;--bg4:#e6eef4;
+  --border:#c8d8e4;--border2:#a8c0d4;
+  --t1:#0a1520;--t2:#2a4a5a;--t3:#5a7a8a;
+  --acc:#2a56b8;--acc2:#2e7d32;
+  --green:#2e7d32;--orange:#c05a1d;--red:#c62828;
+  --yellow:#a8791f;--purple:#6a4a9e;--cyan:#0e7c8a;--blue:#2f6690;
+  --code-bg:#0a1520;--code-border:#1a2530;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t1);line-height:1.7;display:flex}
+
+#toc{width:260px;min-height:100vh;background:var(--bg2);border-right:1px solid var(--border);position:fixed;top:0;left:0;bottom:0;overflow-y:auto;z-index:100;transition:transform .3s;display:flex;flex-direction:column}
+.toc-header{padding:18px 16px 12px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--bg2);z-index:2}
+.toc-back{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--t2);text-decoration:none;margin-bottom:10px;transition:color .15s}
+.toc-back:hover{color:var(--acc)}
+.toc-module-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:var(--t1)}
+.toc-progress-wrap{margin-top:10px}
+.toc-progress-label{display:flex;justify-content:space-between;font-size:10px;color:var(--t3);margin-bottom:4px;font-family:'JetBrains Mono',monospace}
+.toc-progress-bar{height:3px;background:var(--border);border-radius:2px;overflow:hidden}
+.toc-progress-fill{height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:2px;transition:width .4s ease}
+.toc-list{padding:8px;flex:1}
+.toc-section{font-size:10px;font-weight:600;color:var(--t3);letter-spacing:1.2px;text-transform:uppercase;padding:10px 8px 4px}
+.toc-item{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:7px;font-size:12.5px;color:var(--t2);cursor:pointer;text-decoration:none;transition:all .15s;margin-bottom:1px;position:relative}
+.toc-item:hover{background:var(--bg4);color:var(--t1)}
+.toc-item.active{background:rgba(91,141,239,.12);color:var(--acc)}
+.toc-item.active::before{content:'';position:absolute;left:0;top:20%;height:60%;width:3px;background:var(--acc);border-radius:0 3px 3px 0}
+.toc-check{width:14px;height:14px;flex-shrink:0;border:1.5px solid var(--border2);border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:8px;color:transparent;transition:all .2s}
+.toc-item.done .toc-check{background:var(--green);border-color:var(--green);color:#fff}
+.toc-footer{padding:12px 16px;border-top:1px solid var(--border);display:flex;gap:8px}
+.toc-btn{flex:1;padding:6px;border-radius:6px;border:1px solid var(--border);background:var(--bg4);color:var(--t2);font-size:11px;cursor:pointer;font-family:inherit;transition:all .15s;text-align:center}
+.toc-btn:hover{border-color:var(--acc);color:var(--acc)}
+
+#main{margin-left:260px;flex:1;min-height:100vh}
+#topbar{position:sticky;top:0;z-index:50;background:var(--bg2);border-bottom:1px solid var(--border);padding:0 32px;height:52px;display:flex;align-items:center;justify-content:space-between}
+.topbar-left{display:flex;align-items:center;gap:10px}
+.breadcrumb{font-size:12px;color:var(--t2);font-family:'JetBrains Mono',monospace}
+.breadcrumb a{color:var(--acc);text-decoration:none}
+.topbar-right{display:flex;gap:8px}
+.tb-btn{background:var(--bg4);border:1px solid var(--border);border-radius:7px;padding:5px 12px;font-size:12px;color:var(--t2);cursor:pointer;font-family:inherit;transition:all .15s;display:flex;align-items:center;gap:5px;text-decoration:none}
+.tb-btn:hover{border-color:var(--acc);color:var(--t1)}
+.hamburger{display:none;background:none;border:none;cursor:pointer;color:var(--t2);font-size:20px}
+
+#content{max-width:900px;margin:0 auto;padding:40px 32px 80px}
+.module-hero{margin-bottom:48px;padding-bottom:32px;border-bottom:1px solid var(--border)}
+.module-hero-label{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--acc);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+.module-hero h1{font-family:'Syne',sans-serif;font-size:40px;font-weight:800;line-height:1.1;margin-bottom:16px;background:linear-gradient(135deg,var(--t1) 0%,var(--t2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.module-hero p{font-size:16px;color:var(--t2);max-width:680px;line-height:1.7}
+.module-meta-row{display:flex;gap:16px;flex-wrap:wrap;margin-top:20px}
+.meta-chip{background:var(--bg4);border:1px solid var(--border);border-radius:20px;padding:4px 14px;font-size:12px;color:var(--t2)}
+
+.topic-section{margin-bottom:64px;scroll-margin-top:70px}
+.topic-section h2{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:var(--t1);margin-bottom:8px;display:flex;align-items:center;gap:12px}
+.section-num{font-size:12px;color:var(--acc);font-family:'JetBrains Mono',monospace;background:rgba(91,141,239,.08);border:1px solid rgba(91,141,239,.2);border-radius:4px;padding:2px 8px}
+.topic-divider{height:1px;background:var(--border);margin-bottom:24px}
+p{color:var(--t2);margin-bottom:14px;font-size:14.5px;line-height:1.8}
+strong{color:var(--t1);font-weight:600}
+ul,ol{color:var(--t2);padding-left:22px;margin-bottom:14px}
+li{margin-bottom:6px;font-size:14.5px;line-height:1.7}
+li::marker{color:var(--acc)}
+code{font-family:'JetBrains Mono',monospace;font-size:12.5px;background:var(--bg4);border:1px solid var(--border);border-radius:4px;padding:1px 6px;color:var(--cyan)}
+
+.box{border-radius:10px;padding:16px 20px;margin:16px 0 20px;border-left:3px solid;font-size:14px}
+.box-info{background:rgba(100,181,246,.07);border-color:var(--blue)}
+.box-warn{background:rgba(255,138,61,.07);border-color:var(--orange)}
+.box-danger{background:rgba(227,93,93,.07);border-color:var(--red)}
+.box-success{background:rgba(71,162,72,.07);border-color:var(--green)}
+.box-note{background:rgba(77,208,225,.07);border-color:var(--cyan)}
+.box-title{font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px;font-family:'JetBrains Mono',monospace}
+.box-info .box-title{color:var(--blue)}
+.box-warn .box-title{color:var(--orange)}
+.box-danger .box-title{color:var(--red)}
+.box-success .box-title{color:var(--green)}
+.box-note .box-title{color:var(--cyan)}
+
+table{width:100%;border-collapse:collapse;margin:16px 0 20px;font-size:13.5px}
+th{background:var(--bg4);border:1px solid var(--border);padding:10px 14px;text-align:left;font-weight:600;color:var(--t1);font-family:'Syne',sans-serif;font-size:13px}
+td{border:1px solid var(--border);padding:9px 14px;color:var(--t2);vertical-align:top}
+tr:hover td{background:var(--bg4)}
+
+.status-badge{display:inline-block;padding:2px 10px;border-radius:12px;font-size:11px;font-weight:600;font-family:'JetBrains Mono',monospace}
+.status-pending{background:rgba(255,212,59,.15);color:var(--yellow)}
+.status-processing{background:rgba(91,141,239,.15);color:var(--blue)}
+.status-completed{background:rgba(71,162,72,.15);color:var(--green)}
+.status-cancelled{background:rgba(227,93,93,.15);color:var(--red)}
+.status-refunded{background:rgba(179,157,219,.15);color:var(--purple)}
+.status-failed{background:rgba(227,93,93,.15);color:var(--red)}
+.status-onhold{background:rgba(255,138,61,.15);color:var(--orange)}
+
+.interview-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.iq-card{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:14px;cursor:pointer;transition:border-color .2s}
+.iq-card:hover{border-color:var(--border2)}
+.iq-q{font-size:13px;color:var(--t1);font-weight:500;margin-bottom:0}
+.iq-a{font-size:12.5px;color:var(--t2);margin-top:8px;display:none;line-height:1.6}
+.iq-card.open .iq-a{display:block}
+.iq-card.open{border-color:var(--acc)}
+.iq-toggle{font-size:10px;color:var(--acc);margin-top:6px;display:block}
+
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+@media(max-width:960px){
+  #toc{transform:translateX(-100%)}
+  #toc.open{transform:translateX(0)}
+  #main{margin-left:0}
+  .hamburger{display:block}
+  #content{padding:24px 20px 60px}
+  .interview-grid{grid-template-columns:1fr}
+  .module-hero h1{font-size:28px}
+}
+#toc-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99}
+@media(max-width:960px){#toc-overlay.show{display:block}}
+:target{scroll-margin-top:70px}
+</style>
+</head>
+<body>
+
+<aside id="toc">
+  <div class="toc-header">
+    <a href="../index.html" class="toc-back">← Volver al Dashboard</a>
+    <div class="toc-module-title">📋 Pedidos & Clientes</div>
+    <div class="toc-progress-wrap">
+      <div class="toc-progress-label"><span>Progreso</span><span id="toc-pct">0%</span></div>
+      <div class="toc-progress-bar"><div class="toc-progress-fill" id="toc-fill"></div></div>
+    </div>
+  </div>
+  <nav class="toc-list">
+    <div class="toc-section">Estados de Pedido</div>
+    <a class="toc-item" href="#estados-panorama" data-id="t1"><div class="toc-check">✓</div>Estados de Pedido — Panorama</a>
+    <a class="toc-item" href="#ciclo-vida" data-id="t2"><div class="toc-check">✓</div>Ciclo de Vida de un Pedido</a>
+    <a class="toc-item" href="#cambiar-estados" data-id="t3"><div class="toc-check">✓</div>Cambios Manuales vs Automáticos</a>
+    <a class="toc-item" href="#notas-pedido" data-id="t4"><div class="toc-check">✓</div>Notas de Pedido</a>
+
+    <div class="toc-section">Operaciones</div>
+    <a class="toc-item" href="#facturacion" data-id="t5"><div class="toc-check">✓</div>Facturación</a>
+    <a class="toc-item" href="#reembolsos" data-id="t6"><div class="toc-check">✓</div>Reembolsos</a>
+    <a class="toc-item" href="#cancelacion" data-id="t7"><div class="toc-check">✓</div>Cancelación de Pedidos</a>
+    <a class="toc-item" href="#exportar-pedidos" data-id="t12"><div class="toc-check">✓</div>Exportar Pedidos</a>
+    <a class="toc-item" href="#bulk-actions" data-id="t14"><div class="toc-check">✓</div>Acciones Masivas</a>
+
+    <div class="toc-section">Clientes</div>
+    <a class="toc-item" href="#gestion-clientes" data-id="t8"><div class="toc-check">✓</div>Panel de Clientes</a>
+    <a class="toc-item" href="#segmentacion-clientes" data-id="t9"><div class="toc-check">✓</div>Segmentación de Clientes</a>
+    <a class="toc-item" href="#mi-cuenta-cliente" data-id="t10"><div class="toc-check">✓</div>Mi Cuenta — Vista del Cliente</a>
+    <a class="toc-item" href="#direcciones-multiples" data-id="t11"><div class="toc-check">✓</div>Direcciones Múltiples</a>
+    <a class="toc-item" href="#notificaciones-estado" data-id="t13"><div class="toc-check">✓</div>Notificaciones por Estado</a>
+    <a class="toc-item" href="#interviews" data-id="t15"><div class="toc-check">✓</div>Preguntas de Entrevista</a>
+  </nav>
+  <div class="toc-footer">
+    <button class="toc-btn" onclick="toggleTheme()">🌙 Tema</button>
+    <button class="toc-btn" onclick="markAllDone()">✅ Todo</button>
+    <button class="toc-btn" onclick="resetProgress()">↺ Reset</button>
+  </div>
+</aside>
+
+<div id="toc-overlay" onclick="closeToc()"></div>
+
+<main id="main">
+  <header id="topbar">
+    <div class="topbar-left">
+      <button class="hamburger" onclick="openToc()">☰</button>
+      <div class="breadcrumb"><a href="../index.html">WooCommerce TechAcademy</a> › Gestión de Pedidos & Clientes</div>
+    </div>
+    <div class="topbar-right">
+      <button class="tb-btn" onclick="toggleTheme()">🌙</button>
+      <a href="../index.html" class="tb-btn">← Dashboard</a>
+    </div>
+  </header>
+
+  <div id="content">
+
+    <div class="module-hero">
+      <div class="module-hero-label">Módulo 08 — El Día a Día de la Tienda</div>
+      <h1>Gestión de Pedidos & Clientes</h1>
+      <p>Más allá de construir la tienda, alguien tiene que OPERARLA — estados de pedido, reembolsos, facturación, y el panel donde los clientes gestionan su relación con el negocio. Este módulo cubre el trabajo operativo cotidiano que determina si una tienda funciona bien en producción, no solo en el lanzamiento.</p>
+      <div class="module-meta-row">
+        <span class="meta-chip">📖 15 temas</span>
+        <span class="meta-chip">⏱️ ~12 horas</span>
+        <span class="meta-chip">🎯 Intermedio</span>
+        <span class="meta-chip">📋 Operación de Tienda</span>
+      </div>
+    </div>
+
+    <!-- 1 -->
+    <section class="topic-section" id="estados-panorama">
+      <h2><span class="section-num">01</span>Estados de Pedido — Panorama</h2>
+      <div class="topic-divider"></div>
+
+      <table>
+        <tr><th>Estado</th><th>Significado</th></tr>
+        <tr><td><span class="status-badge status-pending">Pendiente de pago</span></td><td>Pedido creado, pero el pago aún no fue confirmado</td></tr>
+        <tr><td><span class="status-badge status-processing">Procesando</span></td><td>Pago confirmado, el pedido está siendo preparado/enviado</td></tr>
+        <tr><td><span class="status-badge status-onhold">En espera</span></td><td>Requiere acción manual (ej. confirmación de transferencia bancaria, Módulo 4)</td></tr>
+        <tr><td><span class="status-badge status-completed">Completado</span></td><td>El pedido fue entregado exitosamente</td></tr>
+        <tr><td><span class="status-badge status-cancelled">Cancelado</span></td><td>El pedido fue cancelado, por el cliente o el administrador</td></tr>
+        <tr><td><span class="status-badge status-refunded">Reembolsado</span></td><td>El dinero fue devuelto al cliente (total o parcial)</td></tr>
+        <tr><td><span class="status-badge status-failed">Fallido</span></td><td>El intento de pago fue rechazado (Módulo 4)</td></tr>
+      </table>
+
+      <div class="box box-info">
+        <div class="box-title">💡 El Estado Es la Fuente de Verdad de "Dónde Está" Cada Pedido</div>
+        <p style="margin:0">En cualquier momento dado, el estado de un pedido comunica INMEDIATAMENTE en qué punto del proceso se encuentra — fundamental tanto para el equipo interno (¿qué pedidos necesitan acción hoy?) como para el cliente (visible en su panel Mi Cuenta, tema 10).</p>
+      </div>
+    </section>
+
+    <!-- 2 -->
+    <section class="topic-section" id="ciclo-vida">
+      <h2><span class="section-num">02</span>Ciclo de Vida de un Pedido</h2>
+      <div class="topic-divider"></div>
+
+<pre style="background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:20px;font-size:13px;color:var(--t2);line-height:2">Cliente completa checkout
+  → <span class="status-badge status-pending">Pendiente de pago</span>
+  → Pasarela confirma el pago (webhook, Módulo 4)
+  → <span class="status-badge status-processing">Procesando</span>
+  → Administrador prepara/despacha el pedido
+  → <span class="status-badge status-completed">Completado</span> (marcado manualmente o automático según envío)</pre>
+
+      <div class="box box-note">
+        <div class="box-title">💡 No Todos los Pedidos Siguen Este Camino Lineal</div>
+        <p style="margin:0">Un pedido puede desviarse en cualquier punto — a Cancelado si el cliente se arrepiente antes del envío, a Reembolsado si hay una devolución posterior, o quedar en En Espera indefinidamente si un método de pago manual (transferencia) nunca se confirma. Entender que este es el camino TÍPICO, no el ÚNICO posible, es clave para gestionar pedidos reales.</p>
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section class="topic-section" id="cambiar-estados">
+      <h2><span class="section-num">03</span>Cambios Manuales vs Automáticos</h2>
+      <div class="topic-divider"></div>
+
+      <table>
+        <tr><th>Transición</th><th>Automática o Manual</th></tr>
+        <tr><td>Pendiente → Procesando</td><td>Automática (vía webhook de pasarela, Módulo 4)</td></tr>
+        <tr><td>Procesando → Completado</td><td>Frecuentemente MANUAL (el administrador confirma el despacho/entrega), aunque puede automatizarse con integraciones de transportista</td></tr>
+        <tr><td>Cualquier estado → Cancelado</td><td>Manual, por decisión del administrador o solicitud del cliente</td></tr>
+        <tr><td>Procesando/Completado → Reembolsado</td><td>Manual, iniciado desde el panel de pedido (Módulo 4, tema 14)</td></tr>
+      </table>
+    </section>
+
+    <!-- 4 -->
+    <section class="topic-section" id="notas-pedido">
+      <h2><span class="section-num">04</span>Notas de Pedido</h2>
+      <div class="topic-divider"></div>
+
+      <p>Cada pedido tiene un historial de <strong>notas</strong> — dos tipos distintos con propósitos diferentes:</p>
+
+      <ul>
+        <li><strong>Notas privadas</strong> — visibles SOLO para el equipo interno de la tienda (ej. "Cliente pidió cambiar la dirección de envío por teléfono")</li>
+        <li><strong>Notas al cliente</strong> — se envían automáticamente por email al cliente (ej. "Tu pedido fue despachado, número de seguimiento: XYZ123")</li>
+      </ul>
+
+      <div class="box box-warn">
+        <div class="box-title">⚠️ Confundir el Tipo de Nota Puede Filtrar Información Interna al Cliente</div>
+        <p style="margin:0">Escribir una nota interna sensible (ej. "Este cliente es problemático, verificar pago con cuidado") accidentalmente como "Nota al cliente" la enviaría DIRECTAMENTE por email a esa persona — verificar siempre qué tipo de nota se está agregando antes de guardar es un hábito operativo simple pero importante.</p>
+      </div>
+    </section>
+
+    <!-- 5 -->
+    <section class="topic-section" id="facturacion">
+      <h2><span class="section-num">05</span>Facturación</h2>
+      <div class="topic-divider"></div>
+
+      <p>WooCommerce base NO genera facturas fiscales formales automáticamente — requiere un plugin adicional específico según la jurisdicción del negocio.</p>
+
+      <ul>
+        <li>Plugins como "WooCommerce PDF Invoices" generan documentos descargables/enviables por email</li>
+        <li>Para requisitos de facturación fiscal FORMAL específicos de cada país (numeración correlativa, formatos exigidos por autoridad fiscal), frecuentemente se requiere integración con un sistema de facturación electrónica local específico de la jurisdicción</li>
+      </ul>
+
+      <div class="box box-warn">
+        <div class="box-title">⚠️ Requisitos de Facturación Fiscal Varían Radicalmente por País — Consultar con un Contador</div>
+        <p style="margin:0">Igual que con impuestos (Módulo 3), los requisitos ESPECÍFICOS de facturación fiscal (qué datos debe llevar, numeración, integración con sistemas de la autoridad fiscal local) son responsabilidad de determinación contable/legal, no una decisión técnica del desarrollador — la responsabilidad técnica es implementar CORRECTAMENTE el sistema que el contador/negocio determine necesario.</p>
+      </div>
+    </section>
+
+    <!-- 6 -->
+    <section class="topic-section" id="reembolsos">
+      <h2><span class="section-num">06</span>Reembolsos</h2>
+      <div class="topic-divider"></div>
+
+      <p>Retomando el aspecto técnico visto en el Módulo 4 — el proceso OPERATIVO completo de un reembolso:</p>
+
+      <ol>
+        <li>Cliente solicita devolución (vía email, formulario, o directamente desde Mi Cuenta si está habilitado)</li>
+        <li>Administrador verifica que la solicitud cumple la política de devoluciones del negocio</li>
+        <li>Abre el pedido → botón Reembolsar → especifica monto (Total o Parcial)</li>
+        <li>Si la pasarela soporta reembolso automático (Stripe), el dinero se devuelve directamente; si no, se procesa manualmente fuera de WooCommerce y se marca el estado manualmente</li>
+        <li>El cliente recibe notificación automática por email confirmando el reembolso</li>
+      </ol>
+
+      <div class="box box-note">
+        <div class="box-title">💡 Reembolso Parcial Es Útil para Descuentos Post-Venta o Devolución de Un Solo Ítem</div>
+        <p style="margin:0">Si un cliente devuelve SOLO uno de varios productos de un pedido, o se le ofrece un descuento parcial como compensación por un problema menor sin necesitar cancelar todo el pedido, el reembolso parcial permite devolver EXACTAMENTE el monto correspondiente sin afectar el resto del pedido.</p>
+      </div>
+    </section>
+
+    <!-- 7 -->
+    <section class="topic-section" id="cancelacion">
+      <h2><span class="section-num">07</span>Cancelación de Pedidos</h2>
+      <div class="topic-divider"></div>
+
+      <ul>
+        <li>Un pedido cancelado ANTES del despacho generalmente no requiere reembolso (si el pago aún no se completó) o requiere reembolso completo simple (si ya se pagó)</li>
+        <li>Definir una POLÍTICA clara de cancelación (¿hasta qué punto del proceso el cliente puede cancelar sin costo?) y comunicarla en una página de Términos accesible</li>
+        <li>WooCommerce restaura automáticamente el stock del producto al cancelar (si la gestión de stock está activa, Módulo 2)</li>
+      </ul>
+    </section>
+
+    <!-- 8 -->
+    <section class="topic-section" id="gestion-clientes">
+      <h2><span class="section-num">08</span>Panel de Clientes</h2>
+      <div class="topic-divider"></div>
+
+      <p>WooCommerce → Clientes (o Usuarios filtrados por rol "Cliente") muestra el listado completo de cuentas registradas, con historial de pedidos y gasto total por cliente.</p>
+
+      <ul>
+        <li>Ver el historial COMPLETO de pedidos de un cliente específico desde su perfil</li>
+        <li>Identificar clientes de ALTO VALOR (mayor gasto acumulado) para posible trato preferencial o campañas de fidelización (Módulo 9)</li>
+      </ul>
+    </section>
+
+    <!-- 9 -->
+    <section class="topic-section" id="segmentacion-clientes">
+      <h2><span class="section-num">09</span>Segmentación de Clientes</h2>
+      <div class="topic-divider"></div>
+
+      <table>
+        <tr><th>Segmento</th><th>Característica</th></tr>
+        <tr><td>Nuevo</td><td>Primera compra reciente, sin historial previo</td></tr>
+        <tr><td>Recurrente</td><td>Múltiples compras a lo largo del tiempo</td></tr>
+        <tr><td>VIP/Alto valor</td><td>Gasto acumulado significativamente por encima del promedio</td></tr>
+        <tr><td>Inactivo</td><td>No ha comprado en un período prolongado tras haber sido activo previamente</td></tr>
+      </table>
+
+      <div class="box box-success">
+        <div class="box-title">✅ La Segmentación Habilita Marketing Dirigido (Profundizado en el Módulo 9)</div>
+        <p style="margin:0">Identificar estos segmentos permite estrategias de marketing DIFERENCIADAS — un cupón especial para reactivar clientes inactivos, trato VIP para los de mayor valor, o una secuencia de bienvenida específica para clientes nuevos — en lugar de tratar a toda la base de clientes de forma idéntica.</p>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="topic-section" id="mi-cuenta-cliente">
+      <h2><span class="section-num">10</span>Mi Cuenta — Vista del Cliente</h2>
+      <div class="topic-divider"></div>
+
+      <p>Retomando la página "Mi Cuenta" (Módulo 1) desde la perspectiva de qué puede hacer el CLIENTE ahí:</p>
+
+      <ul>
+        <li><strong>Pedidos</strong> — historial completo, con estado actual visible de cada uno</li>
+        <li><strong>Descargas</strong> — para productos descargables comprados (Módulo 2)</li>
+        <li><strong>Direcciones</strong> — gestión de dirección de facturación/envío (tema 11)</li>
+        <li><strong>Detalles de la cuenta</strong> — email, contraseña, nombre</li>
+      </ul>
+    </section>
+
+    <!-- 11 -->
+    <section class="topic-section" id="direcciones-multiples">
+      <h2><span class="section-num">11</span>Direcciones Múltiples</h2>
+      <div class="topic-divider"></div>
+
+      <p>WooCommerce base permite UNA dirección de facturación y UNA de envío guardadas por cliente — para negocios donde los clientes necesitan MÚLTIPLES direcciones de envío guardadas (ej. enviar regalos a distintas personas), se requiere un plugin adicional como "Multiple Customer Addresses".</p>
+
+      <div class="box box-note">
+        <div class="box-title">💡 Evaluar si Esta Funcionalidad Es Realmente Necesaria para el Negocio Específico</div>
+        <p style="margin:0">No todos los negocios necesitan direcciones múltiples — para la mayoría de tiendas B2C estándar, una única dirección guardada es suficiente. Esta funcionalidad se vuelve relevante específicamente para negocios de regalos, floristerías, o B2B con múltiples sucursales de envío del mismo cliente corporativo.</p>
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section class="topic-section" id="exportar-pedidos">
+      <h2><span class="section-num">12</span>Exportar Pedidos</h2>
+      <div class="topic-divider"></div>
+
+      <p>WooCommerce → Pedidos → Exportar permite generar un CSV con todos los pedidos en un rango de fechas — útil para importar a sistemas de contabilidad externos o análisis en hojas de cálculo.</p>
+
+      <ul>
+        <li>Filtrar por rango de fechas y estado de pedido antes de exportar</li>
+        <li>Para integración CONTINUA (no solo exportación puntual) con sistemas contables/ERP externos, considerar la REST API vista en el Módulo 1</li>
+      </ul>
+    </section>
+
+    <!-- 13 -->
+    <section class="topic-section" id="notificaciones-estado">
+      <h2><span class="section-num">13</span>Notificaciones por Estado</h2>
+      <div class="topic-divider"></div>
+
+      <p>WooCommerce → Ajustes → Correos electrónicos permite personalizar CADA email automático enviado por cambio de estado — asunto, contenido, remitente.</p>
+
+      <table>
+        <tr><th>Email</th><th>Se dispara cuando</th></tr>
+        <tr><td>Nuevo pedido</td><td>Notifica al ADMINISTRADOR de un pedido recién creado</td></tr>
+        <tr><td>Pedido procesándose</td><td>Confirma al CLIENTE que el pago fue recibido</td></tr>
+        <tr><td>Pedido completado</td><td>Notifica al cliente que su pedido fue entregado/finalizado</td></tr>
+        <tr><td>Pedido cancelado/reembolsado</td><td>Notifica al cliente sobre el cambio correspondiente</td></tr>
+      </table>
+
+      <div class="box box-info">
+        <div class="box-title">💡 Personalizar Estos Emails con la Identidad de Marca Mejora la Experiencia Percibida</div>
+        <p style="margin:0">Los emails por defecto de WooCommerce son funcionales pero genéricos — personalizar el diseño (logo, colores, tono de voz de la marca) de estos correos transaccionales, que el cliente RECIBE Y LEE con alta probabilidad (a diferencia de emails de marketing), es una oportunidad de refuerzo de marca frecuentemente subestimada.</p>
+      </div>
+    </section>
+
+    <!-- 14 -->
+    <section class="topic-section" id="bulk-actions">
+      <h2><span class="section-num">14</span>Acciones Masivas</h2>
+      <div class="topic-divider"></div>
+
+      <p>El listado de Pedidos permite seleccionar MÚLTIPLES pedidos simultáneamente y aplicar una acción en lote — cambiar estado, exportar, imprimir.</p>
+
+      <div class="box box-success">
+        <div class="box-title">✅ Fundamental para Operar Eficientemente con Volumen Alto de Pedidos</div>
+        <p style="margin:0">Para una tienda con decenas o cientos de pedidos diarios, procesar cada uno individualmente sería inviable — dominar las acciones masivas (marcar múltiples pedidos como "Completado" tras un despacho grupal, por ejemplo) es esencial para la eficiencia operativa diaria de cualquier tienda con volumen real.</p>
+      </div>
+    </section>
+
+    <!-- 15 -->
+    <section class="topic-section" id="interviews">
+      <h2><span class="section-num">15</span>Preguntas de Entrevista</h2>
+      <div class="topic-divider"></div>
+
+      <div class="interview-grid">
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Cuál es la diferencia funcional entre una "nota privada" y una "nota al cliente" en un pedido de WooCommerce, y por qué es importante distinguirlas correctamente?</div>
+          <div class="iq-a">WooCommerce permite agregar dos tipos claramente diferenciados de notas o anotaciones textuales asociadas directamente a cualquier pedido específico dentro del panel de administración, cada uno con un propósito funcional y una audiencia de destino completamente distinta entre sí. Las notas privadas están diseñadas específicamente para uso exclusivamente interno del equipo administrativo de la tienda, permaneciendo completamente invisibles y sin ningún acceso posible para el cliente final asociado a ese pedido específico, resultando apropiadas para documentar información operativa interna relevante para el equipo (por ejemplo, observaciones específicas sobre alguna particularidad de ese pedido en cuestión, comunicaciones telefónicas mantenidas directamente con el cliente que no ameritan quedar documentadas formalmente por escrito hacia el cliente, o cualquier otra información de contexto operativo relevante únicamente para el personal interno del negocio). Las notas al cliente, en marcado contraste directo, están diseñadas específicamente para comunicarse activa y automáticamente HACIA el cliente final mediante el envío automático de un correo electrónico de notificación apenas se guarda esa nota específica en el sistema, resultando apropiadas específicamente para actualizaciones relevantes que el cliente genuinamente necesita o espera recibir directamente (como proporcionar un número de seguimiento específico de envío, o explicar brevemente algún cambio o retraso puntual relevante en su pedido particular). Distinguir correcta y cuidadosamente entre estos dos tipos de nota completamente distintos antes de guardar cualquier información específica resulta absolutamente crítico porque confundir accidentalmente el tipo correspondiente y agregar por error información que estaba genuinamente destinada únicamente para uso interno del equipo administrativo utilizando en cambio el campo específico de "nota al cliente" enviaría automáticamente esa información potencialmente sensible, inapropiada, o simplemente no destinada para el cliente directamente por correo electrónico hacia esa persona específica, generando consecuencias potencialmente embarazosas, poco profesionales, o incluso problemáticas para la relación comercial establecida con ese cliente particular, dependiendo específicamente de la naturaleza y sensibilidad real del contenido específico que se filtró accidentalmente de esa manera no intencionada.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Por qué es importante definir y comunicar claramente una política de cancelación de pedidos, en lugar de manejar cada solicitud de cancelación de forma completamente ad-hoc y caso por caso?</div>
+          <div class="iq-a">Establecer, documentar formalmente, y comunicar de forma clara, accesible, y consistente una política explícita de cancelación de pedidos (definiendo con precisión, por ejemplo, hasta qué punto específico del proceso completo de procesamiento del pedido un cliente determinado puede solicitar efectivamente su cancelación sin incurrir en ningún costo adicional asociado, o qué condiciones y circunstancias específicas aplicarían potencialmente para una cancelación solicitada después de que el pedido ya haya sido efectivamente despachado físicamente hacia su destino) proporciona múltiples beneficios operativos y de negocio tangibles y significativos en comparación con manejar cada situación individual y particular de cancelación de forma completamente improvisada, ad-hoc, y caso por caso sin ningún criterio previamente establecido y consistente. Primero, una política clara, explícita, y accesible públicamente establece expectativas realistas, precisas, y bien definidas para el cliente final desde el momento mismo en que decide realizar su compra inicial, reduciendo consecuentemente la probabilidad de generar disputas, conflictos, o malentendidos posteriores significativos cuando ese mismo cliente eventualmente solicita efectivamente cancelar su pedido específico en algún momento posterior del proceso. Segundo, una política consistente y uniformemente aplicada garantiza un tratamiento equitativo, justo, y predecible entre todos los distintos clientes de la tienda, evitando la situación problemática de que decisiones similares y comparables entre sí terminen siendo manejadas de forma completamente distinta e inconsistente según quién específico del equipo administrativo interno atienda esa solicitud particular en cada caso individual, o según el estado de ánimo particular del administrador en ese momento específico. Tercero, una política previamente bien definida y documentada formalmente acelera considerablemente el propio proceso interno de toma de decisiones operativas del equipo administrativo responsable, ya que no resulta necesario evaluar completamente desde cero cada solicitud individual de cancelación como si fuera un caso genuinamente único y sin ningún precedente aplicable, sino que en cambio existe ya un criterio claro y previamente establecido de referencia consistente para aplicar de forma directa y eficiente a cada situación específica que se presente. Finalmente, contar con esta política claramente definida, documentada, y publicada de forma accesible en una página específica de Términos y Condiciones proporciona adicionalmente una base sólida, clara, y defendible ante cualquier disputa potencial que eventualmente pudiera llegar a escalar más allá de una simple conversación directa con el cliente específico involucrado en esa situación particular.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Por qué personalizar el diseño de los emails transaccionales automáticos de WooCommerce (confirmación de pedido, notificación de envío) representa una oportunidad de refuerzo de marca frecuentemente subestimada?</div>
+          <div class="iq-a">Los correos electrónicos transaccionales automáticos que WooCommerce envía de forma predeterminada ante distintos eventos específicos del ciclo de vida completo de un pedido (como la confirmación inicial de que el pedido fue recibido y el pago correspondiente efectivamente procesado exitosamente, o la notificación posterior confirmando que ese mismo pedido ya fue despachado físicamente hacia su destino final) tienen consistentemente una tasa de apertura y lectura efectiva real considerablemente más alta y significativamente superior en comparación con la tasa de apertura típica y habitual que reciben los correos electrónicos de marketing promocional tradicionales enviados masivamente hacia listas completas de suscriptores, precisamente porque estos correos transaccionales específicos contienen información genuinamente relevante, esperada activamente, y de interés directo e inmediato para el destinatario específico en ese momento particular (el cliente quiere y necesita activamente saber con certeza si su pago específico fue efectivamente procesado correctamente, o cuándo exactamente puede esperar razonablemente recibir físicamente el producto que compró). Esta tasa de lectura efectiva significativamente más alta convierte a estos correos transaccionales específicos en una oportunidad de comunicación de marca genuinamente valiosa, de alto impacto potencial, y frecuentemente considerablemente subestimada por muchos negocios en la práctica, ya que el diseño visual predeterminado y genérico que WooCommerce utiliza por defecto para estos correos (tipografía estándar básica, sin ningún elemento visual distintivo específico de marca, careciendo por completo del logo específico del negocio o de su paleta de colores particular y reconocible) representa efectivamente una oportunidad perdida y desaprovechada de reforzar consistentemente la identidad visual de marca precisamente en uno de los puntos de contacto más frecuentes, más consistentemente vistos, y de mayor probabilidad real de lectura efectiva que ese cliente específico tendrá con el negocio en cuestión a lo largo de toda su relación comercial completa. Invertir el tiempo relativamente modesto y razonable necesario para personalizar apropiadamente estos correos específicos incorporando el logo distintivo del negocio, aplicando consistentemente su paleta de colores particular y reconocible, y adoptando además un tono de voz y estilo de comunicación coherente y consistente con el resto de la identidad de marca establecida en otras partes del sitio, transforma efectivamente lo que de otra manera sería simplemente una notificación funcional, genérica, y visualmente anodina, en una oportunidad adicional, valiosa, y de bajo costo relativo de reforzar consistentemente y de forma memorable la identidad visual distintiva de esa marca específica ante el cliente en un momento donde ese mismo cliente está genuinamente prestando atención activa y efectiva al contenido recibido.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Por qué la segmentación de clientes (nuevos, recurrentes, VIP, inactivos) es valiosa como base para estrategias de marketing, más allá de simplemente conocer estos datos por curiosidad?</div>
+          <div class="iq-a">Identificar y clasificar explícitamente a la base completa de clientes de una tienda determinada en distintos segmentos claramente diferenciados entre sí según su comportamiento específico de compra observado y documentado (por ejemplo, distinguiendo entre clientes genuinamente nuevos que recién realizaron su primera compra reciente sin ningún historial previo, clientes recurrentes que han demostrado consistentemente múltiples compras repetidas a lo largo de un período de tiempo determinado, clientes considerados de alto valor o VIP cuyo gasto total acumulado se encuentra significativamente por encima del promedio general observado entre el resto de la base completa de clientes, o clientes previamente activos que se han vuelto efectivamente inactivos tras un período prolongado sin realizar ninguna compra adicional) no representa únicamente un ejercicio de análisis de datos interesante por curiosidad general, sino que proporciona fundamentalmente la base estructural necesaria y directamente accionable para diseñar e implementar estrategias de marketing genuinamente DIFERENCIADAS y específicamente adaptadas a las características particulares, necesidades específicas, y comportamiento demostrado de cada segmento particular identificado, en lugar de aplicar indiscriminadamente el mismo mensaje genérico, la misma oferta promocional estándar, o el mismo enfoque de comunicación uniforme hacia absolutamente toda la base completa de clientes sin ninguna distinción relevante entre ellos. Por ejemplo, específicamente hacia el segmento particular de clientes previamente activos que se han vuelto efectivamente inactivos, resultaría estratégicamente apropiado y potencialmente muy efectivo diseñar una campaña específica de reactivación ofreciendo deliberadamente un cupón de descuento especial diseñado precisamente para incentivar su regreso activo hacia la tienda; hacia el segmento particular de clientes identificados específicamente como de alto valor o VIP, resultaría apropiado en cambio ofrecer un trato preferencial diferenciado (como acceso anticipado exclusivo a nuevos productos antes del lanzamiento general público, o descuentos exclusivos reservados específicamente para ese segmento particular) que reconozca y recompense apropiadamente su lealtad demostrada consistentemente y su valor económico superior aportado efectivamente al negocio; y hacia el segmento particular de clientes genuinamente nuevos, resultaría apropiado diseñar en cambio una secuencia específica de bienvenida cuidadosamente diseñada para presentar efectivamente la marca y sus valores distintivos, además de incentivar activamente esa segunda compra crítica que efectivamente convierte a un comprador ocasional y puntual en un cliente genuinamente recurrente de largo plazo. Esta capacidad de marketing genuinamente dirigido, segmentado, y específicamente adaptado a cada grupo particular identificado, en comparación con un enfoque uniforme, genérico, e indiferenciado aplicado indiscriminadamente hacia toda la base completa de clientes por igual, generalmente resulta en tasas de respuesta, conversión efectiva, y retorno de inversión en marketing considerablemente más altas y significativamente superiores, precisamente porque cada mensaje específico comunicado resulta genuinamente más relevante, pertinente, y adaptado a la situación particular específica de cada destinatario individual dentro de ese segmento correspondiente.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+</main>
+
+<script>
+const TODOS = document.querySelectorAll('.toc-item[data-id]').length;
+let done_count = 0;
+
+function loadProgress() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('pedidos_progress') || '{}');
+    document.querySelectorAll('.toc-item[data-id]').forEach(item => {
+      if (saved[item.dataset.id]) { item.classList.add('done'); done_count++; }
+    });
+    updateProgress();
+  } catch(e) {}
+}
+function saveProgress() {
+  const state = {};
+  document.querySelectorAll('.toc-item[data-id]').forEach(item => {
+    if (item.classList.contains('done')) state[item.dataset.id] = true;
+  });
+  try { localStorage.setItem('pedidos_progress', JSON.stringify(state)); } catch(e) {}
+}
+function updateProgress() {
+  const pct = TODOS > 0 ? Math.round((done_count / TODOS) * 100) : 0;
+  document.getElementById('toc-pct').textContent = pct + '%';
+  document.getElementById('toc-fill').style.width = pct + '%';
+}
+document.querySelectorAll('.toc-item[data-id]').forEach(item => {
+  item.addEventListener('click', () => {
+    if (!item.classList.contains('done')) { item.classList.add('done'); done_count++; saveProgress(); updateProgress(); }
+    closeToc();
+    document.querySelectorAll('.toc-item').forEach(i => i.classList.remove('active'));
+    item.classList.add('active');
+  });
+});
+function markAllDone() {
+  document.querySelectorAll('.toc-item[data-id]').forEach(i => i.classList.add('done'));
+  done_count = TODOS; saveProgress(); updateProgress();
+}
+function resetProgress() {
+  document.querySelectorAll('.toc-item[data-id]').forEach(i => i.classList.remove('done'));
+  done_count = 0; try { localStorage.removeItem('pedidos_progress'); } catch(e) {} updateProgress();
+}
+function toggleTheme() {
+  const h = document.documentElement;
+  h.setAttribute('data-theme', h.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  try { localStorage.setItem('woo_academy_theme', h.getAttribute('data-theme')); } catch(e) {}
+}
+function openToc() { document.getElementById('toc').classList.add('open'); document.getElementById('toc-overlay').classList.add('show'); }
+function closeToc() { document.getElementById('toc').classList.remove('open'); document.getElementById('toc-overlay').classList.remove('show'); }
+function toggleIQ(card) {
+  card.classList.toggle('open');
+  card.querySelector('.iq-toggle').textContent = card.classList.contains('open') ? '▼ Ocultar' : '▶ Ver respuesta';
+}
+const sections = document.querySelectorAll('.topic-section[id]');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      document.querySelectorAll('.toc-item').forEach(item => {
+        item.classList.toggle('active', item.getAttribute('href') === '#' + id);
+      });
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+sections.forEach(s => observer.observe(s));
+try { const t = localStorage.getItem('woo_academy_theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch(e) {}
+loadProgress();
+</script>
+</body>
+</html>

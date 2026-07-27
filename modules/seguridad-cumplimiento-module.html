@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seguridad & Cumplimiento — WooCommerce TechAcademy Pro</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+
+:root[data-theme="dark"] {
+  --bg:#0a0d10;--bg2:#0d1216;--bg3:#111820;--bg4:#161f28;
+  --border:#1a2530;--border2:#28394a;
+  --t1:#e8f0f4;--t2:#7a94a8;--t3:#3a5568;
+  --acc:#e35d5d;--acc2:#ff9a3d;
+  --green:#47a248;--orange:#ff8a3d;--red:#e35d5d;
+  --yellow:#ffd43b;--purple:#b39ddb;--cyan:#4dd0e1;--blue:#4b8bbe;
+  --code-bg:#080b0d;--code-border:#1a2530;
+}
+:root[data-theme="light"] {
+  --bg:#f0f5f8;--bg2:#ffffff;--bg3:#ffffff;--bg4:#e6eef4;
+  --border:#c8d8e4;--border2:#a8c0d4;
+  --t1:#0a1520;--t2:#2a4a5a;--t3:#5a7a8a;
+  --acc:#c62828;--acc2:#c05a1d;
+  --green:#2e7d32;--orange:#c05a1d;--red:#c62828;
+  --yellow:#a8791f;--purple:#6a4a9e;--cyan:#0e7c8a;--blue:#2f6690;
+  --code-bg:#0a1520;--code-border:#1a2530;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t1);line-height:1.7;display:flex}
+
+#toc{width:260px;min-height:100vh;background:var(--bg2);border-right:1px solid var(--border);position:fixed;top:0;left:0;bottom:0;overflow-y:auto;z-index:100;transition:transform .3s;display:flex;flex-direction:column}
+.toc-header{padding:18px 16px 12px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--bg2);z-index:2}
+.toc-back{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--t2);text-decoration:none;margin-bottom:10px;transition:color .15s}
+.toc-back:hover{color:var(--acc)}
+.toc-module-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:var(--t1)}
+.toc-progress-wrap{margin-top:10px}
+.toc-progress-label{display:flex;justify-content:space-between;font-size:10px;color:var(--t3);margin-bottom:4px;font-family:'JetBrains Mono',monospace}
+.toc-progress-bar{height:3px;background:var(--border);border-radius:2px;overflow:hidden}
+.toc-progress-fill{height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:2px;transition:width .4s ease}
+.toc-list{padding:8px;flex:1}
+.toc-section{font-size:10px;font-weight:600;color:var(--t3);letter-spacing:1.2px;text-transform:uppercase;padding:10px 8px 4px}
+.toc-item{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:7px;font-size:12.5px;color:var(--t2);cursor:pointer;text-decoration:none;transition:all .15s;margin-bottom:1px;position:relative}
+.toc-item:hover{background:var(--bg4);color:var(--t1)}
+.toc-item.active{background:rgba(227,93,93,.1);color:var(--acc)}
+.toc-item.active::before{content:'';position:absolute;left:0;top:20%;height:60%;width:3px;background:var(--acc);border-radius:0 3px 3px 0}
+.toc-check{width:14px;height:14px;flex-shrink:0;border:1.5px solid var(--border2);border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:8px;color:transparent;transition:all .2s}
+.toc-item.done .toc-check{background:var(--green);border-color:var(--green);color:#fff}
+.toc-footer{padding:12px 16px;border-top:1px solid var(--border);display:flex;gap:8px}
+.toc-btn{flex:1;padding:6px;border-radius:6px;border:1px solid var(--border);background:var(--bg4);color:var(--t2);font-size:11px;cursor:pointer;font-family:inherit;transition:all .15s;text-align:center}
+.toc-btn:hover{border-color:var(--acc);color:var(--acc)}
+
+#main{margin-left:260px;flex:1;min-height:100vh}
+#topbar{position:sticky;top:0;z-index:50;background:var(--bg2);border-bottom:1px solid var(--border);padding:0 32px;height:52px;display:flex;align-items:center;justify-content:space-between}
+.topbar-left{display:flex;align-items:center;gap:10px}
+.breadcrumb{font-size:12px;color:var(--t2);font-family:'JetBrains Mono',monospace}
+.breadcrumb a{color:var(--acc);text-decoration:none}
+.topbar-right{display:flex;gap:8px}
+.tb-btn{background:var(--bg4);border:1px solid var(--border);border-radius:7px;padding:5px 12px;font-size:12px;color:var(--t2);cursor:pointer;font-family:inherit;transition:all .15s;display:flex;align-items:center;gap:5px;text-decoration:none}
+.tb-btn:hover{border-color:var(--acc);color:var(--t1)}
+.hamburger{display:none;background:none;border:none;cursor:pointer;color:var(--t2);font-size:20px}
+
+#content{max-width:900px;margin:0 auto;padding:40px 32px 80px}
+.module-hero{margin-bottom:48px;padding-bottom:32px;border-bottom:1px solid var(--border)}
+.module-hero-label{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--acc);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+.module-hero h1{font-family:'Syne',sans-serif;font-size:40px;font-weight:800;line-height:1.1;margin-bottom:16px;background:linear-gradient(135deg,var(--t1) 0%,var(--t2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.module-hero p{font-size:16px;color:var(--t2);max-width:680px;line-height:1.7}
+.module-meta-row{display:flex;gap:16px;flex-wrap:wrap;margin-top:20px}
+.meta-chip{background:var(--bg4);border:1px solid var(--border);border-radius:20px;padding:4px 14px;font-size:12px;color:var(--t2)}
+
+.topic-section{margin-bottom:64px;scroll-margin-top:70px}
+.topic-section h2{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:var(--t1);margin-bottom:8px;display:flex;align-items:center;gap:12px}
+.section-num{font-size:12px;color:var(--acc);font-family:'JetBrains Mono',monospace;background:rgba(227,93,93,.08);border:1px solid rgba(227,93,93,.2);border-radius:4px;padding:2px 8px}
+.topic-divider{height:1px;background:var(--border);margin-bottom:24px}
+p{color:var(--t2);margin-bottom:14px;font-size:14.5px;line-height:1.8}
+strong{color:var(--t1);font-weight:600}
+ul,ol{color:var(--t2);padding-left:22px;margin-bottom:14px}
+li{margin-bottom:6px;font-size:14.5px;line-height:1.7}
+li::marker{color:var(--acc)}
+code{font-family:'JetBrains Mono',monospace;font-size:12.5px;background:var(--bg4);border:1px solid var(--border);border-radius:4px;padding:1px 6px;color:var(--cyan)}
+
+.box{border-radius:10px;padding:16px 20px;margin:16px 0 20px;border-left:3px solid;font-size:14px}
+.box-info{background:rgba(100,181,246,.07);border-color:var(--blue)}
+.box-warn{background:rgba(255,138,61,.07);border-color:var(--orange)}
+.box-danger{background:rgba(227,93,93,.07);border-color:var(--red)}
+.box-success{background:rgba(71,162,72,.07);border-color:var(--green)}
+.box-note{background:rgba(77,208,225,.07);border-color:var(--cyan)}
+.box-title{font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px;font-family:'JetBrains Mono',monospace}
+.box-info .box-title{color:var(--blue)}
+.box-warn .box-title{color:var(--orange)}
+.box-danger .box-title{color:var(--red)}
+.box-success .box-title{color:var(--green)}
+.box-note .box-title{color:var(--cyan)}
+
+table{width:100%;border-collapse:collapse;margin:16px 0 20px;font-size:13.5px}
+th{background:var(--bg4);border:1px solid var(--border);padding:10px 14px;text-align:left;font-weight:600;color:var(--t1);font-family:'Syne',sans-serif;font-size:13px}
+td{border:1px solid var(--border);padding:9px 14px;color:var(--t2);vertical-align:top}
+tr:hover td{background:var(--bg4)}
+
+.interview-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.iq-card{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:14px;cursor:pointer;transition:border-color .2s}
+.iq-card:hover{border-color:var(--border2)}
+.iq-q{font-size:13px;color:var(--t1);font-weight:500;margin-bottom:0}
+.iq-a{font-size:12.5px;color:var(--t2);margin-top:8px;display:none;line-height:1.6}
+.iq-card.open .iq-a{display:block}
+.iq-card.open{border-color:var(--acc)}
+.iq-toggle{font-size:10px;color:var(--acc);margin-top:6px;display:block}
+
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+@media(max-width:960px){
+  #toc{transform:translateX(-100%)}
+  #toc.open{transform:translateX(0)}
+  #main{margin-left:0}
+  .hamburger{display:block}
+  #content{padding:24px 20px 60px}
+  .interview-grid{grid-template-columns:1fr}
+  .module-hero h1{font-size:28px}
+}
+#toc-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99}
+@media(max-width:960px){#toc-overlay.show{display:block}}
+:target{scroll-margin-top:70px}
+</style>
+</head>
+<body>
+
+<aside id="toc">
+  <div class="toc-header">
+    <a href="../index.html" class="toc-back">← Volver al Dashboard</a>
+    <div class="toc-module-title">🔐 Seguridad & Cumplimiento</div>
+    <div class="toc-progress-wrap">
+      <div class="toc-progress-label"><span>Progreso</span><span id="toc-pct">0%</span></div>
+      <div class="toc-progress-bar"><div class="toc-progress-fill" id="toc-fill"></div></div>
+    </div>
+  </div>
+  <nav class="toc-list">
+    <div class="toc-section">Seguridad Técnica</div>
+    <a class="toc-item" href="#pci-niveles" data-id="t1"><div class="toc-check">✓</div>PCI DSS — Niveles de Cumplimiento</a>
+    <a class="toc-item" href="#hardening-tiendas" data-id="t2"><div class="toc-check">✓</div>Hardening para Tiendas</a>
+    <a class="toc-item" href="#proteccion-datos" data-id="t3"><div class="toc-check">✓</div>Protección de Datos de Clientes</a>
+
+    <div class="toc-section">Cumplimiento Legal</div>
+    <a class="toc-item" href="#gdpr-ecommerce" data-id="t4"><div class="toc-check">✓</div>GDPR para E-commerce</a>
+    <a class="toc-item" href="#politica-privacidad" data-id="t5"><div class="toc-check">✓</div>Política de Privacidad</a>
+    <a class="toc-item" href="#terminos-venta" data-id="t6"><div class="toc-check">✓</div>Términos y Condiciones de Venta</a>
+    <a class="toc-item" href="#politica-devoluciones" data-id="t7"><div class="toc-check">✓</div>Política de Devoluciones</a>
+    <a class="toc-item" href="#derecho-retracto" data-id="t8"><div class="toc-check">✓</div>Derecho de Retracto</a>
+
+    <div class="toc-section">Fraude y Disputas</div>
+    <a class="toc-item" href="#fraude-pago" data-id="t9"><div class="toc-check">✓</div>Protección contra Fraude</a>
+    <a class="toc-item" href="#chargebacks" data-id="t10"><div class="toc-check">✓</div>Chargebacks</a>
+
+    <div class="toc-section">Mantenimiento Continuo</div>
+    <a class="toc-item" href="#backups-ecommerce" data-id="t11"><div class="toc-check">✓</div>Backups para E-commerce</a>
+    <a class="toc-item" href="#auditoria-tiendas" data-id="t12"><div class="toc-check">✓</div>Auditoría de Seguridad</a>
+    <a class="toc-item" href="#plan-mantenimiento-woo" data-id="t13"><div class="toc-check">✓</div>Plan de Mantenimiento E-commerce</a>
+    <a class="toc-item" href="#interviews" data-id="t14"><div class="toc-check">✓</div>Preguntas de Entrevista</a>
+  </nav>
+  <div class="toc-footer">
+    <button class="toc-btn" onclick="toggleTheme()">🌙 Tema</button>
+    <button class="toc-btn" onclick="markAllDone()">✅ Todo</button>
+    <button class="toc-btn" onclick="resetProgress()">↺ Reset</button>
+  </div>
+</aside>
+
+<div id="toc-overlay" onclick="closeToc()"></div>
+
+<main id="main">
+  <header id="topbar">
+    <div class="topbar-left">
+      <button class="hamburger" onclick="openToc()">☰</button>
+      <div class="breadcrumb"><a href="../index.html">WooCommerce TechAcademy</a> › Seguridad & Cumplimiento</div>
+    </div>
+    <div class="topbar-right">
+      <button class="tb-btn" onclick="toggleTheme()">🌙</button>
+      <a href="../index.html" class="tb-btn">← Dashboard</a>
+    </div>
+  </header>
+
+  <div id="content">
+
+    <div class="module-hero">
+      <div class="module-hero-label">Módulo 11 — Confianza y Marco Legal</div>
+      <h1>Seguridad & Cumplimiento</h1>
+      <p>PCI DSS, GDPR, políticas legales obligatorias, y gestión de fraude/chargebacks — el marco de confianza y cumplimiento que separa una tienda profesional y sostenible de una expuesta a riesgos legales y financieros reales. Retoma y profundiza la seguridad general vista en la academia de WordPress, aplicada específicamente a los riesgos particulares del comercio electrónico.</p>
+      <div class="module-meta-row">
+        <span class="meta-chip">📖 14 temas</span>
+        <span class="meta-chip">⏱️ ~11 horas</span>
+        <span class="meta-chip">🎯 Avanzado</span>
+        <span class="meta-chip">🔐 PCI DSS / GDPR</span>
+      </div>
+    </div>
+
+    <!-- 1 -->
+    <section class="topic-section" id="pci-niveles">
+      <h2><span class="section-num">01</span>PCI DSS — Niveles de Cumplimiento</h2>
+      <div class="topic-divider"></div>
+
+      <p>Retomando la introducción del Módulo 4 — los <strong>SAQ</strong> (Self-Assessment Questionnaire) son los niveles de cumplimiento PCI DSS que una tienda debe completar, según CÓMO procesa los pagos.</p>
+
+      <table>
+        <tr><th>Nivel SAQ</th><th>Aplica cuando</th></tr>
+        <tr><td>SAQ A</td><td>El servidor NUNCA maneja datos de tarjeta directamente — todo se procesa vía tokenización del lado del cliente (Stripe.js, redirección a PayPal). El nivel más simple.</td></tr>
+        <tr><td>SAQ A-EP</td><td>La página de pago está alojada en el propio dominio pero el procesamiento efectivo ocurre externamente vía iframe/redirect</td></tr>
+        <tr><td>SAQ D</td><td>El servidor propio maneja/almacena datos de tarjeta directamente — el nivel más estricto y exigente, generalmente EVITADO por negocios pequeños/medianos</td></tr>
+      </table>
+
+      <div class="box box-success">
+        <div class="box-title">✅ Usar Stripe/PayPal con Tokenización Mantiene a la Mayoría de Tiendas en SAQ A</div>
+        <p style="margin:0">Siguiendo la configuración estándar recomendada en el Módulo 4 (Stripe con Stripe.js, PayPal Checkout), la enorme mayoría de tiendas de esta academia califican para el nivel MÁS SIMPLE de cumplimiento PCI DSS — evitar deliberadamente cualquier integración que requiera que el servidor propio maneje directamente números de tarjeta es la decisión arquitectónica correcta desde el diseño inicial del proyecto.</p>
+      </div>
+    </section>
+
+    <!-- 2 -->
+    <section class="topic-section" id="hardening-tiendas">
+      <h2><span class="section-num">02</span>Hardening para Tiendas</h2>
+      <div class="topic-divider"></div>
+
+      <p>Retomando el checklist de hardening de WordPress (visto en profundidad en esa academia) con consideraciones ADICIONALES específicas de e-commerce:</p>
+
+      <ul>
+        <li>2FA OBLIGATORIO para cualquier cuenta con acceso al panel de administración — con datos de clientes/pedidos en juego, esto no es opcional</li>
+        <li>Auditar regularmente QUÉ usuarios tienen acceso administrativo — empleados que ya no trabajan en el negocio deben perder acceso inmediatamente</li>
+        <li>Limitar permisos según necesidad real — un empleado que solo gestiona pedidos no necesita rol de Administrador completo</li>
+      </ul>
+    </section>
+
+    <!-- 3 -->
+    <section class="topic-section" id="proteccion-datos">
+      <h2><span class="section-num">03</span>Protección de Datos de Clientes</h2>
+      <div class="topic-divider"></div>
+
+      <p>Una tienda WooCommerce almacena datos personales significativos — nombres, direcciones, historial de compras, emails — que requieren protección apropiada.</p>
+
+      <ul>
+        <li>Verificar que los backups (tema 11) estén ENCRIPTADOS si se almacenan en servicios de terceros</li>
+        <li>Limitar el acceso a exportaciones de datos de clientes (Módulo 8) solo a personal que genuinamente lo necesita</li>
+        <li>Nunca compartir/vender datos de clientes a terceros sin consentimiento explícito — más allá de ser mala práctica, es ilegal en la mayoría de jurisdicciones con leyes de protección de datos</li>
+      </ul>
+    </section>
+
+    <!-- 4 -->
+    <section class="topic-section" id="gdpr-ecommerce">
+      <h2><span class="section-num">04</span>GDPR para E-commerce</h2>
+      <div class="topic-divider"></div>
+
+      <p>Retomando GDPR de la academia de WordPress, con consideraciones ESPECÍFICAS de e-commerce — una tienda recolecta datos considerablemente más sensibles que un sitio informativo simple.</p>
+
+      <ul>
+        <li><strong>Derecho de acceso</strong> — un cliente puede solicitar TODOS los datos que la tienda tiene sobre él (WooCommerce incluye herramientas nativas para exportar datos de un usuario específico)</li>
+        <li><strong>Derecho al olvido</strong> — un cliente puede solicitar la eliminación de sus datos (con excepciones legales, como registros fiscales obligatorios que deben conservarse por ley durante cierto período)</li>
+        <li><strong>Consentimiento explícito para marketing</strong> — retomando la distinción del Módulo 9 entre emails transaccionales y promocionales</li>
+      </ul>
+
+      <div class="box box-danger">
+        <div class="box-title">🚫 GDPR Aplica a Cualquier Negocio con Clientes Europeos, Independientemente de Dónde Esté el Negocio</div>
+        <p style="margin:0">Un negocio ubicado FUERA de la Unión Europea pero que vende a clientes europeos sigue estando sujeto a GDPR para esos clientes específicos — no es exclusivo de negocios europeos. Para tiendas con alcance internacional, verificar cumplimiento GDPR (y regulaciones equivalentes de otras regiones, como CCPA en California) con asesoría legal apropiada es responsabilidad seria, no un detalle técnico menor.</p>
+      </div>
+    </section>
+
+    <!-- 5 -->
+    <section class="topic-section" id="politica-privacidad">
+      <h2><span class="section-num">05</span>Política de Privacidad</h2>
+      <div class="topic-divider"></div>
+
+      <p>Una tienda de e-commerce requiere una Política de Privacidad considerablemente más DETALLADA que un sitio informativo simple, dado el volumen y sensibilidad de datos que recolecta.</p>
+
+      <ul>
+        <li>Qué datos se recolectan específicamente (nombre, dirección, historial de compra, datos de pago procesados por terceros)</li>
+        <li>Con QUÉ terceros se comparten datos (pasarela de pago, servicio de envío, plataforma de email marketing)</li>
+        <li>Cuánto tiempo se conservan los datos, y bajo qué circunstancias se eliminan</li>
+      </ul>
+
+      <div class="box box-note">
+        <div class="box-title">💡 WordPress Incluye una Plantilla Base — Personalizarla, No Dejarla Genérica</div>
+        <p style="margin:0">Ajustes → Privacidad de WordPress incluye una plantilla base de Política de Privacidad — pero esta plantilla genérica NO cubre automáticamente las especificidades de e-commerce del negocio (qué pasarelas específicas se usan, qué plugins de terceros procesan datos) — completar y personalizar este documento con el detalle real específico del negocio, idealmente con revisión legal, es responsabilidad del proyecto, no algo que se resuelve dejando la plantilla sin editar.</p>
+      </div>
+    </section>
+
+    <!-- 6 -->
+    <section class="topic-section" id="terminos-venta">
+      <h2><span class="section-num">06</span>Términos y Condiciones de Venta</h2>
+      <div class="topic-divider"></div>
+
+      <p>Distintos de la Política de Privacidad — los <strong>Términos y Condiciones de Venta</strong> establecen las reglas del contrato comercial entre la tienda y el cliente.</p>
+
+      <ul>
+        <li>Proceso de compra y confirmación de pedido</li>
+        <li>Métodos de pago aceptados y cuándo se considera efectivamente completado el pago</li>
+        <li>Responsabilidades sobre envío, plazos de entrega estimados, y qué ocurre ante retrasos</li>
+        <li>Limitaciones de responsabilidad del negocio (dentro de lo legalmente permitido en la jurisdicción correspondiente)</li>
+      </ul>
+    </section>
+
+    <!-- 7 -->
+    <section class="topic-section" id="politica-devoluciones">
+      <h2><span class="section-num">07</span>Política de Devoluciones</h2>
+      <div class="topic-divider"></div>
+
+      <p>Retomando el Módulo 8 desde la perspectiva LEGAL — la política de devoluciones/reembolsos frecuentemente tiene requisitos MÍNIMOS establecidos por ley (no completamente a discreción del negocio) según la jurisdicción.</p>
+
+      <ul>
+        <li>Muchas jurisdicciones EXIGEN un plazo mínimo de devolución para compras online (relacionado con el derecho de retracto, tema 8)</li>
+        <li>Condiciones del producto para aceptar devolución (empaque original, sin uso) deben comunicarse CLARAMENTE antes de la compra, no como sorpresa al momento de la solicitud</li>
+        <li>Excepciones legítimas (productos personalizados, perecederos, descargables ya accedidos) frecuentemente tienen tratamiento distinto — verificar qué aplica según jurisdicción y tipo de producto</li>
+      </ul>
+    </section>
+
+    <!-- 8 -->
+    <section class="topic-section" id="derecho-retracto">
+      <h2><span class="section-num">08</span>Derecho de Retracto</h2>
+      <div class="topic-divider"></div>
+
+      <p>El <strong>derecho de retracto</strong> (cooling-off period) es un plazo legal durante el cual un consumidor puede cancelar una compra online SIN necesitar justificación — obligatorio en muchas jurisdicciones, especialmente dentro de la Unión Europea (típicamente 14 días).</p>
+
+      <div class="box box-danger">
+        <div class="box-title">🚫 Este Es un Requisito LEGAL en Muchas Regiones, No una Cortesía Opcional del Negocio</div>
+        <p style="margin:0">A diferencia de una "política de devoluciones" que el negocio podría en teoría definir libremente, el derecho de retracto es frecuentemente una OBLIGACIÓN legal impuesta por regulación de protección al consumidor — no ofrecerlo cuando la ley lo exige expone al negocio a responsabilidad legal real. Confirmar los requisitos específicos vigentes en la jurisdicción del negocio con asesoría legal apropiada es esencial antes de definir la política de devoluciones final del sitio.</p>
+      </div>
+    </section>
+
+    <!-- 9 -->
+    <section class="topic-section" id="fraude-pago">
+      <h2><span class="section-num">09</span>Protección contra Fraude</h2>
+      <div class="topic-divider"></div>
+
+      <ul>
+        <li><strong>Verificación AVS</strong> (Address Verification System) — compara la dirección proporcionada con la registrada en el banco emisor de la tarjeta</li>
+        <li><strong>Verificación CVC/CVV</strong> — el código de seguridad de 3 dígitos, requerido por defecto en la mayoría de pasarelas modernas</li>
+        <li><strong>Herramientas de detección de fraude de la propia pasarela</strong> — Stripe Radar y sistemas equivalentes analizan patrones sospechosos automáticamente (múltiples intentos fallidos, IP inconsistente con la dirección declarada)</li>
+        <li><strong>Revisión manual de pedidos de alto valor</strong> o con patrones inusuales antes de despachar, especialmente para negocios sin historial extenso de datos de fraude propio</li>
+      </ul>
+    </section>
+
+    <!-- 10 -->
+    <section class="topic-section" id="chargebacks">
+      <h2><span class="section-num">10</span>Chargebacks</h2>
+      <div class="topic-divider"></div>
+
+      <p>Un <strong>chargeback</strong> (contracargo) ocurre cuando un cliente disputa un cargo directamente ante su banco/emisor de tarjeta, en lugar de solicitar un reembolso directamente al negocio — el banco puede revertir el pago, frecuentemente con una comisión adicional para el negocio.</p>
+
+      <ul>
+        <li><strong>Causas comunes</strong> — fraude genuino (tarjeta robada), pero también disputas legítimas de clientes insatisfechos que no lograron contactar al negocio para un reembolso normal</li>
+        <li><strong>Prevención</strong> — política de reembolsos clara y accesible, atención al cliente responsiva (reduce la necesidad del cliente de recurrir directamente al banco)</li>
+        <li><strong>Evidencia para disputar un chargeback</strong> — conservar registros de confirmación de entrega, comunicación con el cliente, y términos aceptados al momento de la compra</li>
+      </ul>
+
+      <div class="box box-warn">
+        <div class="box-title">⚠️ Una Tasa Alta de Chargebacks Puede Resultar en la Suspensión de la Cuenta de la Pasarela</div>
+        <p style="margin:0">Las pasarelas de pago (Módulo 4) monitorean activamente la tasa de chargebacks de cada negocio — una tasa consistentemente alta (frecuentemente por encima de 1%) puede resultar en penalizaciones, comisiones adicionales, o directamente la suspensión de la cuenta del negocio en esa pasarela. Mantener comunicación clara y procesos de reembolso accesibles (Módulo 8) reduce significativamente el riesgo de que clientes insatisfechos recurran directamente al chargeback en lugar de contactar al negocio primero.</p>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="topic-section" id="backups-ecommerce">
+      <h2><span class="section-num">11</span>Backups para E-commerce</h2>
+      <div class="topic-divider"></div>
+
+      <p>Retomando backups de la academia de WordPress, con frecuencia AJUSTADA según el volumen de actividad de la tienda.</p>
+
+      <table>
+        <tr><th>Volumen de pedidos</th><th>Frecuencia recomendada</th></tr>
+        <tr><td>Bajo (pocos pedidos diarios)</td><td>Backup diario es generalmente suficiente</td></tr>
+        <tr><td>Alto (decenas/cientos de pedidos diarios)</td><td>Backups más frecuentes (varias veces al día) para minimizar pérdida de datos de pedidos ante cualquier incidente</td></tr>
+      </table>
+
+      <div class="box box-danger">
+        <div class="box-title">🚫 Perder Pedidos Recientes en un Incidente Significa Perder Ventas Ya Confirmadas</div>
+        <p style="margin:0">A diferencia de un sitio de contenido donde perder unas horas de cambios menores es tolerable, perder PEDIDOS recientes en una tienda de alto volumen significa perder registros de transacciones YA cobradas al cliente — un problema operativo y potencialmente de disputa de pago serio. La frecuencia de backup debe escalar con el volumen real de actividad transaccional de la tienda.</p>
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section class="topic-section" id="auditoria-tiendas">
+      <h2><span class="section-num">12</span>Auditoría de Seguridad</h2>
+      <div class="topic-divider"></div>
+
+      <p>Una revisión de seguridad periódica ESPECÍFICA para tiendas debe verificar, además del checklist general de WordPress:</p>
+
+      <ul>
+        <li>Que las claves API de pasarelas de pago (Módulo 4) NO estén expuestas en código público o repositorios accesibles</li>
+        <li>Que los webhooks de pasarelas sigan funcionando correctamente (Módulo 4) — una revisión periódica evita descubrir el problema recién cuando un cliente reporta un pedido "atascado"</li>
+        <li>Que los plugins de e-commerce específicos (no solo los generales de WordPress) estén actualizados — extensiones de pago y envío frecuentemente reciben actualizaciones de seguridad críticas</li>
+      </ul>
+    </section>
+
+    <!-- 13 -->
+    <section class="topic-section" id="plan-mantenimiento-woo">
+      <h2><span class="section-num">13</span>Plan de Mantenimiento E-commerce</h2>
+      <div class="topic-divider"></div>
+
+      <p>Retomando los planes de mantenimiento recurrente de la academia de WordPress, con un nivel ADICIONAL específico para tiendas activas.</p>
+
+      <table>
+        <tr><th>Nivel</th><th>Incluye adicionalmente para e-commerce</th></tr>
+        <tr><td>E-commerce Básico</td><td>Todo lo del plan estándar de WordPress + verificación de webhooks de pago funcionando</td></tr>
+        <tr><td>E-commerce Estándar</td><td>+ monitoreo de tasa de chargebacks, revisión de catálogo (productos sin stock, precios), reporte de ventas mensual</td></tr>
+        <tr><td>E-commerce Premium</td><td>+ gestión activa de campañas de recuperación de carrito (Módulo 9), optimización continua de conversión, soporte prioritario ante incidentes de pago</td></tr>
+      </table>
+
+      <div class="box box-success">
+        <div class="box-title">✅ El Mantenimiento de E-commerce Justifica Tarifas Más Altas que un Sitio Informativo</div>
+        <p style="margin:0">Dado el mayor riesgo (transacciones reales, datos sensibles, cumplimiento legal) y complejidad operativa de una tienda activa, un plan de mantenimiento específico de e-commerce justifica tarifas mensuales considerablemente más altas que el mantenimiento de un sitio informativo estándar — comunicar claramente este valor diferenciado al ofrecer el servicio a clientes de tienda.</p>
+      </div>
+    </section>
+
+    <!-- 14 -->
+    <section class="topic-section" id="interviews">
+      <h2><span class="section-num">14</span>Preguntas de Entrevista</h2>
+      <div class="topic-divider"></div>
+
+      <div class="interview-grid">
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Qué diferencia fundamental determina si una tienda WooCommerce califica para el nivel SAQ A de cumplimiento PCI DSS, el más simple disponible?</div>
+          <div class="iq-a">El factor determinante fundamental y decisivo que establece si una tienda específica de comercio electrónico califica efectivamente para el nivel más simple, básico, y menos exigente de cumplimiento PCI DSS, denominado técnicamente SAQ A, radica precisamente en si el servidor propio de esa tienda en algún momento del flujo completo de procesamiento de una transacción llega efectivamente a "tocar", manejar directamente, procesar, o almacenar de cualquier forma, incluso temporal o transitoria, los datos sensibles reales y completos de la tarjeta de crédito o débito del cliente (específicamente el número completo de la tarjeta, su fecha de vencimiento asociada, y su código de seguridad CVC correspondiente). Cuando una tienda implementa correctamente su integración de pago utilizando tecnologías modernas de tokenización del lado del cliente como las que ofrece Stripe mediante Stripe.js (cubierto en profundidad en el módulo anterior específico de pasarelas de pago de esta misma academia), o alternativamente utiliza el modelo de redirección externa tradicional que caracteriza a PayPal Standard, los datos sensibles reales de la tarjeta del cliente se transmiten de forma segura y directa exclusivamente entre el navegador del propio cliente y los servidores externos seguros de la pasarela de pago correspondiente, sin pasar en ningún momento del proceso completo a través del servidor propio donde reside la instalación de WordPress y WooCommerce de esa tienda específica. Esta arquitectura técnica específica de "nunca tocar directamente los datos sensibles reales" es exactamente lo que permite calificar legítimamente para el nivel SAQ A, considerablemente más simple, menos exigente, y menos costoso de cumplir en términos de requisitos formales de auditoría y documentación de seguridad, en comparación directa con escenarios alternativos donde el servidor propio de la tienda sí procesara o almacenara directamente esos mismos datos sensibles de tarjeta en algún momento del flujo completo de la transacción, lo cual requeriría en cambio cumplir con niveles considerablemente más estrictos, exigentes, y costosos de implementar como SAQ D.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Por qué una tasa alta y sostenida de chargebacks puede resultar en consecuencias más allá de simplemente perder el monto de esa venta específica?</div>
+          <div class="iq-a">Un chargeback o contracargo ocurre específicamente cuando un cliente determinado, en lugar de contactar directamente al negocio vendedor para solicitar de forma normal un reembolso estándar por cualquier motivo particular, opta en cambio por disputar formalmente ese cargo específico directamente ante su propio banco o entidad emisora de la tarjeta utilizada, resultando frecuentemente en una reversión forzada del pago original hacia el cliente, generalmente acompañada además de una comisión o penalización financiera adicional que el negocio vendedor debe absorber directamente más allá de simplemente perder el monto original de esa venta específica particular. Sin embargo, las consecuencias potenciales más serias, significativas, y de mayor alcance de mantener consistentemente una tasa elevada y sostenida en el tiempo de chargebacks van considerablemente más allá del impacto financiero puntual y aislado de cada transacción individual específica revertida de esta manera. Las pasarelas de pago principales del mercado, como Stripe o PayPal, monitorean activa y continuamente la tasa proporcional de chargebacks que cada cuenta comercial específica de negocio genera efectivamente a lo largo del tiempo en relación con su volumen total de transacciones procesadas, ya que una tasa consistentemente elevada de chargebacks representa para la propia pasarela de pago una señal de riesgo considerablemente elevado asociado específicamente a esa cuenta comercial particular (pudiendo indicar potencialmente prácticas comerciales problemáticas del negocio, procesamiento genuino de actividad fraudulenta no detectada apropiadamente, o simplemente niveles insuficientes y problemáticos de satisfacción del cliente que generan disputas evitables). Cuando esta tasa de chargebacks específica de una cuenta comercial determinada supera consistentemente ciertos umbrales predefinidos internamente por la propia pasarela de pago (frecuentemente establecidos alrededor del uno por ciento del volumen total de transacciones procesadas, aunque el umbral exacto específico varía según cada pasarela particular), la pasarela de pago puede tomar acciones considerablemente más severas y de mayor impacto negativo para el negocio en cuestión más allá de simplemente absorber el costo puntual aislado de cada disputa específica individual, incluyendo potencialmente la imposición de comisiones adicionales significativamente más elevadas aplicadas de forma permanente hacia esa cuenta específica, restricciones operativas adicionales impuestas sobre el procesamiento normal de transacciones futuras, o en casos considerablemente más severos y extremos, la suspensión completa y definitiva de la propia cuenta comercial del negocio en esa pasarela de pago específica, eliminando efectivamente su capacidad completa de continuar procesando pagos a través de ese proveedor particular en el futuro.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Por qué GDPR puede aplicar a una tienda WooCommerce operada completamente fuera de la Unión Europea?</div>
+          <div class="iq-a">El Reglamento General de Protección de Datos, comúnmente conocido por sus siglas en inglés como GDPR, establece su ámbito específico de aplicación legal no basándose principalmente en la ubicación geográfica física donde el negocio vendedor específico se encuentra formalmente establecido, constituido legalmente, o donde opera físicamente sus instalaciones comerciales, sino que se basa en cambio fundamentalmente en la ubicación geográfica específica y la ciudadanía o residencia particular de los propios individuos cuyos datos personales están siendo efectivamente procesados por ese negocio en cuestión, independientemente de dónde ese negocio específico se encuentre formalmente ubicado o constituido legalmente. Esto significa en la práctica real y concreta que cualquier tienda de comercio electrónico determinada, sin importar en qué país específico esté formalmente constituida legalmente o desde qué ubicación geográfica física opere efectivamente sus operaciones comerciales cotidianas, que efectivamente venda productos o servicios a clientes específicos que residen dentro del territorio de la Unión Europea, y que en el proceso normal de esas transacciones comerciales recolecte, procese, almacene, o maneje de cualquier forma datos personales identificables correspondientes específicamente a esos clientes europeos particulares (información básica como nombres completos, direcciones físicas de envío, direcciones de correo electrónico, o cualquier otro dato personal identificable similar), queda efectivamente sujeta y obligada a cumplir con los requisitos específicos y las obligaciones legales correspondientes establecidas por GDPR específicamente en relación con el tratamiento de los datos personales de esos clientes europeos particulares, independientemente completamente de dónde ese negocio específico esté formalmente ubicado o constituido legalmente. Por esta razón fundamental, un negocio de comercio electrónico ubicado y operando completamente, por ejemplo, en algún país de Latinoamérica, que decide expandir su alcance comercial y efectivamente vende productos o servicios específicos hacia clientes ubicados dentro de la Unión Europea, necesita efectivamente cumplir apropiadamente con los requisitos específicos y las obligaciones correspondientes de GDPR en relación con el tratamiento de los datos personales de esos clientes europeos particulares que atiende comercialmente, a pesar de que ese mismo negocio específico no tenga absolutamente ninguna presencia física, operativa, o legal formal establecida dentro del territorio de la Unión Europea.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Por qué es importante que la frecuencia de backups de una tienda WooCommerce escale según el volumen real de pedidos procesados diariamente, en lugar de mantener una frecuencia fija independientemente del volumen?</div>
+          <div class="iq-a">A diferencia fundamental de un sitio de contenido puramente informativo donde el impacto real de perder algunas horas específicas de cambios y actualizaciones menores realizadas recientemente resulta generalmente tolerable, manejable, y de consecuencias relativamente limitadas y acotadas, en una tienda de comercio electrónico activa cada pedido individual específico procesado representa una transacción comercial genuinamente real y efectivamente concretada, donde dinero real y efectivo ya fue efectivamente cobrado directamente al cliente correspondiente, y existe consecuentemente una expectativa comercial legítima y completamente razonable por parte de ese cliente de que su pedido específico será efectivamente procesado, gestionado correctamente, y finalmente entregado según lo prometido y comprometido originalmente al momento de esa compra. Si ocurriera cualquier incidente técnico determinado (una falla específica del servidor de hosting, un problema de corrupción de la base de datos, o cualquier otro problema técnico similar) precisamente en el intervalo específico de tiempo transcurrido entre el momento del último backup completo realizado exitosamente y el momento exacto en que ese incidente técnico específico efectivamente ocurrió, absolutamente todos los pedidos nuevos procesados y completados durante ese intervalo intermedio específico de tiempo se perderían potencialmente de forma completa e irrecuperable, significando en la práctica real y concreta que el negocio perdería efectivamente todo registro administrativo interno de esas transacciones específicas ya cobradas exitosamente al cliente correspondiente, a pesar de que ese dinero específico ya fue efectivamente cobrado y procesado con éxito por la pasarela de pago correspondiente. Para una tienda que procesa efectivamente un volumen relativamente bajo y limitado de pedidos diarios (apenas unos pocos pedidos por día), un backup automático realizado con frecuencia diaria estándar resulta generalmente suficiente y apropiado, ya que la cantidad máxima potencial de pedidos que efectivamente podrían llegar a perderse en el peor escenario posible resulta razonablemente acotada, limitada, y manejable en términos prácticos. Sin embargo, para una tienda que procesa en cambio un volumen considerablemente más alto y significativo de pedidos diarios (potencialmente decenas o incluso cientos de pedidos individuales distintos procesados cada día), mantener esa misma frecuencia estándar de backup meramente diario expondría potencialmente al negocio al riesgo real y considerable de perder una cantidad significativamente mayor y más numerosa de pedidos específicos ya efectivamente confirmados y cobrados en caso de ocurrir cualquier incidente técnico determinado durante ese intervalo diario completo, justificando consecuentemente la necesidad práctica y operativamente razonable de implementar backups considerablemente más frecuentes (posiblemente ejecutados varias veces distintas a lo largo del mismo día) específicamente para minimizar de forma efectiva y proporcional la ventana temporal de exposición real ante la potencial pérdida de datos de pedidos ya efectivamente confirmados y procesados comercialmente.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+</main>
+
+<script>
+const TODOS = document.querySelectorAll('.toc-item[data-id]').length;
+let done_count = 0;
+
+function loadProgress() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('seguridad_woo_progress') || '{}');
+    document.querySelectorAll('.toc-item[data-id]').forEach(item => {
+      if (saved[item.dataset.id]) { item.classList.add('done'); done_count++; }
+    });
+    updateProgress();
+  } catch(e) {}
+}
+function saveProgress() {
+  const state = {};
+  document.querySelectorAll('.toc-item[data-id]').forEach(item => {
+    if (item.classList.contains('done')) state[item.dataset.id] = true;
+  });
+  try { localStorage.setItem('seguridad_woo_progress', JSON.stringify(state)); } catch(e) {}
+}
+function updateProgress() {
+  const pct = TODOS > 0 ? Math.round((done_count / TODOS) * 100) : 0;
+  document.getElementById('toc-pct').textContent = pct + '%';
+  document.getElementById('toc-fill').style.width = pct + '%';
+}
+document.querySelectorAll('.toc-item[data-id]').forEach(item => {
+  item.addEventListener('click', () => {
+    if (!item.classList.contains('done')) { item.classList.add('done'); done_count++; saveProgress(); updateProgress(); }
+    closeToc();
+    document.querySelectorAll('.toc-item').forEach(i => i.classList.remove('active'));
+    item.classList.add('active');
+  });
+});
+function markAllDone() {
+  document.querySelectorAll('.toc-item[data-id]').forEach(i => i.classList.add('done'));
+  done_count = TODOS; saveProgress(); updateProgress();
+}
+function resetProgress() {
+  document.querySelectorAll('.toc-item[data-id]').forEach(i => i.classList.remove('done'));
+  done_count = 0; try { localStorage.removeItem('seguridad_woo_progress'); } catch(e) {} updateProgress();
+}
+function toggleTheme() {
+  const h = document.documentElement;
+  h.setAttribute('data-theme', h.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  try { localStorage.setItem('woo_academy_theme', h.getAttribute('data-theme')); } catch(e) {}
+}
+function openToc() { document.getElementById('toc').classList.add('open'); document.getElementById('toc-overlay').classList.add('show'); }
+function closeToc() { document.getElementById('toc').classList.remove('open'); document.getElementById('toc-overlay').classList.remove('show'); }
+function toggleIQ(card) {
+  card.classList.toggle('open');
+  card.querySelector('.iq-toggle').textContent = card.classList.contains('open') ? '▼ Ocultar' : '▶ Ver respuesta';
+}
+const sections = document.querySelectorAll('.topic-section[id]');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      document.querySelectorAll('.toc-item').forEach(item => {
+        item.classList.toggle('active', item.getAttribute('href') === '#' + id);
+      });
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+sections.forEach(s => observer.observe(s));
+try { const t = localStorage.getItem('woo_academy_theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch(e) {}
+loadProgress();
+</script>
+</body>
+</html>

@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proyectos Vendibles — WooCommerce TechAcademy Pro</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+
+:root[data-theme="dark"] {
+  --bg:#0a0d10;--bg2:#0d1216;--bg3:#111820;--bg4:#161f28;
+  --border:#1a2530;--border2:#28394a;
+  --t1:#e8f0f4;--t2:#7a94a8;--t3:#3a5568;
+  --acc:#9b6dd6;--acc2:#43c98a;
+  --green:#47a248;--orange:#ff8a3d;--red:#e35d5d;
+  --yellow:#ffd43b;--purple:#b39ddb;--cyan:#4dd0e1;--blue:#4b8bbe;
+}
+:root[data-theme="light"] {
+  --bg:#f0f5f8;--bg2:#ffffff;--bg3:#ffffff;--bg4:#e6eef4;
+  --border:#c8d8e4;--border2:#a8c0d4;
+  --t1:#0a1520;--t2:#2a4a5a;--t3:#5a7a8a;
+  --acc:#6b3fa0;--acc2:#1e8a5f;
+  --green:#2e7d32;--orange:#c05a1d;--red:#c62828;
+  --yellow:#a8791f;--purple:#6a4a9e;--cyan:#0e7c8a;--blue:#2f6690;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t1);line-height:1.7;display:flex}
+
+#toc{width:260px;min-height:100vh;background:var(--bg2);border-right:1px solid var(--border);position:fixed;top:0;left:0;bottom:0;overflow-y:auto;z-index:100;transition:transform .3s;display:flex;flex-direction:column}
+.toc-header{padding:18px 16px 12px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--bg2);z-index:2}
+.toc-back{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--t2);text-decoration:none;margin-bottom:10px;transition:color .15s}
+.toc-back:hover{color:var(--acc)}
+.toc-module-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:var(--t1)}
+.toc-progress-wrap{margin-top:10px}
+.toc-progress-label{display:flex;justify-content:space-between;font-size:10px;color:var(--t3);margin-bottom:4px;font-family:'JetBrains Mono',monospace}
+.toc-progress-bar{height:3px;background:var(--border);border-radius:2px;overflow:hidden}
+.toc-progress-fill{height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:2px;transition:width .4s ease}
+.toc-list{padding:8px;flex:1}
+.toc-item{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:7px;font-size:12.5px;color:var(--t2);cursor:pointer;text-decoration:none;transition:all .15s;margin-bottom:1px;position:relative}
+.toc-item:hover{background:var(--bg4);color:var(--t1)}
+.toc-item.active{background:rgba(155,109,214,.1);color:var(--acc)}
+.toc-item.active::before{content:'';position:absolute;left:0;top:20%;height:60%;width:3px;background:var(--acc);border-radius:0 3px 3px 0}
+.toc-check{width:14px;height:14px;flex-shrink:0;border:1.5px solid var(--border2);border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:8px;color:transparent;transition:all .2s}
+.toc-item.done .toc-check{background:var(--green);border-color:var(--green);color:#fff}
+.toc-footer{padding:12px 16px;border-top:1px solid var(--border);display:flex;gap:8px}
+.toc-btn{flex:1;padding:6px;border-radius:6px;border:1px solid var(--border);background:var(--bg4);color:var(--t2);font-size:11px;cursor:pointer;font-family:inherit;transition:all .15s;text-align:center}
+.toc-btn:hover{border-color:var(--acc);color:var(--acc)}
+
+#main{margin-left:260px;flex:1;min-height:100vh}
+#topbar{position:sticky;top:0;z-index:50;background:var(--bg2);border-bottom:1px solid var(--border);padding:0 32px;height:52px;display:flex;align-items:center;justify-content:space-between}
+.topbar-left{display:flex;align-items:center;gap:10px}
+.breadcrumb{font-size:12px;color:var(--t2);font-family:'JetBrains Mono',monospace}
+.breadcrumb a{color:var(--acc);text-decoration:none}
+.topbar-right{display:flex;gap:8px}
+.tb-btn{background:var(--bg4);border:1px solid var(--border);border-radius:7px;padding:5px 12px;font-size:12px;color:var(--t2);cursor:pointer;font-family:inherit;transition:all .15s;display:flex;align-items:center;gap:5px;text-decoration:none}
+.tb-btn:hover{border-color:var(--acc);color:var(--t1)}
+.hamburger{display:none;background:none;border:none;cursor:pointer;color:var(--t2);font-size:20px}
+
+#content{max-width:900px;margin:0 auto;padding:40px 32px 80px}
+.module-hero{margin-bottom:48px;padding-bottom:32px;border-bottom:1px solid var(--border)}
+.module-hero-label{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--acc);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+.module-hero h1{font-family:'Syne',sans-serif;font-size:40px;font-weight:800;line-height:1.1;margin-bottom:16px;background:linear-gradient(135deg,var(--t1) 0%,var(--t2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.module-hero p{font-size:16px;color:var(--t2);max-width:680px;line-height:1.7}
+.module-meta-row{display:flex;gap:16px;flex-wrap:wrap;margin-top:20px}
+.meta-chip{background:var(--bg4);border:1px solid var(--border);border-radius:20px;padding:4px 14px;font-size:12px;color:var(--t2)}
+
+.topic-section{margin-bottom:40px;scroll-margin-top:70px}
+p{color:var(--t2);margin-bottom:14px;font-size:14.5px;line-height:1.8}
+strong{color:var(--t1);font-weight:600}
+ul{color:var(--t2);padding-left:22px;margin-bottom:14px}
+li{margin-bottom:6px;font-size:14.5px;line-height:1.7}
+li::marker{color:var(--acc)}
+code{font-family:'JetBrains Mono',monospace;font-size:12.5px;background:var(--bg4);border:1px solid var(--border);border-radius:4px;padding:1px 6px;color:var(--cyan)}
+
+.project-card{background:var(--bg3);border:1px solid var(--border);border-radius:14px;padding:28px}
+.project-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;gap:16px;flex-wrap:wrap}
+.project-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--t1)}
+.project-price{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#0a0d10;font-weight:700;font-size:12px;padding:5px 14px;border-radius:20px;white-space:nowrap}
+.project-stack{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.stack-chip{background:var(--bg4);border:1px solid var(--border);border-radius:6px;padding:3px 10px;font-size:11px;color:var(--cyan);font-family:'JetBrains Mono',monospace}
+.project-section-label{font-size:11px;font-weight:700;color:var(--acc2);text-transform:uppercase;letter-spacing:.8px;margin:16px 0 6px;font-family:'JetBrains Mono',monospace}
+
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+@media(max-width:960px){
+  #toc{transform:translateX(-100%)}
+  #toc.open{transform:translateX(0)}
+  #main{margin-left:0}
+  .hamburger{display:block}
+  #content{padding:24px 20px 60px}
+  .module-hero h1{font-size:28px}
+  .project-card{padding:20px}
+}
+#toc-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99}
+@media(max-width:960px){#toc-overlay.show{display:block}}
+:target{scroll-margin-top:70px}
+</style>
+</head>
+<body>
+
+<aside id="toc">
+  <div class="toc-header">
+    <a href="../index.html" class="toc-back">← Volver al Dashboard</a>
+    <div class="toc-module-title">💼 Proyectos Vendibles</div>
+    <div class="toc-progress-wrap">
+      <div class="toc-progress-label"><span>Progreso</span><span id="toc-pct">0%</span></div>
+      <div class="toc-progress-bar"><div class="toc-progress-fill" id="toc-fill"></div></div>
+    </div>
+  </div>
+  <nav class="toc-list">
+    <a class="toc-item" href="#proyecto-1" data-id="t1"><div class="toc-check">✓</div>1. Tienda de Moda</a>
+    <a class="toc-item" href="#proyecto-2" data-id="t2"><div class="toc-check">✓</div>2. Tienda Artesanal</a>
+    <a class="toc-item" href="#proyecto-3" data-id="t3"><div class="toc-check">✓</div>3. Productos Digitales</a>
+    <a class="toc-item" href="#proyecto-4" data-id="t4"><div class="toc-check">✓</div>4. Tienda por Suscripción</a>
+    <a class="toc-item" href="#proyecto-5" data-id="t5"><div class="toc-check">✓</div>5. Tienda B2B/Mayorista</a>
+    <a class="toc-item" href="#proyecto-6" data-id="t6"><div class="toc-check">✓</div>6. Electrónica/Tecnología</a>
+    <a class="toc-item" href="#proyecto-7" data-id="t7"><div class="toc-check">✓</div>7. Tienda Multiidioma</a>
+  </nav>
+  <div class="toc-footer">
+    <button class="toc-btn" onclick="toggleTheme()">🌙 Tema</button>
+    <button class="toc-btn" onclick="markAllDone()">✅ Todo</button>
+    <button class="toc-btn" onclick="resetProgress()">↺ Reset</button>
+  </div>
+</aside>
+
+<div id="toc-overlay" onclick="closeToc()"></div>
+
+<main id="main">
+  <header id="topbar">
+    <div class="topbar-left">
+      <button class="hamburger" onclick="openToc()">☰</button>
+      <div class="breadcrumb"><a href="../index.html">WooCommerce TechAcademy</a> › Proyectos Vendibles</div>
+    </div>
+    <div class="topbar-right">
+      <button class="tb-btn" onclick="toggleTheme()">🌙</button>
+      <a href="../index.html" class="tb-btn">← Dashboard</a>
+    </div>
+  </header>
+
+  <div id="content">
+
+    <div class="module-hero">
+      <div class="module-hero-label">Módulo 12 — De la Teoría al Negocio Real</div>
+      <h1>Proyectos Vendibles</h1>
+      <p>Siete tipos de tiendas WooCommerce completas, cada una con modelo de precio, stack técnico recomendado, y las decisiones específicas de scope que determinan un proyecto entregable a tiempo. Aplicá TODO lo visto en los 11 módulos anteriores en proyectos de e-commerce reales.</p>
+      <div class="module-meta-row">
+        <span class="meta-chip">📖 7 proyectos</span>
+        <span class="meta-chip">💼 Freelance / Agencia</span>
+        <span class="meta-chip">🎯 Todos los niveles</span>
+      </div>
+    </div>
+
+    <!-- PROYECTO 1 -->
+    <section class="topic-section" id="proyecto-1">
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-title">1. Tienda de Moda/Indumentaria</div>
+          <div class="project-price">$1500-5000</div>
+        </div>
+        <p>Catálogo de ropa con variaciones de talle/color, galería visual pulida, y experiencia de compra centrada en la presentación del producto — el tipo de tienda MÁS común en el mercado de e-commerce.</p>
+
+        <div class="project-stack">
+          <span class="stack-chip">Flatsome</span><span class="stack-chip">Productos Variables</span><span class="stack-chip">Stripe + Mercado Pago</span>
+        </div>
+
+        <div class="project-section-label">Por qué es vendible</div>
+        <p>La moda es uno de los verticales de e-commerce más grandes y establecidos — marcas emergentes necesitan constantemente presencia online profesional para competir, y el modelo de producto Variable (Módulo 2) resuelve exactamente la complejidad de talles/colores que este tipo de catálogo requiere.</p>
+
+        <div class="project-section-label">Scope de un MVP entregable</div>
+        <ul>
+          <li>Productos Variables con atributos globales Talle/Color correctamente configurados (Módulo 2)</li>
+          <li>Galería de producto con zoom (Módulo 6) — crítico para que el cliente evalúe textura/detalle sin poder tocar la prenda</li>
+          <li>Guía de talles accesible desde la ficha de producto (reduce devoluciones por talle incorrecto)</li>
+          <li>Checkout de un paso optimizado (Módulo 5) con Stripe + método de pago local relevante (Módulo 4)</li>
+        </ul>
+
+        <div class="project-section-label">Consideración crítica</div>
+        <p>La optimización de imágenes (Módulo 10) es especialmente crítica en este vertical — catálogos de moda tienden a acumular MUCHO peso visual, y la velocidad de carga afecta directamente la conversión en un rubro altamente competitivo.</p>
+      </div>
+    </section>
+
+    <!-- PROYECTO 2 -->
+    <section class="topic-section" id="proyecto-2">
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-title">2. Tienda Artesanal/Boutique</div>
+          <div class="project-price">$800-2500</div>
+        </div>
+        <p>Catálogo más acotado (decenas, no miles de productos) para emprendedores artesanales — cerámica, joyería hecha a mano, productos gourmet — donde la HISTORIA del producto y del creador importa tanto como el producto mismo.</p>
+
+        <div class="project-stack">
+          <span class="stack-chip">OceanWP</span><span class="stack-chip">Elementor</span><span class="stack-chip">Productos Simples</span>
+        </div>
+
+        <div class="project-section-label">Por qué es vendible</div>
+        <p>Emprendedores artesanales frecuentemente necesitan su PRIMERA presencia online profesional — proyectos más pequeños en scope que una tienda de moda grande, pero con alto valor percibido si el diseño transmite genuinamente la calidad artesanal del producto.</p>
+
+        <div class="project-section-label">Scope de un MVP entregable</div>
+        <ul>
+          <li>Página "Sobre el Artesano/Marca" con storytelling genuino — diferenciador clave en este vertical</li>
+          <li>Descripciones de producto escritas con cuidado (Módulo 2), no genéricas — el valor artesanal se comunica en el detalle</li>
+          <li>Catálogo más simple, sin necesidad de la complejidad de variaciones extensas de una tienda de moda</li>
+          <li>Reseñas con fotos habilitadas (Módulo 2) — prueba social especialmente valiosa para productos artesanales únicos</li>
+        </ul>
+
+        <div class="project-section-label">Extensión valiosa</div>
+        <p>Considerar integración con Instagram (feed embebido) dado que muchos negocios artesanales ya tienen presencia establecida ahí — conectar la tienda formal con esa audiencia existente aumenta el valor del proyecto.</p>
+      </div>
+    </section>
+
+    <!-- PROYECTO 3 -->
+    <section class="topic-section" id="proyecto-3">
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-title">3. Tienda de Productos Digitales</div>
+          <div class="project-price">$600-2000</div>
+        </div>
+        <p>Venta de ebooks, plantillas, software, cursos grabados, o cualquier producto 100% digital — sin logística de envío, con entrega automática instantánea tras la compra.</p>
+
+        <div class="project-stack">
+          <span class="stack-chip">Astra</span><span class="stack-chip">Productos Virtuales/Descargables</span><span class="stack-chip">Stripe</span>
+        </div>
+
+        <div class="project-section-label">Por qué es vendible</div>
+        <p>Creadores de contenido, educadores, y diseñadores independientes necesitan monetizar productos digitales sin depender de comisiones altas de marketplaces de terceros — WooCommerce da control total sobre precio, marca, y relación con el cliente que plataformas como Gumroad no ofrecen de la misma forma.</p>
+
+        <div class="project-section-label">Scope de un MVP entregable</div>
+        <ul>
+          <li>Productos configurados como Virtual + Descargable (Módulo 2)</li>
+          <li>Límite de descargas y caducidad configurados apropiadamente para prevenir compartir indebidamente el archivo</li>
+          <li>Checkout simplificado SIN pasos de envío (WooCommerce omite automáticamente esto para productos 100% virtuales, Módulo 5)</li>
+          <li>Página "Mis Descargas" en Mi Cuenta claramente accesible (Módulo 8)</li>
+        </ul>
+
+        <div class="project-section-label">Modelo de precio</div>
+        <p>Este proyecto es de scope técnico considerablemente MÁS SIMPLE que una tienda física (sin gestión de envíos/inventario físico) — precio más accesible, pero con margen para ofrecer el modelo de suscripciones (Módulo 4) si el negocio evoluciona hacia contenido recurrente.</p>
+      </div>
+    </section>
+
+    <!-- PROYECTO 4 -->
+    <section class="topic-section" id="proyecto-4">
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-title">4. Tienda por Suscripción</div>
+          <div class="project-price">$1500-4000</div>
+        </div>
+        <p>Modelo de "caja mensual" o servicio recurrente — el cliente se suscribe y recibe/accede automáticamente cada período, usando WooCommerce Subscriptions (Módulo 4).</p>
+
+        <div class="project-stack">
+          <span class="stack-chip">Astra</span><span class="stack-chip">WooCommerce Subscriptions</span><span class="stack-chip">Stripe (guardado de tarjeta)</span>
+        </div>
+
+        <div class="project-section-label">Por qué es vendible</div>
+        <p>El modelo de suscripción genera ingreso RECURRENTE y predecible para el negocio del cliente — un ángulo de negocio de alto valor que justifica un proyecto de mayor presupuesto, dado que la complejidad técnica de gestionar cobros recurrentes automáticos es genuinamente mayor que una tienda de venta única.</p>
+
+        <div class="project-section-label">Scope de un MVP entregable</div>
+        <ul>
+          <li>Configuración de WooCommerce Subscriptions con los ciclos de facturación correctos (mensual, trimestral, anual)</li>
+          <li>Gestión de reintentos de cobro fallido configurada apropiadamente (Módulo 4)</li>
+          <li>Panel de "Mi Suscripción" en Mi Cuenta donde el cliente puede pausar/cancelar/modificar (Módulo 8)</li>
+          <li>Comunicación clara de términos de cancelación en la página de producto ANTES de suscribirse</li>
+        </ul>
+
+        <div class="project-section-label">Consideración crítica</div>
+        <p>El derecho de retracto (Módulo 11) y las políticas de cancelación de suscripciones tienen consideraciones legales ESPECÍFICAS distintas de una venta única — verificar requisitos particulares de "cancelación fácil" que muchas jurisdicciones exigen específicamente para servicios de suscripción recurrente.</p>
+      </div>
+    </section>
+
+    <!-- PROYECTO 5 -->
+    <section class="topic-section" id="proyecto-5">
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-title">5. Tienda B2B/Mayorista</div>
+          <div class="project-price">$2000-6000</div>
+        </div>
+        <p>Tienda orientada a ventas empresa-a-empresa, con precios diferenciados por volumen/rol de cliente, y frecuentemente procesos de aprobación de cuenta antes de mostrar precios.</p>
+
+        <div class="project-stack">
+          <span class="stack-chip">Storefront/Astra</span><span class="stack-chip">Precios por Rol</span><span class="stack-chip">Transferencia Bancaria</span>
+        </div>
+
+        <div class="project-section-label">Por qué es vendible</div>
+        <p>Negocios B2B frecuentemente siguen gestionando pedidos por teléfono/email de forma ineficiente — digitalizar este proceso con una tienda B2B propia representa una mejora operativa significativa y un proyecto de alto valor percibido para el cliente, con menor competencia de mercado que proyectos B2C estándar.</p>
+
+        <div class="project-section-label">Scope de un MVP entregable</div>
+        <ul>
+          <li>Plugin de Precios Dinámicos (Módulo 3) configurado con descuentos por volumen y precios diferenciados por rol de usuario</li>
+          <li>Posibilidad de OCULTAR precios hasta que el usuario esté logueado con cuenta B2B aprobada — común en este modelo</li>
+          <li>Método de pago por Transferencia Bancaria como opción principal (Módulo 4), dado que las compras B2B frecuentemente no se pagan con tarjeta de crédito individual</li>
+          <li>Catálogo simplificado priorizando claridad de SKU/especificaciones técnicas sobre estética visual llamativa</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PROYECTO 6 -->
+    <section class="topic-section" id="proyecto-6">
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-title">6. Tienda de Electrónica/Tecnología</div>
+          <div class="project-price">$1500-4500</div>
+        </div>
+        <p>Catálogo de productos tecnológicos con especificaciones técnicas detalladas, comparación de productos, y filtros avanzados por múltiples atributos técnicos.</p>
+
+        <div class="project-stack">
+          <span class="stack-chip">Astra</span><span class="stack-chip">Filtros Avanzados</span><span class="stack-chip">Google Shopping</span>
+        </div>
+
+        <div class="project-section-label">Por qué es vendible</div>
+        <p>Negocios de tecnología compiten fuertemente en Google Shopping (Módulo 9) — configurar correctamente el feed de productos y SEO técnico (Módulo 10) tiene impacto de negocio DIRECTO y medible en este vertical altamente orientado a comparación de precios.</p>
+
+        <div class="project-section-label">Scope de un MVP entregable</div>
+        <ul>
+          <li>Filtros de producto robustos por múltiples atributos (marca, especificaciones, rango de precio — Módulo 7)</li>
+          <li>Feed de Google Shopping configurado y sincronizado automáticamente (Módulo 9)</li>
+          <li>Fichas de producto con especificaciones técnicas ESTRUCTURADAS (tabla clara, no solo párrafo de texto)</li>
+          <li>Schema de Producto completo con disponibilidad/precio (Módulo 10) para maximizar visibilidad en resultados enriquecidos</li>
+        </ul>
+
+        <div class="project-section-label">Consideración crítica</div>
+        <p>Este vertical tiene márgenes frecuentemente ajustados y alta competencia de precio — la eficiencia de Google Shopping y SEO técnico (Módulo 10) importa proporcionalmente MÁS que en verticales con mayor diferenciación de marca (como moda o artesanal).</p>
+      </div>
+    </section>
+
+    <!-- PROYECTO 7 -->
+    <section class="topic-section" id="proyecto-7">
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-title">7. Tienda Multiidioma Internacional</div>
+          <div class="project-price">$3000-8000</div>
+        </div>
+        <p>Tienda disponible en múltiples idiomas y con soporte para múltiples monedas/métodos de pago regionales — para negocios expandiéndose a mercados internacionales.</p>
+
+        <div class="project-stack">
+          <span class="stack-chip">Astra</span><span class="stack-chip">WPML</span><span class="stack-chip">Multi-Moneda</span><span class="stack-chip">Múltiples Pasarelas</span>
+        </div>
+
+        <div class="project-section-label">Por qué es vendible</div>
+        <p>Es el proyecto de MAYOR complejidad técnica de este módulo, combinando WPML (multiidioma, visto en la academia de WordPress) con las particularidades de e-commerce internacional (Módulo 1, Módulo 3, Módulo 4) — justifica el presupuesto más alto de todos los proyectos de esta academia.</p>
+
+        <div class="project-section-label">Scope de un MVP entregable</div>
+        <ul>
+          <li>WPML instalado y configurado DESDE EL INICIO del proyecto (retomando la advertencia sobre esto de la academia de WordPress)</li>
+          <li>Todo el catálogo de productos traducido correctamente para cada idioma soportado</li>
+          <li>Múltiples pasarelas de pago configuradas según región (Stripe para mercados internacionales, Mercado Pago para Latinoamérica, Módulo 4)</li>
+          <li>Zonas de envío internacional con aranceles claramente comunicados (Módulo 3)</li>
+          <li>Moneda mostrada correctamente según región del visitante</li>
+        </ul>
+
+        <div class="project-section-label">Consideración crítica</div>
+        <p>Este proyecto requiere el conocimiento MÁS amplio de toda la academia combinado — impuestos internacionales, envío internacional, múltiples pasarelas, y cumplimiento legal multi-jurisdicción (Módulo 11) — reservarlo para cuando se domina genuinamente el resto del contenido de esta academia.</p>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<script>
+const TODOS = document.querySelectorAll('.toc-item[data-id]').length;
+let done_count = 0;
+
+function loadProgress() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('woo_projects_progress') || '{}');
+    document.querySelectorAll('.toc-item[data-id]').forEach(item => {
+      if (saved[item.dataset.id]) { item.classList.add('done'); done_count++; }
+    });
+    updateProgress();
+  } catch(e) {}
+}
+function saveProgress() {
+  const state = {};
+  document.querySelectorAll('.toc-item[data-id]').forEach(item => {
+    if (item.classList.contains('done')) state[item.dataset.id] = true;
+  });
+  try { localStorage.setItem('woo_projects_progress', JSON.stringify(state)); } catch(e) {}
+}
+function updateProgress() {
+  const pct = TODOS > 0 ? Math.round((done_count / TODOS) * 100) : 0;
+  document.getElementById('toc-pct').textContent = pct + '%';
+  document.getElementById('toc-fill').style.width = pct + '%';
+}
+document.querySelectorAll('.toc-item[data-id]').forEach(item => {
+  item.addEventListener('click', () => {
+    if (!item.classList.contains('done')) { item.classList.add('done'); done_count++; saveProgress(); updateProgress(); }
+    closeToc();
+    document.querySelectorAll('.toc-item').forEach(i => i.classList.remove('active'));
+    item.classList.add('active');
+  });
+});
+function markAllDone() {
+  document.querySelectorAll('.toc-item[data-id]').forEach(i => i.classList.add('done'));
+  done_count = TODOS; saveProgress(); updateProgress();
+}
+function resetProgress() {
+  document.querySelectorAll('.toc-item[data-id]').forEach(i => i.classList.remove('done'));
+  done_count = 0; try { localStorage.removeItem('woo_projects_progress'); } catch(e) {} updateProgress();
+}
+function toggleTheme() {
+  const h = document.documentElement;
+  h.setAttribute('data-theme', h.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  try { localStorage.setItem('woo_academy_theme', h.getAttribute('data-theme')); } catch(e) {}
+}
+function openToc() { document.getElementById('toc').classList.add('open'); document.getElementById('toc-overlay').classList.add('show'); }
+function closeToc() { document.getElementById('toc').classList.remove('open'); document.getElementById('toc-overlay').classList.remove('show'); }
+const sections = document.querySelectorAll('.topic-section[id]');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      document.querySelectorAll('.toc-item').forEach(item => {
+        item.classList.toggle('active', item.getAttribute('href') === '#' + id);
+      });
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+sections.forEach(s => observer.observe(s));
+try { const t = localStorage.getItem('woo_academy_theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch(e) {}
+loadProgress();
+</script>
+</body>
+</html>

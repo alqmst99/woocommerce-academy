@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Precios, Impuestos & Envíos — WooCommerce TechAcademy Pro</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+
+:root[data-theme="dark"] {
+  --bg:#0a0d10;--bg2:#0d1216;--bg3:#111820;--bg4:#161f28;
+  --border:#1a2530;--border2:#28394a;
+  --t1:#e8f0f4;--t2:#7a94a8;--t3:#3a5568;
+  --acc:#ff9a3d;--acc2:#3dabbe;
+  --green:#47a248;--orange:#ff8a3d;--red:#e35d5d;
+  --yellow:#ffd43b;--purple:#b39ddb;--cyan:#4dd0e1;--blue:#4b8bbe;
+  --code-bg:#080b0d;--code-border:#1a2530;
+}
+:root[data-theme="light"] {
+  --bg:#f0f5f8;--bg2:#ffffff;--bg3:#ffffff;--bg4:#e6eef4;
+  --border:#c8d8e4;--border2:#a8c0d4;
+  --t1:#0a1520;--t2:#2a4a5a;--t3:#5a7a8a;
+  --acc:#c05a1d;--acc2:#1d6f92;
+  --green:#2e7d32;--orange:#c05a1d;--red:#c62828;
+  --yellow:#a8791f;--purple:#6a4a9e;--cyan:#0e7c8a;--blue:#2f6690;
+  --code-bg:#0a1520;--code-border:#1a2530;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t1);line-height:1.7;display:flex}
+
+#toc{width:260px;min-height:100vh;background:var(--bg2);border-right:1px solid var(--border);position:fixed;top:0;left:0;bottom:0;overflow-y:auto;z-index:100;transition:transform .3s;display:flex;flex-direction:column}
+.toc-header{padding:18px 16px 12px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--bg2);z-index:2}
+.toc-back{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--t2);text-decoration:none;margin-bottom:10px;transition:color .15s}
+.toc-back:hover{color:var(--acc)}
+.toc-module-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:var(--t1)}
+.toc-progress-wrap{margin-top:10px}
+.toc-progress-label{display:flex;justify-content:space-between;font-size:10px;color:var(--t3);margin-bottom:4px;font-family:'JetBrains Mono',monospace}
+.toc-progress-bar{height:3px;background:var(--border);border-radius:2px;overflow:hidden}
+.toc-progress-fill{height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:2px;transition:width .4s ease}
+.toc-list{padding:8px;flex:1}
+.toc-section{font-size:10px;font-weight:600;color:var(--t3);letter-spacing:1.2px;text-transform:uppercase;padding:10px 8px 4px}
+.toc-item{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:7px;font-size:12.5px;color:var(--t2);cursor:pointer;text-decoration:none;transition:all .15s;margin-bottom:1px;position:relative}
+.toc-item:hover{background:var(--bg4);color:var(--t1)}
+.toc-item.active{background:rgba(255,154,61,.1);color:var(--acc)}
+.toc-item.active::before{content:'';position:absolute;left:0;top:20%;height:60%;width:3px;background:var(--acc);border-radius:0 3px 3px 0}
+.toc-check{width:14px;height:14px;flex-shrink:0;border:1.5px solid var(--border2);border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:8px;color:transparent;transition:all .2s}
+.toc-item.done .toc-check{background:var(--green);border-color:var(--green);color:#fff}
+.toc-footer{padding:12px 16px;border-top:1px solid var(--border);display:flex;gap:8px}
+.toc-btn{flex:1;padding:6px;border-radius:6px;border:1px solid var(--border);background:var(--bg4);color:var(--t2);font-size:11px;cursor:pointer;font-family:inherit;transition:all .15s;text-align:center}
+.toc-btn:hover{border-color:var(--acc);color:var(--acc)}
+
+#main{margin-left:260px;flex:1;min-height:100vh}
+#topbar{position:sticky;top:0;z-index:50;background:var(--bg2);border-bottom:1px solid var(--border);padding:0 32px;height:52px;display:flex;align-items:center;justify-content:space-between}
+.topbar-left{display:flex;align-items:center;gap:10px}
+.breadcrumb{font-size:12px;color:var(--t2);font-family:'JetBrains Mono',monospace}
+.breadcrumb a{color:var(--acc);text-decoration:none}
+.topbar-right{display:flex;gap:8px}
+.tb-btn{background:var(--bg4);border:1px solid var(--border);border-radius:7px;padding:5px 12px;font-size:12px;color:var(--t2);cursor:pointer;font-family:inherit;transition:all .15s;display:flex;align-items:center;gap:5px;text-decoration:none}
+.tb-btn:hover{border-color:var(--acc);color:var(--t1)}
+.hamburger{display:none;background:none;border:none;cursor:pointer;color:var(--t2);font-size:20px}
+
+#content{max-width:900px;margin:0 auto;padding:40px 32px 80px}
+.module-hero{margin-bottom:48px;padding-bottom:32px;border-bottom:1px solid var(--border)}
+.module-hero-label{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--acc);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+.module-hero h1{font-family:'Syne',sans-serif;font-size:40px;font-weight:800;line-height:1.1;margin-bottom:16px;background:linear-gradient(135deg,var(--t1) 0%,var(--t2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.module-hero p{font-size:16px;color:var(--t2);max-width:680px;line-height:1.7}
+.module-meta-row{display:flex;gap:16px;flex-wrap:wrap;margin-top:20px}
+.meta-chip{background:var(--bg4);border:1px solid var(--border);border-radius:20px;padding:4px 14px;font-size:12px;color:var(--t2)}
+
+.topic-section{margin-bottom:64px;scroll-margin-top:70px}
+.topic-section h2{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:var(--t1);margin-bottom:8px;display:flex;align-items:center;gap:12px}
+.section-num{font-size:12px;color:var(--acc);font-family:'JetBrains Mono',monospace;background:rgba(255,154,61,.08);border:1px solid rgba(255,154,61,.2);border-radius:4px;padding:2px 8px}
+.topic-divider{height:1px;background:var(--border);margin-bottom:24px}
+h3{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:var(--t1);margin:28px 0 12px}
+p{color:var(--t2);margin-bottom:14px;font-size:14.5px;line-height:1.8}
+strong{color:var(--t1);font-weight:600}
+ul,ol{color:var(--t2);padding-left:22px;margin-bottom:14px}
+li{margin-bottom:6px;font-size:14.5px;line-height:1.7}
+li::marker{color:var(--acc)}
+
+pre{background:var(--code-bg);border:1px solid var(--code-border);border-radius:10px;padding:20px 22px;overflow-x:auto;margin:16px 0 20px;position:relative;font-size:13px;line-height:1.7}
+pre::before{content:attr(data-lang);position:absolute;top:10px;right:14px;font-size:10px;color:var(--t3);font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:1px}
+code{font-family:'JetBrains Mono',monospace;font-size:13px}
+p code,li code{background:var(--bg4);border:1px solid var(--border);border-radius:4px;padding:1px 6px;font-size:12.5px;color:var(--cyan)}
+
+.box{border-radius:10px;padding:16px 20px;margin:16px 0 20px;border-left:3px solid;font-size:14px}
+.box-info{background:rgba(100,181,246,.07);border-color:var(--blue)}
+.box-warn{background:rgba(255,138,61,.07);border-color:var(--orange)}
+.box-danger{background:rgba(227,93,93,.07);border-color:var(--red)}
+.box-success{background:rgba(71,162,72,.07);border-color:var(--green)}
+.box-note{background:rgba(77,208,225,.07);border-color:var(--cyan)}
+.box-title{font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px;font-family:'JetBrains Mono',monospace}
+.box-info .box-title{color:var(--blue)}
+.box-warn .box-title{color:var(--orange)}
+.box-danger .box-title{color:var(--red)}
+.box-success .box-title{color:var(--green)}
+.box-note .box-title{color:var(--cyan)}
+
+table{width:100%;border-collapse:collapse;margin:16px 0 20px;font-size:13.5px}
+th{background:var(--bg4);border:1px solid var(--border);padding:10px 14px;text-align:left;font-weight:600;color:var(--t1);font-family:'Syne',sans-serif;font-size:13px}
+td{border:1px solid var(--border);padding:9px 14px;color:var(--t2);vertical-align:top}
+tr:hover td{background:var(--bg4)}
+td code{font-size:12px}
+
+.interview-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.iq-card{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:14px;cursor:pointer;transition:border-color .2s}
+.iq-card:hover{border-color:var(--border2)}
+.iq-q{font-size:13px;color:var(--t1);font-weight:500;margin-bottom:0}
+.iq-a{font-size:12.5px;color:var(--t2);margin-top:8px;display:none;line-height:1.6}
+.iq-card.open .iq-a{display:block}
+.iq-card.open{border-color:var(--acc)}
+.iq-toggle{font-size:10px;color:var(--acc);margin-top:6px;display:block}
+
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+@media(max-width:960px){
+  #toc{transform:translateX(-100%)}
+  #toc.open{transform:translateX(0)}
+  #main{margin-left:0}
+  .hamburger{display:block}
+  #content{padding:24px 20px 60px}
+  .interview-grid{grid-template-columns:1fr}
+  .module-hero h1{font-size:28px}
+}
+#toc-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99}
+@media(max-width:960px){#toc-overlay.show{display:block}}
+:target{scroll-margin-top:70px}
+</style>
+</head>
+<body>
+
+<aside id="toc">
+  <div class="toc-header">
+    <a href="../index.html" class="toc-back">← Volver al Dashboard</a>
+    <div class="toc-module-title">💲 Precios, Impuestos & Envíos</div>
+    <div class="toc-progress-wrap">
+      <div class="toc-progress-label"><span>Progreso</span><span id="toc-pct">0%</span></div>
+      <div class="toc-progress-bar"><div class="toc-progress-fill" id="toc-fill"></div></div>
+    </div>
+  </div>
+  <nav class="toc-list">
+    <div class="toc-section">Impuestos</div>
+    <a class="toc-item" href="#config-impuestos" data-id="t1"><div class="toc-check">✓</div>Configuración de Impuestos</a>
+    <a class="toc-item" href="#tasas-region" data-id="t2"><div class="toc-check">✓</div>Tasas por País/Región</a>
+    <a class="toc-item" href="#incluidos-excluidos" data-id="t3"><div class="toc-check">✓</div>Impuestos Incluidos vs Excluidos</a>
+    <a class="toc-item" href="#clases-impuesto" data-id="t4"><div class="toc-check">✓</div>Clases de Impuesto</a>
+
+    <div class="toc-section">Envíos — Zonas y Métodos</div>
+    <a class="toc-item" href="#zonas-envio" data-id="t5"><div class="toc-check">✓</div>Zonas de Envío</a>
+    <a class="toc-item" href="#tarifa-plana" data-id="t6"><div class="toc-check">✓</div>Tarifa Plana</a>
+    <a class="toc-item" href="#envio-gratis" data-id="t7"><div class="toc-check">✓</div>Envío Gratis</a>
+    <a class="toc-item" href="#recogida-local" data-id="t8"><div class="toc-check">✓</div>Recogida Local</a>
+    <a class="toc-item" href="#envio-calculado" data-id="t9"><div class="toc-check">✓</div>Envío Calculado por Peso</a>
+    <a class="toc-item" href="#clases-envio" data-id="t10"><div class="toc-check">✓</div>Clases de Envío</a>
+
+    <div class="toc-section">Envío Avanzado</div>
+    <a class="toc-item" href="#transportistas" data-id="t11"><div class="toc-check">✓</div>Integración con Transportistas</a>
+    <a class="toc-item" href="#envio-internacional" data-id="t12"><div class="toc-check">✓</div>Envío Internacional</a>
+
+    <div class="toc-section">Estrategia de Precios</div>
+    <a class="toc-item" href="#precios-psicologicos" data-id="t13"><div class="toc-check">✓</div>Precios Psicológicos</a>
+    <a class="toc-item" href="#descuentos-volumen" data-id="t14"><div class="toc-check">✓</div>Descuentos por Volumen</a>
+    <a class="toc-item" href="#precios-dinamicos" data-id="t15"><div class="toc-check">✓</div>Precios Dinámicos</a>
+    <a class="toc-item" href="#interviews" data-id="t16"><div class="toc-check">✓</div>Preguntas de Entrevista</a>
+  </nav>
+  <div class="toc-footer">
+    <button class="toc-btn" onclick="toggleTheme()">🌙 Tema</button>
+    <button class="toc-btn" onclick="markAllDone()">✅ Todo</button>
+    <button class="toc-btn" onclick="resetProgress()">↺ Reset</button>
+  </div>
+</aside>
+
+<div id="toc-overlay" onclick="closeToc()"></div>
+
+<main id="main">
+  <header id="topbar">
+    <div class="topbar-left">
+      <button class="hamburger" onclick="openToc()">☰</button>
+      <div class="breadcrumb"><a href="../index.html">WooCommerce TechAcademy</a> › Precios, Impuestos & Envíos</div>
+    </div>
+    <div class="topbar-right">
+      <button class="tb-btn" onclick="toggleTheme()">🌙</button>
+      <a href="../index.html" class="tb-btn">← Dashboard</a>
+    </div>
+  </header>
+
+  <div id="content">
+
+    <div class="module-hero">
+      <div class="module-hero-label">Módulo 03 — Los Números que Sostienen el Negocio</div>
+      <h1>Precios, Impuestos & Envíos</h1>
+      <p>Configurar impuestos correctamente, definir zonas y métodos de envío que reflejen la realidad logística del negocio, y aplicar estrategias de pricing que mejoran conversión — la parte MENOS visible del diseño de una tienda, pero la que determina directamente su rentabilidad real.</p>
+      <div class="module-meta-row">
+        <span class="meta-chip">📖 16 temas</span>
+        <span class="meta-chip">⏱️ ~13 horas</span>
+        <span class="meta-chip">🎯 Intermedio</span>
+        <span class="meta-chip">💲 Zonas de Envío / Impuestos</span>
+      </div>
+    </div>
+
+    <!-- 1 -->
+    <section class="topic-section" id="config-impuestos">
+      <h2><span class="section-num">01</span>Configuración de Impuestos</h2>
+      <div class="topic-divider"></div>
+
+      <ol>
+        <li>Ajustes → General → activar "Habilitar impuestos"</li>
+        <li>Aparece la pestaña "Impuestos" con opciones adicionales</li>
+        <li><strong>Calcular impuestos según</strong> — dirección de facturación del cliente, dirección de envío, o la dirección base de la tienda</li>
+        <li><strong>Precios de venta incluyen impuesto</strong> — decisión crítica (tema 3)</li>
+      </ol>
+
+      <div class="box box-warn">
+        <div class="box-title">⚠️ Este Módulo Explica CÓMO Configurar Impuestos en WooCommerce, No CUÁLES Aplican</div>
+        <p style="margin:0">Las tasas específicas de impuesto (IVA, sales tax, y sus porcentajes exactos) varían enormemente según país, provincia/estado, y tipo de producto vendido — este módulo enseña la MECÁNICA técnica de configuración en WooCommerce. Determinar las tasas y obligaciones fiscales CORRECTAS específicas del negocio del cliente requiere consulta con un contador/asesor fiscal de la jurisdicción correspondiente, no es algo que un desarrollador deba asumir o inventar.</p>
+      </div>
+    </section>
+
+    <!-- 2 -->
+    <section class="topic-section" id="tasas-region">
+      <h2><span class="section-num">02</span>Tasas por País/Región</h2>
+      <div class="topic-divider"></div>
+
+      <p>Ajustes → Impuestos → Tarifas Estándar permite definir tasas ESPECÍFICAS por país, estado/provincia, o incluso código postal.</p>
+
+<pre data-lang="text"><code>País    Estado/Provincia    Código Postal    Tasa    Nombre
+AR      *                   *                21%     IVA
+US      CA                  *                7.25%   Sales Tax California
+US      TX                  *                6.25%   Sales Tax Texas</code></pre>
+
+      <div class="box box-info">
+        <div class="box-title">💡 El Asterisco (*) Funciona como Comodín para "Todos"</div>
+        <p style="margin:0">Dejar el campo de Estado/Provincia o Código Postal como asterisco aplica esa tasa a TODA la región superior (todo el país, o todo el estado) — útil para configuraciones simples con una tasa uniforme nacional; se vuelve más granular solo cuando el negocio necesita tasas DISTINTAS por sub-región específica (común en países con impuestos estatales/provinciales variables como EE.UU.).</p>
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section class="topic-section" id="incluidos-excluidos">
+      <h2><span class="section-num">03</span>Impuestos Incluidos vs Excluidos</h2>
+      <div class="topic-divider"></div>
+
+      <table>
+        <tr><th></th><th>Precio con Impuesto Incluido</th><th>Precio con Impuesto Excluido</th></tr>
+        <tr><td>Lo que ve el cliente</td><td>El precio final que paga, sin sorpresas</td><td>Precio base + impuesto se suma explícitamente en el checkout</td></tr>
+        <tr><td>Común en</td><td>Europa (IVA incluido por norma cultural/legal)</td><td>Estados Unidos (sales tax se suma al final)</td></tr>
+        <tr><td>Configuración WooCommerce</td><td>Ajustes → Impuestos → "Sí, los precios incluyen impuesto"</td><td>"No, los precios no incluyen impuesto"</td></tr>
+      </table>
+
+      <div class="box box-danger">
+        <div class="box-title">🚫 Elegir la Configuración Incorrecta Según la Región Genera Confusión o Problemas Legales</div>
+        <p style="margin:0">En regiones donde la NORMA cultural y a veces LEGAL es mostrar precios con impuesto ya incluido (como en la mayoría de países europeos), mostrar precios "más impuesto" añadido al final resulta confuso e inusual para el cliente local — y en algunas jurisdicciones, mostrar precios sin impuesto incluido para consumidores finales puede incluso ser una infracción de normativa de protección al consumidor. Confirmar la práctica estándar/legal de la región específica del negocio antes de configurar esto.</p>
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section class="topic-section" id="clases-impuesto">
+      <h2><span class="section-num">04</span>Clases de Impuesto</h2>
+      <div class="topic-divider"></div>
+
+      <p>Las <strong>Clases de Impuesto</strong> permiten aplicar TASAS DISTINTAS según el tipo de producto — muchas jurisdicciones gravan diferente a alimentos básicos, libros, o medicamentos versus productos de consumo general.</p>
+
+      <table>
+        <tr><th>Clase</th><th>Uso típico</th></tr>
+        <tr><td>Standard</td><td>Tasa general por defecto para la mayoría de productos</td></tr>
+        <tr><td>Reduced rate</td><td>Tasa reducida para categorías específicas (alimentos, libros, según jurisdicción)</td></tr>
+        <tr><td>Zero rate</td><td>Exento de impuesto — productos específicamente eximidos por ley</td></tr>
+      </table>
+
+      <p>Cada producto individual puede asignarse a una clase de impuesto específica en su pestaña de Datos del producto → General.</p>
+    </section>
+
+    <!-- 5 -->
+    <section class="topic-section" id="zonas-envio">
+      <h2><span class="section-num">05</span>Zonas de Envío</h2>
+      <div class="topic-divider"></div>
+
+      <p>Una <strong>Zona de Envío</strong> agrupa regiones geográficas (países, estados, códigos postales) que comparten los MISMOS métodos y costos de envío.</p>
+
+<pre data-lang="text"><code>Zona: "Capital Federal"        → Envío gratis sobre $50.000, tarifa plana $2.000
+Zona: "Interior del país"       → Tarifa calculada por peso, sin envío gratis
+Zona: "Resto del mundo"         → Envío internacional con tarifa fija alta</code></pre>
+
+      <ol>
+        <li>WooCommerce → Ajustes → Envío → Añadir zona de envío</li>
+        <li>Definir las regiones que pertenecen a esa zona (países/estados específicos)</li>
+        <li>Agregar uno o más métodos de envío DENTRO de esa zona (temas 6-9)</li>
+      </ol>
+
+      <div class="box box-info">
+        <div class="box-title">💡 El Orden de las Zonas Importa — WooCommerce Usa la PRIMERA Coincidencia</div>
+        <p style="margin:0">Si un cliente coincide con múltiples zonas potenciales (por ejemplo, "Capital Federal" y "Argentina" ambas podrían aplicar), WooCommerce usa la zona que aparece PRIMERO en la lista ordenada — colocar las zonas MÁS ESPECÍFICAS arriba y las más generales/amplias abajo (como "Resto del mundo") garantiza que la coincidencia más precisa se aplique correctamente.</p>
+      </div>
+    </section>
+
+    <!-- 6 -->
+    <section class="topic-section" id="tarifa-plana">
+      <h2><span class="section-num">06</span>Tarifa Plana</h2>
+      <div class="topic-divider"></div>
+
+      <p>El método <strong>Tarifa Plana</strong> (Flat Rate) cobra un costo FIJO de envío, independientemente del peso/cantidad de productos — el método más simple de configurar.</p>
+
+      <ul>
+        <li>Costo fijo por PEDIDO, o configurable por CANTIDAD de ítems</li>
+        <li>Puede combinarse con costos adicionales por clase de envío específica (tema 10)</li>
+        <li>Apropiado para negocios donde el costo real de envío no varía dramáticamente entre productos</li>
+      </ul>
+    </section>
+
+    <!-- 7 -->
+    <section class="topic-section" id="envio-gratis">
+      <h2><span class="section-num">07</span>Envío Gratis</h2>
+      <div class="topic-divider"></div>
+
+      <p>El método <strong>Envío Gratis</strong> se puede configurar con condiciones específicas — no necesariamente gratis para TODOS los pedidos.</p>
+
+      <table>
+        <tr><th>Condición</th><th>Ejemplo</th></tr>
+        <tr><td>Un mínimo de compra</td><td>Envío gratis en compras superiores a $50.000</td></tr>
+        <tr><td>Un código de cupón válido</td><td>Envío gratis solo si se aplica un cupón específico (Módulo 9)</td></tr>
+        <tr><td>Mínimo de compra O cupón</td><td>Cualquiera de las dos condiciones habilita el envío gratis</td></tr>
+        <tr><td>Siempre disponible</td><td>Sin condiciones — todo pedido de esa zona tiene envío gratis</td></tr>
+      </table>
+
+      <div class="box box-success">
+        <div class="box-title">✅ Envío Gratis Condicionado a un Mínimo Es una Técnica Comprobada de Aumentar el Ticket Promedio</div>
+        <p style="margin:0">Mostrar "Envío gratis en compras superiores a $50.000" cuando el cliente lleva $42.000 en el carrito genera un incentivo psicológico MUY efectivo para agregar un producto adicional y alcanzar el umbral — una estrategia de conversión ampliamente usada que aumenta el valor promedio de pedido, no solo una configuración técnica neutral.</p>
+      </div>
+    </section>
+
+    <!-- 8 -->
+    <section class="topic-section" id="recogida-local">
+      <h2><span class="section-num">08</span>Recogida Local</h2>
+      <div class="topic-divider"></div>
+
+      <p><strong>Recogida Local</strong> (Local Pickup) permite al cliente elegir retirar su pedido en persona en una ubicación física del negocio, sin costo de envío.</p>
+
+      <ul>
+        <li>Útil para negocios con local físico donde clientes cercanos prefieren evitar el costo/espera de envío</li>
+        <li>Puede combinarse con notificaciones automáticas ("Tu pedido está listo para retirar") vía el sistema de estados de pedido (Módulo 8)</li>
+      </ul>
+    </section>
+
+    <!-- 9 -->
+    <section class="topic-section" id="envio-calculado">
+      <h2><span class="section-num">09</span>Envío Calculado por Peso</h2>
+      <div class="topic-divider"></div>
+
+      <p>Para negocios donde el costo de envío varía significativamente por peso/volumen del pedido, plugins como <strong>Table Rate Shipping</strong> permiten definir tarifas escalonadas.</p>
+
+<pre data-lang="text"><code>Peso del pedido        Costo de envío
+0 - 1 kg                $1.500
+1 - 5 kg                $2.800
+5 - 10 kg               $4.500
+10+ kg                  Cotizar manualmente</code></pre>
+
+      <div class="box box-warn">
+        <div class="box-title">⚠️ Requiere que TODOS los Productos Tengan Peso Configurado Correctamente</div>
+        <p style="margin:0">Si el catálogo tiene productos SIN peso especificado (campo vacío), el cálculo de envío por peso puede fallar o dar resultados incorrectos — verificar que TODOS los productos (o al menos los relevantes para envío físico) tengan su peso cargado correctamente es un prerequisito antes de activar este método de envío.</p>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="topic-section" id="clases-envio">
+      <h2><span class="section-num">10</span>Clases de Envío</h2>
+      <div class="topic-divider"></div>
+
+      <p>Las <strong>Clases de Envío</strong> (Shipping Classes) permiten aplicar costos de envío DISTINTOS a productos específicos, independientemente del método de envío general de la zona — útil para productos frágiles, sobredimensionados, o con requisitos especiales de manejo.</p>
+
+<pre data-lang="text"><code>Clase: "Frágil"       → Costo adicional de $1.000 sobre la tarifa base
+Clase: "Voluminoso"    → Costo adicional de $3.000, requiere transportista especial
+Sin clase asignada     → Tarifa estándar de la zona, sin adicionales</code></pre>
+
+      <div class="box box-note">
+        <div class="box-title">💡 Ejemplo Real: Muebles vs Accesorios en la Misma Tienda</div>
+        <p style="margin:0">Una tienda de decoración vendiendo tanto accesorios pequeños (envío estándar) como muebles grandes (requiere transporte especial, mayor costo) usaría Clases de Envío para diferenciar el costo automáticamente según qué tipo de producto está en el carrito, sin necesitar crear zonas de envío completamente separadas para cada caso.</p>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="topic-section" id="transportistas">
+      <h2><span class="section-num">11</span>Integración con Transportistas</h2>
+      <div class="topic-divider"></div>
+
+      <p>Para cálculo de envío en TIEMPO REAL (consultando directamente la tarifa exacta del transportista según origen/destino/peso), existen plugins de integración específicos con correos y couriers.</p>
+
+      <ul>
+        <li>Integraciones oficiales varían por país — correos nacionales, FedEx, DHL, y couriers locales frecuentemente tienen plugins/extensiones dedicadas</li>
+        <li>Estos plugins consultan la API del transportista EN VIVO durante el checkout, mostrando el costo EXACTO real en lugar de una estimación configurada manualmente</li>
+        <li>Requieren cuenta/contrato comercial con el transportista específico para acceder a su API</li>
+      </ul>
+
+      <div class="box box-info">
+        <div class="box-title">💡 Cálculo en Tiempo Real Es Más Preciso pero Añade Complejidad y Dependencia Externa</div>
+        <p style="margin:0">Para negocios pequeños/medianos, las tarifas configuradas manualmente (tarifa plana, por peso) suelen ser suficientes y más simples de mantener — la integración con transportistas en tiempo real se justifica cuando el volumen de envíos es alto y la precisión del costo exacto tiene impacto financiero significativo, o cuando el negocio ya opera con contratos establecidos con transportistas específicos.</p>
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section class="topic-section" id="envio-internacional">
+      <h2><span class="section-num">12</span>Envío Internacional</h2>
+      <div class="topic-divider"></div>
+
+      <ul>
+        <li><strong>Aranceles/Impuestos de importación</strong> — frecuentemente NO incluidos en el precio de checkout, el cliente los paga al recibir el paquete en aduana — comunicar esto claramente evita sorpresas desagradables y disputas</li>
+        <li><strong>Tiempos de entrega considerablemente más largos y variables</strong> — comunicar expectativas realistas en la página de envíos</li>
+        <li><strong>Restricciones de productos</strong> — ciertos productos pueden estar prohibidos o restringidos de importar a determinados países</li>
+      </ul>
+
+      <div class="box box-danger">
+        <div class="box-title">🚫 No Comunicar Claramente los Aranceles Genera Disputas y Reembolsos</div>
+        <p style="margin:0">Un cliente internacional que recibe una sorpresa de "impuesto de importación" al retirar su paquete, sin haber sido advertido claramente durante la compra, frecuentemente genera quejas, disputas de cargo (chargebacks), y reseñas negativas — una página de Política de Envíos clara que explique explícitamente esta posibilidad para pedidos internacionales previene gran parte de este conflicto.</p>
+      </div>
+    </section>
+
+    <!-- 13 -->
+    <section class="topic-section" id="precios-psicologicos">
+      <h2><span class="section-num">13</span>Precios Psicológicos</h2>
+      <div class="topic-divider"></div>
+
+      <table>
+        <tr><th>Técnica</th><th>Ejemplo</th><th>Por qué funciona</th></tr>
+        <tr><td>Precio "encantado" (charm pricing)</td><td>$999 en lugar de $1000</td><td>El cerebro procesa el primer dígito con más peso perceptual — $999 "se siente" significativamente más barato</td></tr>
+        <tr><td>Anclaje de precio</td><td>Mostrar el precio "original" tachado junto al de oferta</td><td>Establece un punto de referencia que hace que el precio final se perciba como mejor valor</td></tr>
+        <tr><td>Precios por tiers/paquetes</td><td>Básico / Estándar / Premium, con el "Estándar" destacado visualmente</td><td>La opción del medio suele elegirse más frecuentemente cuando se presenta como el "balance ideal"</td></tr>
+      </table>
+    </section>
+
+    <!-- 14 -->
+    <section class="topic-section" id="descuentos-volumen">
+      <h2><span class="section-num">14</span>Descuentos por Volumen</h2>
+      <div class="topic-divider"></div>
+
+      <p>Ofrecer precios ESCALONADOS según cantidad comprada — útil tanto para clientes minoristas comprando en cantidad como para negocios B2B/mayoristas.</p>
+
+<pre data-lang="text"><code>1-4 unidades    →  $1.500 c/u
+5-9 unidades    →  $1.350 c/u (10% descuento)
+10+ unidades    →  $1.200 c/u (20% descuento)</code></pre>
+
+      <div class="box box-note">
+        <div class="box-title">💡 Requiere un Plugin — No Es Funcionalidad Nativa de WooCommerce Base</div>
+        <p style="margin:0">WooCommerce en su versión base no incluye descuentos automáticos por cantidad de forma nativa — esta funcionalidad requiere un plugin adicional específico (visto en el siguiente tema), ya sea gratuito o de la extensión oficial "Dynamic Pricing" de WooCommerce.com.</p>
+      </div>
+    </section>
+
+    <!-- 15 -->
+    <section class="topic-section" id="precios-dinamicos">
+      <h2><span class="section-num">15</span>Precios Dinámicos</h2>
+      <div class="topic-divider"></div>
+
+      <p>Plugins como <strong>Dynamic Pricing &amp; Discounts</strong> permiten reglas de precio COMPLEJAS más allá de lo que WooCommerce base ofrece nativamente.</p>
+
+      <ul>
+        <li>Descuentos por volumen (tema anterior)</li>
+        <li>Descuentos por rol de usuario (precio mayorista para clientes B2B registrados, distinto del precio minorista público)</li>
+        <li>"Compra X, llevate Y gratis" (BOGO — Buy One Get One)</li>
+        <li>Descuentos por categoría completa durante un período (liquidación de temporada)</li>
+      </ul>
+
+      <div class="box box-success">
+        <div class="box-title">✅ Precios por Rol de Usuario Habilita un Modelo de Negocio B2B + B2C Simultáneo</div>
+        <p style="margin:0">Una tienda que atiende TANTO a consumidores finales COMO a revendedores/mayoristas puede mostrar precios distintos automáticamente según el rol del usuario logueado — el mismo catálogo, con precios minoristas para el público general y precios mayoristas preferenciales para cuentas B2B verificadas, sin necesitar mantener dos tiendas separadas.</p>
+      </div>
+    </section>
+
+    <!-- 16 -->
+    <section class="topic-section" id="interviews">
+      <h2><span class="section-num">16</span>Preguntas de Entrevista</h2>
+      <div class="topic-divider"></div>
+
+      <div class="interview-grid">
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Por qué el orden en que se listan las Zonas de Envío en WooCommerce es importante para su correcto funcionamiento?</div>
+          <div class="iq-a">WooCommerce evalúa las zonas de envío configuradas en un orden secuencial específico determinado por su posición en la lista de zonas, y aplica automáticamente los métodos y costos de envío correspondientes a la PRIMERA zona de esa lista ordenada con la que la dirección específica del cliente actual coincida exitosamente, sin continuar evaluando ni considerando ninguna zona adicional posterior en la lista incluso si esa zona posterior también sería técnicamente aplicable geográficamente a esa misma dirección del cliente. Esto genera una implicación práctica importante: si existen configuradas simultáneamente una zona geográficamente más ESPECÍFICA y acotada (por ejemplo, una zona definida específicamente para "Capital Federal" con sus propias tarifas de envío particulares) y otra zona más GENERAL y amplia que también incluiría esa misma región específica dentro de su alcance geográfico más amplio (por ejemplo, una zona definida más ampliamente como "Argentina" completa, que territorialmente incluye también a la Capital Federal), es absolutamente necesario y crítico posicionar deliberadamente la zona más específica y acotada (Capital Federal) ANTES en el orden de la lista que la zona más general y amplia que la contiene (Argentina), ya que de lo contrario, si la zona general y amplia apareciera primero en el orden de la lista, WooCommerce aplicaría automáticamente las tarifas y métodos de envío genéricos de esa zona general para TODOS los clientes de Capital Federal también, sin nunca llegar siquiera a evaluar ni considerar la zona más específica y particular que se había configurado deliberadamente con tarifas especiales distintas específicamente para esa subregión particular más acotada.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Por qué el envío gratis condicionado a un monto mínimo de compra se considera una estrategia de conversión, y no solo una configuración técnica neutral?</div>
+          <div class="iq-a">Configurar el envío gratis para que se active únicamente a partir de un monto mínimo específico de compra (por ejemplo, aplicable solo en pedidos superiores a determinada cantidad de dinero), en lugar de ofrecerlo simplemente de forma incondicional para absolutamente todos los pedidos sin excepción, aprovecha deliberadamente un sesgo psicológico de comportamiento del consumidor extremadamente bien documentado y ampliamente utilizado en estrategias de comercio electrónico: cuando un cliente potencial visualiza claramente en su carrito de compras actual que está relativamente cerca de alcanzar ese umbral específico requerido para desbloquear el beneficio de envío gratuito (por ejemplo, observando que le faltan apenas unos pocos miles de pesos adicionales para calificar), experimenta una motivación psicológica considerablemente fuerte y directa para agregar deliberadamente uno o más productos adicionales a su carrito actual específicamente con el objetivo consciente de alcanzar ese umbral y así evitar tener que pagar el costo de envío por separado, incluso en situaciones donde ese producto adicional específico no formaba parte originalmente de su intención de compra inicial al momento de comenzar su sesión de navegación en la tienda. Este comportamiento de compra inducido estratégicamente resulta en un incremento medible, real, y consistentemente documentado del valor promedio total de cada pedido individual procesado por la tienda (una métrica de negocio comúnmente denominada AOV o Average Order Value en la terminología estándar de la industria de comercio electrónico), convirtiendo efectivamente esta configuración aparentemente simple y meramente técnica de envío en una herramienta genuina y deliberada de optimización activa de conversión y de maximización de ingresos por transacción, en lugar de tratarse simplemente de una decisión neutral y puramente logística relacionada exclusivamente con los costos operativos de envío del negocio.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Por qué un desarrollador no debería asumir o inventar las tasas de impuesto específicas a configurar en la tienda de un cliente?</div>
+          <div class="iq-a">Las tasas específicas de impuesto aplicables a las transacciones comerciales de una tienda determinada, incluyendo tanto su porcentaje numérico exacto como las reglas particulares y complejas sobre exactamente cuándo y bajo qué circunstancias específicas deben aplicarse (considerando factores como el país y región geográfica específica tanto del vendedor como del comprador en cada transacción particular, la categoría y naturaleza específica del producto vendido, y el estatus fiscal particular del negocio vendedor según su forma de constitución legal), constituyen fundamentalmente una determinación de naturaleza legal y contable especializada que depende crítica y directamente de la legislación fiscal específica y detallada de cada jurisdicción particular involucrada en la transacción, un área de conocimiento altamente especializada y considerablemente compleja que típicamente excede ampliamente tanto el alcance de responsabilidad profesional como la competencia técnica formal y específica de un desarrollador web o especialista en WooCommerce actuando exclusivamente en su rol técnico de configuración de la plataforma tecnológica subyacente. Configurar incorrectamente tasas de impuesto basándose únicamente en suposiciones informales, generales, o genéricas no verificadas profesionalmente, en lugar de basarse en asesoría profesional formal y específica genuinamente calificada para esa jurisdicción particular exacta del negocio en cuestión, puede exponer potencialmente al negocio del cliente final a consecuencias legales y financieras genuinamente serias y significativas, incluyendo la recaudación incorrecta y sistemática de impuestos de sus propios clientes finales (ya sea recaudando de más, generando fricción y quejas innecesarias, o recaudando de menos, generando una obligación fiscal real pendiente y no cubierta que eventualmente el propio negocio debe absorber y pagar de su propio bolsillo), así como potenciales sanciones, multas, o consecuencias legales adicionales derivadas directamente del incumplimiento tributario resultante de esa configuración incorrecta. La responsabilidad profesional apropiada, ética, y técnicamente correcta del desarrollador o especialista en WooCommerce en este contexto específico se limita apropiadamente a proveer la CAPACIDAD TÉCNICA funcional de configurar correctamente y con precisión cualquier tasa de impuesto específica dentro de la plataforma de WooCommerce según sea necesario para el negocio, mientras que la determinación sustantiva de CUÁLES son exactamente esas tasas correctas específicas a aplicar en cada caso particular debe provenir siempre, sin excepción, de asesoría profesional contable o legal genuinamente calificada y específicamente competente para la jurisdicción fiscal particular exacta y relevante del negocio del cliente en cuestión.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Qué ventaja ofrece configurar precios distintos según el rol de usuario para un negocio que atiende tanto a consumidores finales como a clientes mayoristas?</div>
+          <div class="iq-a">Un negocio que necesita atender simultáneamente tanto a consumidores finales individuales típicos (comprando unidades individuales a precio minorista estándar completo) como a clientes mayoristas o revendedores profesionales (que típicamente esperan legítimamente y por convención comercial establecida precios preferenciales significativamente reducidos respecto al precio minorista público estándar, generalmente en compensación por volúmenes de compra mayores o por su rol específico como intermediarios comerciales en la cadena de distribución) enfrenta tradicionalmente el desafío operativo de tener que gestionar potencialmente dos catálogos de productos completamente separados e independientes entre sí, o alternativamente algún mecanismo manual considerablemente más engorroso y propenso a errores humanos de aplicar descuentos específicos de forma individual caso por caso a cada cliente mayorista particular en cada transacción. Configurar reglas de precios dinámicos basadas específicamente en el rol asignado de usuario dentro del sistema (mediante plugins especializados como Dynamic Pricing, mencionados explícitamente en este mismo módulo) permite en cambio mantener un ÚNICO catálogo de productos centralizado y completamente unificado en la plataforma, donde el precio final específico que efectivamente se muestra al usuario visitante varía de forma completamente automática, transparente, y sin ninguna intervención manual adicional requerida según el rol particular asignado a esa cuenta de usuario específica dentro del sistema (por ejemplo, mostrando automáticamente el precio minorista estándar completo para usuarios visitantes anónimos no identificados o con el rol genérico predeterminado de "Cliente" estándar, pero mostrando en cambio automáticamente un precio mayorista preferencial y considerablemente reducido para aquellas cuentas específicas de usuario que han sido verificadas, aprobadas, y asignadas deliberadamente con un rol especial y distinto de "Mayorista" o "Revendedor" dentro del sistema de gestión de usuarios de WordPress). Este enfoque técnico centralizado y unificado elimina por completo la necesidad operativa de duplicar y mantener sincronizado manualmente el catálogo completo de productos en dos ubicaciones separadas e independientes, reduce drásticamente el riesgo de errores humanos de sincronización o desactualización entre esos catálogos duplicados, y simplifica considerablemente y de forma significativa la gestión administrativa diaria y continua de un modelo de negocio híbrido que necesita atender apropiadamente ambos segmentos de clientes fundamentalmente distintos (minorista B2C y mayorista B2B) de forma simultánea y eficiente desde una única plataforma tecnológica unificada.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+</main>
+
+<script>
+const TODOS = document.querySelectorAll('.toc-item[data-id]').length;
+let done_count = 0;
+
+function loadProgress() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('precios_progress') || '{}');
+    document.querySelectorAll('.toc-item[data-id]').forEach(item => {
+      if (saved[item.dataset.id]) { item.classList.add('done'); done_count++; }
+    });
+    updateProgress();
+  } catch(e) {}
+}
+function saveProgress() {
+  const state = {};
+  document.querySelectorAll('.toc-item[data-id]').forEach(item => {
+    if (item.classList.contains('done')) state[item.dataset.id] = true;
+  });
+  try { localStorage.setItem('precios_progress', JSON.stringify(state)); } catch(e) {}
+}
+function updateProgress() {
+  const pct = TODOS > 0 ? Math.round((done_count / TODOS) * 100) : 0;
+  document.getElementById('toc-pct').textContent = pct + '%';
+  document.getElementById('toc-fill').style.width = pct + '%';
+}
+document.querySelectorAll('.toc-item[data-id]').forEach(item => {
+  item.addEventListener('click', () => {
+    if (!item.classList.contains('done')) { item.classList.add('done'); done_count++; saveProgress(); updateProgress(); }
+    closeToc();
+    document.querySelectorAll('.toc-item').forEach(i => i.classList.remove('active'));
+    item.classList.add('active');
+  });
+});
+function markAllDone() {
+  document.querySelectorAll('.toc-item[data-id]').forEach(i => i.classList.add('done'));
+  done_count = TODOS; saveProgress(); updateProgress();
+}
+function resetProgress() {
+  document.querySelectorAll('.toc-item[data-id]').forEach(i => i.classList.remove('done'));
+  done_count = 0; try { localStorage.removeItem('precios_progress'); } catch(e) {} updateProgress();
+}
+function toggleTheme() {
+  const h = document.documentElement;
+  h.setAttribute('data-theme', h.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  try { localStorage.setItem('woo_academy_theme', h.getAttribute('data-theme')); } catch(e) {}
+}
+function openToc() { document.getElementById('toc').classList.add('open'); document.getElementById('toc-overlay').classList.add('show'); }
+function closeToc() { document.getElementById('toc').classList.remove('open'); document.getElementById('toc-overlay').classList.remove('show'); }
+function toggleIQ(card) {
+  card.classList.toggle('open');
+  card.querySelector('.iq-toggle').textContent = card.classList.contains('open') ? '▼ Ocultar' : '▶ Ver respuesta';
+}
+const sections = document.querySelectorAll('.topic-section[id]');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      document.querySelectorAll('.toc-item').forEach(item => {
+        item.classList.toggle('active', item.getAttribute('href') === '#' + id);
+      });
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+sections.forEach(s => observer.observe(s));
+try { const t = localStorage.getItem('woo_academy_theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch(e) {}
+loadProgress();
+</script>
+</body>
+</html>

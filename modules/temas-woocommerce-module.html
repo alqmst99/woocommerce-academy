@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Temas para WooCommerce — WooCommerce TechAcademy Pro</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+
+:root[data-theme="dark"] {
+  --bg:#0a0d10;--bg2:#0d1216;--bg3:#111820;--bg4:#161f28;
+  --border:#1a2530;--border2:#28394a;
+  --t1:#e8f0f4;--t2:#7a94a8;--t3:#3a5568;
+  --acc:#3dabbe;--acc2:#ff9a3d;
+  --green:#47a248;--orange:#ff8a3d;--red:#e35d5d;
+  --yellow:#ffd43b;--purple:#b39ddb;--cyan:#4dd0e1;--blue:#4b8bbe;
+  --code-bg:#080b0d;--code-border:#1a2530;
+}
+:root[data-theme="light"] {
+  --bg:#f0f5f8;--bg2:#ffffff;--bg3:#ffffff;--bg4:#e6eef4;
+  --border:#c8d8e4;--border2:#a8c0d4;
+  --t1:#0a1520;--t2:#2a4a5a;--t3:#5a7a8a;
+  --acc:#1d6f92;--acc2:#c05a1d;
+  --green:#2e7d32;--orange:#c05a1d;--red:#c62828;
+  --yellow:#a8791f;--purple:#6a4a9e;--cyan:#0e7c8a;--blue:#2f6690;
+  --code-bg:#0a1520;--code-border:#1a2530;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t1);line-height:1.7;display:flex}
+
+#toc{width:260px;min-height:100vh;background:var(--bg2);border-right:1px solid var(--border);position:fixed;top:0;left:0;bottom:0;overflow-y:auto;z-index:100;transition:transform .3s;display:flex;flex-direction:column}
+.toc-header{padding:18px 16px 12px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--bg2);z-index:2}
+.toc-back{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--t2);text-decoration:none;margin-bottom:10px;transition:color .15s}
+.toc-back:hover{color:var(--acc)}
+.toc-module-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:var(--t1)}
+.toc-progress-wrap{margin-top:10px}
+.toc-progress-label{display:flex;justify-content:space-between;font-size:10px;color:var(--t3);margin-bottom:4px;font-family:'JetBrains Mono',monospace}
+.toc-progress-bar{height:3px;background:var(--border);border-radius:2px;overflow:hidden}
+.toc-progress-fill{height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:2px;transition:width .4s ease}
+.toc-list{padding:8px;flex:1}
+.toc-section{font-size:10px;font-weight:600;color:var(--t3);letter-spacing:1.2px;text-transform:uppercase;padding:10px 8px 4px}
+.toc-item{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:7px;font-size:12.5px;color:var(--t2);cursor:pointer;text-decoration:none;transition:all .15s;margin-bottom:1px;position:relative}
+.toc-item:hover{background:var(--bg4);color:var(--t1)}
+.toc-item.active{background:rgba(61,171,190,.1);color:var(--acc)}
+.toc-item.active::before{content:'';position:absolute;left:0;top:20%;height:60%;width:3px;background:var(--acc);border-radius:0 3px 3px 0}
+.toc-check{width:14px;height:14px;flex-shrink:0;border:1.5px solid var(--border2);border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:8px;color:transparent;transition:all .2s}
+.toc-item.done .toc-check{background:var(--green);border-color:var(--green);color:#fff}
+.toc-footer{padding:12px 16px;border-top:1px solid var(--border);display:flex;gap:8px}
+.toc-btn{flex:1;padding:6px;border-radius:6px;border:1px solid var(--border);background:var(--bg4);color:var(--t2);font-size:11px;cursor:pointer;font-family:inherit;transition:all .15s;text-align:center}
+.toc-btn:hover{border-color:var(--acc);color:var(--acc)}
+
+#main{margin-left:260px;flex:1;min-height:100vh}
+#topbar{position:sticky;top:0;z-index:50;background:var(--bg2);border-bottom:1px solid var(--border);padding:0 32px;height:52px;display:flex;align-items:center;justify-content:space-between}
+.topbar-left{display:flex;align-items:center;gap:10px}
+.breadcrumb{font-size:12px;color:var(--t2);font-family:'JetBrains Mono',monospace}
+.breadcrumb a{color:var(--acc);text-decoration:none}
+.topbar-right{display:flex;gap:8px}
+.tb-btn{background:var(--bg4);border:1px solid var(--border);border-radius:7px;padding:5px 12px;font-size:12px;color:var(--t2);cursor:pointer;font-family:inherit;transition:all .15s;display:flex;align-items:center;gap:5px;text-decoration:none}
+.tb-btn:hover{border-color:var(--acc);color:var(--t1)}
+.hamburger{display:none;background:none;border:none;cursor:pointer;color:var(--t2);font-size:20px}
+
+#content{max-width:900px;margin:0 auto;padding:40px 32px 80px}
+.module-hero{margin-bottom:48px;padding-bottom:32px;border-bottom:1px solid var(--border)}
+.module-hero-label{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--acc);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+.module-hero h1{font-family:'Syne',sans-serif;font-size:40px;font-weight:800;line-height:1.1;margin-bottom:16px;background:linear-gradient(135deg,var(--t1) 0%,var(--t2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.module-hero p{font-size:16px;color:var(--t2);max-width:680px;line-height:1.7}
+.module-meta-row{display:flex;gap:16px;flex-wrap:wrap;margin-top:20px}
+.meta-chip{background:var(--bg4);border:1px solid var(--border);border-radius:20px;padding:4px 14px;font-size:12px;color:var(--t2)}
+
+.topic-section{margin-bottom:64px;scroll-margin-top:70px}
+.topic-section h2{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:var(--t1);margin-bottom:8px;display:flex;align-items:center;gap:12px}
+.section-num{font-size:12px;color:var(--acc);font-family:'JetBrains Mono',monospace;background:rgba(61,171,190,.08);border:1px solid rgba(61,171,190,.2);border-radius:4px;padding:2px 8px}
+.topic-divider{height:1px;background:var(--border);margin-bottom:24px}
+p{color:var(--t2);margin-bottom:14px;font-size:14.5px;line-height:1.8}
+strong{color:var(--t1);font-weight:600}
+ul,ol{color:var(--t2);padding-left:22px;margin-bottom:14px}
+li{margin-bottom:6px;font-size:14.5px;line-height:1.7}
+li::marker{color:var(--acc)}
+code{font-family:'JetBrains Mono',monospace;font-size:12.5px;background:var(--bg4);border:1px solid var(--border);border-radius:4px;padding:1px 6px;color:var(--cyan)}
+
+.box{border-radius:10px;padding:16px 20px;margin:16px 0 20px;border-left:3px solid;font-size:14px}
+.box-info{background:rgba(100,181,246,.07);border-color:var(--blue)}
+.box-warn{background:rgba(255,138,61,.07);border-color:var(--orange)}
+.box-danger{background:rgba(227,93,93,.07);border-color:var(--red)}
+.box-success{background:rgba(71,162,72,.07);border-color:var(--green)}
+.box-note{background:rgba(77,208,225,.07);border-color:var(--cyan)}
+.box-title{font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px;font-family:'JetBrains Mono',monospace}
+.box-info .box-title{color:var(--blue)}
+.box-warn .box-title{color:var(--orange)}
+.box-danger .box-title{color:var(--red)}
+.box-success .box-title{color:var(--green)}
+.box-note .box-title{color:var(--cyan)}
+
+table{width:100%;border-collapse:collapse;margin:16px 0 20px;font-size:13.5px}
+th{background:var(--bg4);border:1px solid var(--border);padding:10px 14px;text-align:left;font-weight:600;color:var(--t1);font-family:'Syne',sans-serif;font-size:13px}
+td{border:1px solid var(--border);padding:9px 14px;color:var(--t2);vertical-align:top}
+tr:hover td{background:var(--bg4)}
+
+.interview-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.iq-card{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:14px;cursor:pointer;transition:border-color .2s}
+.iq-card:hover{border-color:var(--border2)}
+.iq-q{font-size:13px;color:var(--t1);font-weight:500;margin-bottom:0}
+.iq-a{font-size:12.5px;color:var(--t2);margin-top:8px;display:none;line-height:1.6}
+.iq-card.open .iq-a{display:block}
+.iq-card.open{border-color:var(--acc)}
+.iq-toggle{font-size:10px;color:var(--acc);margin-top:6px;display:block}
+
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+@media(max-width:960px){
+  #toc{transform:translateX(-100%)}
+  #toc.open{transform:translateX(0)}
+  #main{margin-left:0}
+  .hamburger{display:block}
+  #content{padding:24px 20px 60px}
+  .interview-grid{grid-template-columns:1fr}
+  .module-hero h1{font-size:28px}
+}
+#toc-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99}
+@media(max-width:960px){#toc-overlay.show{display:block}}
+:target{scroll-margin-top:70px}
+</style>
+</head>
+<body>
+
+<aside id="toc">
+  <div class="toc-header">
+    <a href="../index.html" class="toc-back">← Volver al Dashboard</a>
+    <div class="toc-module-title">🖼️ Temas para WooCommerce</div>
+    <div class="toc-progress-wrap">
+      <div class="toc-progress-label"><span>Progreso</span><span id="toc-pct">0%</span></div>
+      <div class="toc-progress-bar"><div class="toc-progress-fill" id="toc-fill"></div></div>
+    </div>
+  </div>
+  <nav class="toc-list">
+    <div class="toc-section">Compatibilidad</div>
+    <a class="toc-item" href="#tema-compatible" data-id="t1"><div class="toc-check">✓</div>Qué Hace a un Tema Compatible</a>
+
+    <div class="toc-section">Temas Principales</div>
+    <a class="toc-item" href="#astra-ecommerce" data-id="t2"><div class="toc-check">✓</div>Astra para E-commerce</a>
+    <a class="toc-item" href="#flatsome" data-id="t3"><div class="toc-check">✓</div>Flatsome</a>
+    <a class="toc-item" href="#oceanwp" data-id="t4"><div class="toc-check">✓</div>OceanWP</a>
+    <a class="toc-item" href="#storefront" data-id="t6"><div class="toc-check">✓</div>Storefront</a>
+    <a class="toc-item" href="#pago-vs-gratis" data-id="t5"><div class="toc-check">✓</div>Temas de Pago vs Gratuitos</a>
+
+    <div class="toc-section">Elección Estratégica</div>
+    <a class="toc-item" href="#eleccion-catalogo" data-id="t7"><div class="toc-check">✓</div>Elección según Tipo de Catálogo</a>
+    <a class="toc-item" href="#compatibilidad-elementor" data-id="t8"><div class="toc-check">✓</div>Compatibilidad con Elementor</a>
+    <a class="toc-item" href="#velocidad-tema" data-id="t9"><div class="toc-check">✓</div>Velocidad en Catálogos Grandes</a>
+    <a class="toc-item" href="#filtros-nativos" data-id="t10"><div class="toc-check">✓</div>Filtros de Producto Nativos</a>
+
+    <div class="toc-section">Mantenimiento</div>
+    <a class="toc-item" href="#child-theme-ecommerce" data-id="t11"><div class="toc-check">✓</div>Child Theme para E-commerce</a>
+    <a class="toc-item" href="#migrar-tema-produccion" data-id="t12"><div class="toc-check">✓</div>Migrar Tema en Producción</a>
+    <a class="toc-item" href="#interviews" data-id="t13"><div class="toc-check">✓</div>Preguntas de Entrevista</a>
+  </nav>
+  <div class="toc-footer">
+    <button class="toc-btn" onclick="toggleTheme()">🌙 Tema</button>
+    <button class="toc-btn" onclick="markAllDone()">✅ Todo</button>
+    <button class="toc-btn" onclick="resetProgress()">↺ Reset</button>
+  </div>
+</aside>
+
+<div id="toc-overlay" onclick="closeToc()"></div>
+
+<main id="main">
+  <header id="topbar">
+    <div class="topbar-left">
+      <button class="hamburger" onclick="openToc()">☰</button>
+      <div class="breadcrumb"><a href="../index.html">WooCommerce TechAcademy</a> › Temas para WooCommerce</div>
+    </div>
+    <div class="topbar-right">
+      <button class="tb-btn" onclick="toggleTheme()">🌙</button>
+      <a href="../index.html" class="tb-btn">← Dashboard</a>
+    </div>
+  </header>
+
+  <div id="content">
+
+    <div class="module-hero">
+      <div class="module-hero-label">Módulo 07 — La Base Visual del Catálogo</div>
+      <h1>Temas para WooCommerce</h1>
+      <p>Astra, Flatsome, OceanWP, y Storefront — comparativa real de los temas más usados específicamente para tiendas, y el criterio para elegir correctamente según el tipo de catálogo y las necesidades de performance del proyecto.</p>
+      <div class="module-meta-row">
+        <span class="meta-chip">📖 13 temas</span>
+        <span class="meta-chip">⏱️ ~10 horas</span>
+        <span class="meta-chip">🎯 Intermedio</span>
+        <span class="meta-chip">🖼️ Astra / Flatsome / OceanWP</span>
+      </div>
+    </div>
+
+    <!-- 1 -->
+    <section class="topic-section" id="tema-compatible">
+      <h2><span class="section-num">01</span>Qué Hace a un Tema Compatible</h2>
+      <div class="topic-divider"></div>
+
+      <p>Un tema "compatible con WooCommerce" declara soporte explícito (<code>add_theme_support('woocommerce')</code>) y respeta las plantillas y hooks estándar que WooCommerce espera — sin esto, elementos como el catálogo o el carrito pueden verse rotos o desalineados.</p>
+
+      <ul>
+        <li>Verificar en la página del tema (WordPress.org o el marketplace específico) la etiqueta explícita "WooCommerce compatible"</li>
+        <li>Un tema NO compatible puede funcionar parcialmente, pero con estilos visuales desalineados o funcionalidad rota en páginas clave</li>
+      </ul>
+
+      <div class="box box-warn">
+        <div class="box-title">⚠️ No Asumir Compatibilidad — Verificar Explícitamente Antes de Elegir un Tema</div>
+        <p style="margin:0">Muchos temas genéricos de WordPress (no diseñados pensando en e-commerce) pueden instalarse junto a WooCommerce sin error, pero mostrar resultados visualmente pobres en el catálogo o checkout por falta de estilos específicos — confirmar compatibilidad EXPLÍCITA antes de comprometerse con un tema para un proyecto de tienda.</p>
+      </div>
+    </section>
+
+    <!-- 2 -->
+    <section class="topic-section" id="astra-ecommerce">
+      <h2><span class="section-num">02</span>Astra para E-commerce</h2>
+      <div class="topic-divider"></div>
+
+      <p>Retomando Astra de la academia de WordPress — su versión PRO incluye starter templates específicas para tiendas, con integración fuerte tanto para WooCommerce nativo como combinado con Elementor (Módulo 6).</p>
+
+      <ul>
+        <li>Extremadamente liviano — ventaja de performance real en catálogos grandes</li>
+        <li>Starter templates de e-commerce prediseñadas aceleran significativamente el punto de partida</li>
+        <li>Elección por defecto recomendada para la mayoría de proyectos de esta academia, salvo necesidad específica de otra alternativa</li>
+      </ul>
+    </section>
+
+    <!-- 3 -->
+    <section class="topic-section" id="flatsome">
+      <h2><span class="section-num">03</span>Flatsome</h2>
+      <div class="topic-divider"></div>
+
+      <p><strong>Flatsome</strong> es un tema PREMIUM diseñado ESPECÍFICAMENTE para e-commerce desde su concepción — no es un tema genérico adaptado, sino construido pensando en tiendas desde el primer día.</p>
+
+      <ul>
+        <li>Incluye su PROPIO page builder (UX Builder) específicamente optimizado para elementos de tienda</li>
+        <li>Amplia biblioteca de demos/plantillas de tienda prediseñadas por tipo de negocio (moda, electrónica, alimentos)</li>
+        <li>Muy popular en el marketplace de ThemeForest, con actualizaciones frecuentes y soporte activo</li>
+      </ul>
+
+      <div class="box box-success">
+        <div class="box-title">✅ Flatsome Es la Elección cuando el Cliente Prioriza Estética de Tienda "Lista para Usar"</div>
+        <p style="margin:0">Para clientes que quieren una tienda visualmente pulida MUY rápido, aprovechando demos prediseñadas específicas de e-commerce, Flatsome acelera considerablemente el proceso comparado con construir desde cero con Astra + Elementor — el trade-off es depender de su propio builder específico (UX Builder) en lugar de Elementor, aunque Flatsome también es compatible con Elementor si se prefiere ese flujo.</p>
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section class="topic-section" id="oceanwp">
+      <h2><span class="section-num">04</span>OceanWP</h2>
+      <div class="topic-divider"></div>
+
+      <p><strong>OceanWP</strong> es un tema versátil GRATUITO (con extensiones premium opcionales) que ofrece un buen equilibrio entre performance, personalización, y funcionalidad de e-commerce.</p>
+
+      <ul>
+        <li>Extensión oficial "WooCommerce Extra" agrega funcionalidad específica (galería de producto mejorada, botones de acción rápida)</li>
+        <li>Buena alternativa liviana a Flatsome cuando el presupuesto es más ajustado pero se necesita algo más especializado que Astra genérico</li>
+      </ul>
+    </section>
+
+    <!-- 5 -->
+    <section class="topic-section" id="pago-vs-gratis">
+      <h2><span class="section-num">05</span>Temas de Pago vs Gratuitos</h2>
+      <div class="topic-divider"></div>
+
+      <table>
+        <tr><th></th><th>Temas Gratuitos (Astra base, OceanWP base)</th><th>Temas Premium (Flatsome, Astra Pro)</th></tr>
+        <tr><td>Costo</td><td>$0</td><td>$50-100 típicamente, pago único o anual</td></tr>
+        <tr><td>Plantillas prediseñadas de e-commerce</td><td>Limitadas o ninguna</td><td>Extensas, específicas por tipo de negocio</td></tr>
+        <tr><td>Soporte</td><td>Comunidad/foros</td><td>Soporte directo del desarrollador incluido</td></tr>
+        <tr><td>Apropiado para</td><td>Proyectos con presupuesto ajustado, o cuando Elementor cubre toda la necesidad de diseño</td><td>Proyectos donde acelerar con demos prediseñadas específicas justifica el costo</td></tr>
+      </table>
+    </section>
+
+    <!-- 6 -->
+    <section class="topic-section" id="storefront">
+      <h2><span class="section-num">06</span>Storefront</h2>
+      <div class="topic-divider"></div>
+
+      <p><strong>Storefront</strong> es el tema OFICIAL de WooCommerce/Automattic — diseñado y mantenido directamente por el mismo equipo que desarrolla WooCommerce.</p>
+
+      <ul>
+        <li>Compatibilidad garantizada al máximo nivel posible, siempre actualizado junto con el núcleo de WooCommerce</li>
+        <li>Diseño intencionalmente MINIMALISTA — pensado como base neutral para personalizar, no como solución visual "completa" lista para usar</li>
+        <li>Ecosistema de extensiones oficiales adicionales (Storefront Powerpack, y otras) para expandir funcionalidad</li>
+      </ul>
+
+      <div class="box box-note">
+        <div class="box-title">💡 Storefront Es una Base Sólida y Confiable, No la Opción Más Visualmente Llamativa</div>
+        <p style="margin:0">Para un desarrollador que priorice máxima compatibilidad garantizada y prefiera construir el diseño completamente desde cero con Elementor (Módulo 6), Storefront es una base sólida y "neutral" — pero para clientes que buscan algo visualmente más pulido "out of the box" sin trabajo adicional extenso, Astra o Flatsome ofrecen un punto de partida más completo.</p>
+      </div>
+    </section>
+
+    <!-- 7 -->
+    <section class="topic-section" id="eleccion-catalogo">
+      <h2><span class="section-num">07</span>Elección según Tipo de Catálogo</h2>
+      <div class="topic-divider"></div>
+
+      <table>
+        <tr><th>Tipo de negocio</th><th>Tema recomendado</th></tr>
+        <tr><td>Moda/Indumentaria (catálogo visual grande)</td><td>Flatsome — demos específicas de moda, galería de producto pulida</td></tr>
+        <tr><td>Productos digitales/descargables</td><td>Astra — liviano, no necesita funcionalidad visual pesada de catálogo físico</td></tr>
+        <tr><td>B2B/Mayorista</td><td>Astra o Storefront + plugins de precios por rol (Módulo 3) — priorizar funcionalidad sobre estética llamativa</td></tr>
+        <tr><td>Artesanal/Boutique pequeña</td><td>OceanWP o Flatsome — presentación visual cuidada para catálogos más acotados</td></tr>
+      </table>
+    </section>
+
+    <!-- 8 -->
+    <section class="topic-section" id="compatibilidad-elementor">
+      <h2><span class="section-num">08</span>Compatibilidad con Elementor</h2>
+      <div class="topic-divider"></div>
+
+      <p>Retomando el criterio de la academia de WordPress — Astra y OceanWP son EXTREMADAMENTE compatibles con Elementor por diseño (minimalistas, dejan que Elementor controle el diseño). Flatsome, al tener su PROPIO builder (UX Builder), puede generar cierta redundancia/conflicto si se combina activamente con Elementor sin planificación cuidadosa.</p>
+
+      <div class="box box-warn">
+        <div class="box-title">⚠️ Decidir UN Builder Principal desde el Inicio del Proyecto</div>
+        <p style="margin:0">Usar simultáneamente Flatsome UX Builder Y Elementor sin un plan claro de "qué construye cada uno" genera confusión de mantenimiento a futuro — decidir desde el inicio si el proyecto usa Flatsome con su builder nativo, O Astra/OceanWP + Elementor, evita esta ambigüedad estructural.</p>
+      </div>
+    </section>
+
+    <!-- 9 -->
+    <section class="topic-section" id="velocidad-tema">
+      <h2><span class="section-num">09</span>Velocidad en Catálogos Grandes</h2>
+      <div class="topic-divider"></div>
+
+      <p>Para catálogos con MILES de productos, la eficiencia del tema en generar las páginas de listado (Archive) tiene impacto directo en performance — algunos temas cargan CSS/JS innecesario en TODAS las páginas independientemente de si se usa esa funcionalidad específica.</p>
+
+      <ul>
+        <li>Astra destaca específicamente por cargar SOLO lo necesario según qué módulos/funcionalidades están activos</li>
+        <li>Probar la performance real (PageSpeed Insights, visto en la academia de WordPress) con un catálogo de tamaño REALISTA antes de comprometerse con un tema, no solo con 5 productos de prueba</li>
+      </ul>
+    </section>
+
+    <!-- 10 -->
+    <section class="topic-section" id="filtros-nativos">
+      <h2><span class="section-num">10</span>Filtros de Producto Nativos</h2>
+      <div class="topic-divider"></div>
+
+      <p>Algunos temas incluyen sistemas de FILTRADO de catálogo más sofisticados nativamente (por rango de precio con slider visual, por múltiples atributos combinados) sin necesitar un plugin adicional.</p>
+
+      <div class="box box-note">
+        <div class="box-title">💡 Para Catálogos Grandes con Muchos Atributos, Filtros Robustos Son un Requisito Real</div>
+        <p style="margin:0">Una tienda con cientos de productos y múltiples atributos combinables (talle + color + marca + rango de precio) necesita un sistema de filtrado genuinamente robusto — evaluar esta capacidad específica del tema (o la necesidad de un plugin adicional como "WooCommerce Product Filters") es parte de la evaluación técnica al elegir tema para catálogos grandes y complejos.</p>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="topic-section" id="child-theme-ecommerce">
+      <h2><span class="section-num">11</span>Child Theme para E-commerce</h2>
+      <div class="topic-divider"></div>
+
+      <p>Retomando el concepto de Child Themes de la academia de WordPress — CUALQUIER personalización de código en un tema de e-commerce (ajustes a plantillas de WooCommerce, funciones custom) debe hacerse SIEMPRE en un child theme, nunca en el tema padre directamente.</p>
+
+      <div class="box box-danger">
+        <div class="box-title">🚫 Sobrescribir Plantillas de WooCommerce Sin Child Theme Se Pierde en Cada Actualización</div>
+        <p style="margin:0">Es común necesitar sobrescribir plantillas específicas de WooCommerce (por ejemplo, <code>content-product.php</code> para cambiar cómo se muestra cada tarjeta de producto) copiándolas dentro del tema — este archivo copiado DEBE vivir en el child theme, ya que una actualización del tema padre eliminaría cualquier cambio hecho directamente sobre él.</p>
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section class="topic-section" id="migrar-tema-produccion">
+      <h2><span class="section-num">12</span>Migrar Tema en Producción</h2>
+      <div class="topic-divider"></div>
+
+      <p>Cambiar de tema en una tienda YA en producción (con pedidos activos, clientes registrados) es considerablemente más riesgoso que en un sitio de contenido simple.</p>
+
+      <ul>
+        <li>Probar EXHAUSTIVAMENTE en un entorno de staging (visto en la academia de WordPress) antes de aplicar en producción</li>
+        <li>Verificar específicamente el checkout completo — es la funcionalidad más crítica de negocio, no solo la apariencia general</li>
+        <li>Revisar personalizaciones de plantillas WooCommerce del tema anterior (tema 11) que puedan perderse con el cambio</li>
+      </ul>
+
+      <div class="box box-warn">
+        <div class="box-title">⚠️ Un Checkout Roto Durante la Migración Significa Ventas Perdidas en Tiempo Real</div>
+        <p style="margin:0">A diferencia de un sitio informativo donde un error de diseño temporal es molesto pero no crítico, un checkout roto durante una migración de tema en una tienda ACTIVA significa clientes reales intentando comprar SIN poder hacerlo — planificar la migración en horarios de bajo tráfico, con staging verificado exhaustivamente, y un plan de rollback INMEDIATO si algo falla en producción.</p>
+      </div>
+    </section>
+
+    <!-- 13 -->
+    <section class="topic-section" id="interviews">
+      <h2><span class="section-num">13</span>Preguntas de Entrevista</h2>
+      <div class="topic-divider"></div>
+
+      <div class="interview-grid">
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Por qué combinar activamente el builder propio de Flatsome (UX Builder) con Elementor en el mismo proyecto sin planificación puede generar problemas de mantenimiento a futuro?</div>
+          <div class="iq-a">Flatsome incluye desde su propia concepción original y arquitectura fundamental su propio sistema de constructor visual de páginas denominado específicamente UX Builder, diseñado y optimizado particularmente para trabajar de forma óptima e integrada con los elementos y componentes específicos de e-commerce propios de ese mismo tema particular. Cuando un proyecto específico decide instalar y activar simultáneamente tanto este builder nativo propio del tema (UX Builder) como Elementor de forma paralela y sin ningún plan claro, deliberado, y explícitamente definido de antemano sobre cuál de ambos sistemas de construcción visual se utilizará específicamente para construir y gestionar cada sección particular o página específica del sitio completo, se genera efectivamente una ambigüedad estructural real y potencialmente problemática en la arquitectura técnica subyacente del proyecto completo: páginas o secciones específicas del sitio podrían terminar construidas usando el sistema UX Builder nativo del tema, mientras que otras páginas o secciones completamente distintas del mismo sitio podrían estar construidas en cambio usando Elementor, sin ningún criterio claro, consistente, ni documentado explícitamente que determine de forma predecible cuál sistema específico se utilizó efectivamente en cada caso particular. Esta situación de ambigüedad arquitectónica no planificada genera consecuencias prácticas reales y considerablemente problemáticas para el mantenimiento futuro continuado del proyecto: un desarrollador distinto (o incluso el mismo desarrollador original regresando al proyecto después de un período de tiempo considerable) que necesite realizar modificaciones o actualizaciones futuras necesitará primero determinar activa y laboriosamente cuál de los dos sistemas de construcción visual disponibles se utilizó específicamente para construir cada sección particular antes de poder siquiera comenzar a editarla apropiadamente, incrementando significativamente el tiempo y esfuerzo requerido para cualquier tarea de mantenimiento futura, y aumentando proporcionalmente el riesgo real de cometer errores de edición al intentar modificar una sección específica utilizando accidentalmente el sistema de builder incorrecto que no corresponde efectivamente a cómo esa sección particular fue construida originalmente. Decidir explícita y deliberadamente desde el inicio mismo del proyecto cuál de ambos sistemas de construcción visual disponibles será el ÚNICO utilizado consistentemente de forma exclusiva a través de todo el proyecto completo (ya sea utilizando Flatsome específicamente con su builder nativo propio UX Builder de forma consistente, o alternativamente optando en cambio por Astra u OceanWP combinados consistentemente con Elementor como sistema principal de construcción) elimina por completo esta ambigüedad estructural potencialmente problemática desde su origen mismo.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Por qué probar la performance de un tema con un catálogo de tamaño realista es más importante que probarlo con solo unos pocos productos de ejemplo?</div>
+          <div class="iq-a">La performance real y efectivamente percibida de un tema específico de WordPress al generar dinámicamente páginas de listado de catálogo completo (como la página principal de Tienda o cualquier página específica de categoría de producto particular) no se comporta necesariamente de forma lineal ni completamente predecible a medida que aumenta significativamente la cantidad total de productos individuales que ese tema específico necesita procesar, consultar desde la base de datos, y renderizar visualmente de forma simultánea en una única página de resultados. Un tema que efectivamente demuestra un comportamiento aparentemente rápido, ágil, y perfectamente fluido al mostrar únicamente un pequeño número de productos de ejemplo durante una fase inicial de pruebas superficiales (por ejemplo, apenas cinco o diez productos de muestra cargados únicamente con fines demostrativos) puede potencialmente revelar cuellos de botella de performance genuinamente significativos y hasta entonces completamente ocultos y no detectados cuando ese mismo tema específico se somete efectivamente a la carga real y considerablemente más exigente de procesar y mostrar correctamente un catálogo genuinamente más extenso y realista compuesto por cientos o incluso miles de productos individuales distintos, precisamente la escala de operación real y efectiva que ese mismo tema específico eventualmente deberá manejar exitosamente una vez que el proyecto se encuentre ya genuinamente en producción activa con el catálogo completo y definitivo del negocio real cargado en el sistema. Factores técnicos específicos como la eficiencia particular de las consultas SQL específicas que ese tema en particular ejecuta internamente para obtener y recuperar los datos de producto necesarios, la cantidad total y el peso específico acumulado de los recursos CSS y JavaScript que ese tema particular carga de forma predeterminada en cada página de listado generada, y la eficiencia general del método específico de renderizado visual utilizado internamente por ese tema para mostrar correctamente cada tarjeta individual de producto en pantalla, pueden todos ellos degradarse de forma significativa y perceptible específicamente a medida que la cantidad total de productos simultáneamente mostrados y procesados en una única página determinada aumenta considerablemente, un problema de degradación de performance que simplemente no resultaría visible, detectable, ni medible durante una fase de pruebas superficial y limitada realizada únicamente con un catálogo de muestra artificialmente reducido y no representativo de la escala real de operación futura. Por esta razón técnica fundamental, verificar activa y explícitamente la performance real del tema utilizando herramientas de medición apropiadas como PageSpeed Insights, pero haciéndolo específicamente con un catálogo de tamaño genuinamente realista y representativo de la escala real y efectiva que ese proyecto específico tendrá una vez completamente en producción activa, resulta considerablemente más informativo, confiable, y genuinamente predictivo del comportamiento real que ese mismo tema efectivamente tendrá una vez que el negocio se encuentre operando activamente con su catálogo completo y definitivo ya cargado en el sistema.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Por qué migrar el tema de una tienda ya en producción requiere considerablemente más cuidado que en un sitio de contenido informativo simple?</div>
+          <div class="iq-a">A diferencia fundamental de un sitio web puramente informativo y de contenido estático, donde cambiar deliberadamente el tema visual activo del sitio afecta principalmente y casi exclusivamente aspectos relacionados con la presentación visual general y estética del contenido mostrado sin comprometer directamente ninguna funcionalidad crítica de negocio subyacente más allá de la apariencia visual percibida, una tienda de comercio electrónico construida específicamente con WooCommerce que ya se encuentra genuinamente activa y operando en producción tiene considerablemente más en juego real y tangible durante cualquier proceso de migración de tema: pedidos de clientes reales siendo procesados activamente en tiempo real, cuentas de clientes ya registrados previamente con su historial de compras asociado, y crucialmente, un proceso de checkout completo y funcionalmente crítico que debe continuar procesando pagos correctamente y sin ninguna interrupción durante y después de todo el proceso completo de migración del tema. Si el nuevo tema seleccionado específicamente para la migración maneja de forma diferente ciertos elementos estructurales críticos específicos de WooCommerce en comparación con cómo los manejaba efectivamente el tema anterior previamente activo (por ejemplo, alguna plantilla específica del checkout que había sido previamente personalizada y sobrescrita manualmente en el tema anterior, como se discutió específicamente en el tema anterior de este mismo módulo sobre child themes), existe un riesgo real, tangible, y potencialmente muy costoso de que el proceso crítico completo de checkout deje de funcionar correctamente inmediatamente después de completada la migración del tema, lo cual significaría en la práctica que clientes reales y genuinos, con dinero real disponible y una intención de compra genuina y activa, se encontrarían efectivamente imposibilitados de completar sus compras específicas durante ese período crítico de tiempo hasta que el problema técnico específico se identifique correctamente y se solucione apropiadamente, representando en consecuencia ventas reales y efectivamente perdidas de forma directa e inmediata para el negocio, en contraste marcado con el impacto considerablemente menor y menos urgente que tendría un problema visual temporal y meramente estético en un sitio de contenido puramente informativo sin ninguna funcionalidad transaccional crítica asociada directamente a esa apariencia visual específica. Por estas razones combinadas, resulta absolutamente esencial y profesionalmente responsable probar exhaustiva y minuciosamente cualquier cambio de tema propuesto específicamente en un entorno de staging completamente separado antes de siquiera considerar aplicarlo directamente en el entorno de producción activo real, verificando con particular atención y cuidado específicamente el funcionamiento completo y correcto de todo el proceso crítico de checkout de principio a fin, y contar además con un plan claro, explícito, y ya preparado de antemano de reversión inmediata (rollback) disponible y listo para ejecutarse sin demora significativa en caso de que cualquier problema técnico inesperado surja efectivamente una vez aplicado el cambio en el entorno de producción real.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿En qué escenario recomendarías Storefront sobre Astra o Flatsome para un proyecto de tienda nueva?</div>
+          <div class="iq-a">Storefront resulta la elección más apropiada y estratégicamente correcta específicamente en aquellos escenarios de proyecto donde el desarrollador o agencia responsable prioriza por encima de cualquier otra consideración la máxima compatibilidad garantizada posible con WooCommerce específicamente, beneficiándose directamente del hecho particular de que este tema en concreto es desarrollado, mantenido, y actualizado directamente por el mismo equipo técnico de Automattic responsable simultáneamente del desarrollo continuo del propio núcleo de WooCommerce, lo cual prácticamente garantiza en la práctica una sincronización de actualizaciones futuras considerablemente más estrecha, confiable, y libre de fricciones de compatibilidad entre el tema específico y el plugin núcleo de e-commerce subyacente, en comparación con la garantía relativamente menor que podría ofrecer teóricamente cualquier tema de terceros desarrollado independientemente por otro equipo distinto de desarrolladores. Adicionalmente, Storefront resulta particularmente apropiado y recomendable específicamente para aquellos proyectos donde el plan de trabajo establecido consiste deliberadamente en construir absolutamente TODO el diseño visual completo y específico de la tienda desde cero utilizando principalmente Elementor como herramienta de diseño central (aprovechando el WooCommerce Builder específico cubierto en profundidad en el módulo anterior dedicado a diseño de tienda), sin depender en absoluto de plantillas prediseñadas específicas de e-commerce ni de demos visuales ya elaboradas de antemano que temas más orientados específicamente hacia el aspecto estético como Flatsome sí ofrecen de forma nativa y prominente. En este tipo particular de escenario de proyecto, la naturaleza deliberadamente minimalista y visualmente neutral del propio Storefront como tema base específico se convierte efectivamente en una ventaja práctica real y considerable en lugar de una limitación percibida negativamente, ya que proporciona precisamente una base técnica sólida, confiable, y sin ningún estilo visual predeterminado propio que pudiera potencialmente entrar en conflicto o generar fricciones de diseño no deseadas con el diseño completamente personalizado y específico que se construirá posteriormente y en su totalidad utilizando Elementor como herramienta principal de diseño visual del proyecto completo.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+</main>
+
+<script>
+const TODOS = document.querySelectorAll('.toc-item[data-id]').length;
+let done_count = 0;
+
+function loadProgress() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('temas_woo_progress') || '{}');
+    document.querySelectorAll('.toc-item[data-id]').forEach(item => {
+      if (saved[item.dataset.id]) { item.classList.add('done'); done_count++; }
+    });
+    updateProgress();
+  } catch(e) {}
+}
+function saveProgress() {
+  const state = {};
+  document.querySelectorAll('.toc-item[data-id]').forEach(item => {
+    if (item.classList.contains('done')) state[item.dataset.id] = true;
+  });
+  try { localStorage.setItem('temas_woo_progress', JSON.stringify(state)); } catch(e) {}
+}
+function updateProgress() {
+  const pct = TODOS > 0 ? Math.round((done_count / TODOS) * 100) : 0;
+  document.getElementById('toc-pct').textContent = pct + '%';
+  document.getElementById('toc-fill').style.width = pct + '%';
+}
+document.querySelectorAll('.toc-item[data-id]').forEach(item => {
+  item.addEventListener('click', () => {
+    if (!item.classList.contains('done')) { item.classList.add('done'); done_count++; saveProgress(); updateProgress(); }
+    closeToc();
+    document.querySelectorAll('.toc-item').forEach(i => i.classList.remove('active'));
+    item.classList.add('active');
+  });
+});
+function markAllDone() {
+  document.querySelectorAll('.toc-item[data-id]').forEach(i => i.classList.add('done'));
+  done_count = TODOS; saveProgress(); updateProgress();
+}
+function resetProgress() {
+  document.querySelectorAll('.toc-item[data-id]').forEach(i => i.classList.remove('done'));
+  done_count = 0; try { localStorage.removeItem('temas_woo_progress'); } catch(e) {} updateProgress();
+}
+function toggleTheme() {
+  const h = document.documentElement;
+  h.setAttribute('data-theme', h.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  try { localStorage.setItem('woo_academy_theme', h.getAttribute('data-theme')); } catch(e) {}
+}
+function openToc() { document.getElementById('toc').classList.add('open'); document.getElementById('toc-overlay').classList.add('show'); }
+function closeToc() { document.getElementById('toc').classList.remove('open'); document.getElementById('toc-overlay').classList.remove('show'); }
+function toggleIQ(card) {
+  card.classList.toggle('open');
+  card.querySelector('.iq-toggle').textContent = card.classList.contains('open') ? '▼ Ocultar' : '▶ Ver respuesta';
+}
+const sections = document.querySelectorAll('.topic-section[id]');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      document.querySelectorAll('.toc-item').forEach(item => {
+        item.classList.toggle('active', item.getAttribute('href') === '#' + id);
+      });
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+sections.forEach(s => observer.observe(s));
+try { const t = localStorage.getItem('woo_academy_theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch(e) {}
+loadProgress();
+</script>
+</body>
+</html>
